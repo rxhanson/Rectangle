@@ -254,6 +254,8 @@ defaults write com.knollsoft.Rectangle topLeftNinth -dict-add keyCode -float 18 
 
 Commands for resizing to screen eighths are not available in the UI. This divides the screen up into a 4x2 grid.
 
+> Note: eighths (and the other "Extra" sizes) are now revealed automatically in the menu and shortcut settings when a display is detected whose physical pixel width reaches the threshold (5120 px by default — covers 5K displays and 40" 5120x2160 ultrawides). This automatic behavior can be toggled with `extraSizesOnLargeDisplays` (0 = unset/default on, 1 = on, 2 = off) and the threshold adjusted with `extraSizesMinPixelWidth`.
+
 The key codes are:
 
 * topLeftEighth
