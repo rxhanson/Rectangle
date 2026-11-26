@@ -187,12 +187,12 @@ enum WindowAction: Int, Codable {
                          bottomLeftSixteenth, bottomCenterLeftSixteenth, bottomCenterRightSixteenth, bottomRightSixteenth,
                          doubleHeightUp, doubleHeightDown, doubleWidthLeft, doubleWidthRight,
                          halveHeightUp, halveHeightDown, halveWidthLeft, halveWidthRight,
-                         tileAll, tileRows, tileColumns, cascadeAll,
+                         tileAll, tileRows, tileColumns, cascadeAll, stackAll,
                          leftTodo, rightTodo,
                          cascadeActiveApp, tileActiveApp,
                          displayOne, displayTwo, displayThree, displayFour, displayFive,
                          displaySix, displaySeven, displayEight, displayNine,
-                         cycleStackedWindows, cycleStackedWindowsBackward, stackAll
+                         cycleStackedWindows, cycleStackedWindowsBackward
     ]
 
     func post() {
@@ -233,7 +233,7 @@ enum WindowAction: Int, Codable {
              .fifthVerticalEighth, .sixthVerticalEighth, .seventhVerticalEighth, .lastVerticalEighth,
              .firstVerticalSixth, .secondVerticalSixth, .thirdVerticalSixth,
              .fourthVerticalSixth, .fifthVerticalSixth, .lastVerticalSixth,
-             .cycleStackedWindows, .cycleStackedWindowsBackward, .stackAll: return true
+             .cycleStackedWindows, .cycleStackedWindowsBackward: return true
         default: return false
         }
     }
