@@ -48,6 +48,9 @@ class MultiWindowManager {
         case .cycleStackedWindowsBackward:
             StackCycleManager.cycle(forward: false, windowElement: parameters.windowElement, windowIsFocused: !parameters.preservesFocus)
             return true
+        case .stackAll:
+            stackAllWindowsOnScreen(windowElement: parameters.windowElement)
+            return true
         default:
             return false
         }
@@ -360,6 +363,26 @@ class MultiWindowManager {
 
         for (ind, w) in windows.enumerated() {
             cascadeWindow(w, screenFrame: screenFrame, delta: delta, index: ind)
+        }
+    }
+
+    /// Moves every window on the screen to its top-left corner, keeping each
+    /// window's size, so they form one stack the stacked-window list can show.
+    /// The window that was in front is raised last and stays on top.
+    static func stackAllWindowsOnScreen(windowElement: AccessibilityElement? = nil) {
+        guard let (screens, windows) = allWindowsOnScreen(windowElement: windowElement) else {
+            return
+        }
+        let screenFrame = screens.currentScreen.adjustedVisibleFrame().screenFlipped
+        let frontId = (windowElement ?? AccessibilityElement.getFrontWindowElement())?.windowId
+        let ordered = windows.filter { $0.windowId != frontId } + windows.filter { $0.windowId == frontId }
+        for w in ordered {
+            var rect = w.frame
+            rect.origin = screenFrame.origin
+            rect.size.width = min(rect.size.width, screenFrame.size.width)
+            rect.size.height = min(rect.size.height, screenFrame.size.height)
+            w.setFrame(rect)
+            w.bringToFront()
         }
     }
 
