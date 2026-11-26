@@ -368,15 +368,15 @@ class MultiWindowManager {
 
     /// Moves every window on the screen to its top-left corner, keeping each
     /// window's size, so they form one stack the stacked-window list can show.
-    /// The window that was in front is raised last and stays on top.
+    /// The stack is in the list's alphabetical order with the first name on
+    /// top, so taking the top window off always uncovers the next name in the
+    /// list. Windows are raised last name first, which leaves the first on top.
     static func stackAllWindowsOnScreen(windowElement: AccessibilityElement? = nil) {
         guard let (screens, windows) = allWindowsOnScreen(windowElement: windowElement) else {
             return
         }
         let screenFrame = screens.currentScreen.adjustedVisibleFrame().screenFlipped
-        let frontId = (windowElement ?? AccessibilityElement.getFrontWindowElement())?.windowId
-        let ordered = windows.filter { $0.windowId != frontId } + windows.filter { $0.windowId == frontId }
-        for w in ordered {
+        for w in Array(stackOrder(windows).reversed()) {
             var rect = w.frame
             rect.origin = screenFrame.origin
             rect.size.width = min(rect.size.width, screenFrame.size.width)
@@ -384,6 +384,20 @@ class MultiWindowManager {
             w.setFrame(rect)
             w.bringToFront()
         }
+    }
+
+    /// Windows in the stacked-window list's order: by list title, Finder's
+    /// name sort, window id breaking ties.
+    static func stackOrder(_ windows: [AccessibilityElement]) -> [AccessibilityElement] {
+        let keyed = windows.map { w -> (AccessibilityElement, String, CGWindowID) in
+            let appName = w.pid.flatMap { NSRunningApplication(processIdentifier: $0)?.localizedName }
+            return (w, StackBadgeStackedWindow.listTitle(w.title, processName: appName), w.windowId ?? 0)
+        }
+        return keyed.sorted { lhs, rhs in
+            let comparison = lhs.1.localizedStandardCompare(rhs.1)
+            if comparison != .orderedSame { return comparison == .orderedAscending }
+            return lhs.2 < rhs.2
+        }.map { $0.0 }
     }
 
     private struct CascadeActiveAppParameters {

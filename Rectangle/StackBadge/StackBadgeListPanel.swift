@@ -75,7 +75,14 @@ struct StackBadgeStackedWindow {
     }
 
     private static func displayTitle(for info: WindowInfo, axTitle: String?) -> String {
-        let processName = info.processName ?? ""
+        listTitle(axTitle, processName: info.processName)
+    }
+
+    /// The name a window gets in the list: its title without a leading
+    /// "App — " prefix, or the app name when it has no title. Stack All
+    /// Windows sorts by it too, so the pile and the list are in one order.
+    static func listTitle(_ axTitle: String?, processName: String?) -> String {
+        let processName = processName ?? ""
         var title = axTitle ?? ""
         for separator in [" — ", " - ", ": "] where !processName.isEmpty {
             let prefix = processName + separator
