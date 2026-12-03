@@ -140,8 +140,10 @@ class Defaults {
     static let ignoreShortcutsInMissionControl = BoolDefault(key: "ignoreShortcutsInMissionControl", defaultValue: true)
     static let newWindowAction = StringDefault(key: "newWindowAction")
     static let wasWelcomeDisplayed = BoolDefault(key: "wasWelcomeDisplayed")
+    static let stackAllSkipConfirmation = BoolDefault(key: "stackAllSkipConfirmation")
     static var array: [Default] = [
         launchOnLogin,
+        stackAllSkipConfirmation,
         disabledApps,
         hideMenuBarIcon,
         alternateDefaultShortcuts,

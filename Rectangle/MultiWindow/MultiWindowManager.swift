@@ -49,7 +49,11 @@ class MultiWindowManager {
             StackCycleManager.cycle(forward: false, windowElement: parameters.windowElement, windowIsFocused: !parameters.preservesFocus)
             return true
         case .stackAll:
-            stackAllWindowsOnScreen(windowElement: parameters.windowElement)
+            // Taken before the alert: once it is up, Rectangle is frontmost.
+            let target = parameters.windowElement ?? AccessibilityElement.getFrontWindowElement()
+            if confirmStackAll() {
+                stackAllWindowsOnScreen(windowElement: target)
+            }
             return true
         default:
             return false
@@ -384,6 +388,27 @@ class MultiWindowManager {
             w.setFrame(rect)
             w.bringToFront()
         }
+    }
+
+    /// Stacking every window on a screen is hard to undo by hand, so it asks
+    /// first, with the same "don't ask again" box macOS uses for this kind of
+    /// warning. Only a confirmed run can turn the question off.
+    private static func confirmStackAll() -> Bool {
+        if Defaults.stackAllSkipConfirmation.enabled { return true }
+        let alert = NSAlert()
+        alert.alertStyle = .critical
+        alert.messageText = String(localized: "Stack all windows on this screen?")
+        alert.informativeText = String(localized: "Every window on this screen moves to its top-left corner, in alphabetical order. They do not move back on their own.")
+        alert.addButton(withTitle: String(localized: "Stack Windows"))
+        alert.addButton(withTitle: String(localized: "Cancel"))
+        alert.showsSuppressionButton = true
+        alert.suppressionButton?.title = String(localized: "Don't ask again")
+        NSApp.activate(ignoringOtherApps: true)
+        let confirmed = alert.runModal() == .alertFirstButtonReturn
+        if confirmed && alert.suppressionButton?.state == .on {
+            Defaults.stackAllSkipConfirmation.enabled = true
+        }
+        return confirmed
     }
 
     /// Windows in the stacked-window list's order: by list title, Finder's

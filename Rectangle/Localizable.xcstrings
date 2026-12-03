@@ -326,6 +326,27 @@
         }
       }
     },
+    "Move every window on the screen to its top-left corner, keeping their sizes, so the window list shows them all" : {
+
+    },
+    "Don't ask again" : {
+
+    },
+    "Stack Windows" : {
+
+    },
+    "Every window on this screen moves to its top-left corner, in alphabetical order. They do not move back on their own." : {
+
+    },
+    "Stack all windows on this screen?" : {
+
+    },
+    "Stack All Windows" : {
+
+    },
+    "Stack all windows" : {
+
+    },
     "▶︎ ⋯" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
