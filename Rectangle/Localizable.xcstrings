@@ -23029,6 +23029,12 @@
             "state" : "translated",
             "value" : "Liquid Glass for Blur footprint"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Liquid Glass 模糊预览背景"
+          }
         }
       }
     },
