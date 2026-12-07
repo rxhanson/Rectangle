@@ -48,6 +48,13 @@ class MultiWindowManager {
         case .cycleStackedWindowsBackward:
             StackCycleManager.cycle(forward: false, windowElement: parameters.windowElement, windowIsFocused: !parameters.preservesFocus)
             return true
+        case .stackAll:
+            // Taken before the alert: once it is up, Rectangle is frontmost.
+            let target = parameters.windowElement ?? AccessibilityElement.getFrontWindowElement()
+            if confirmStackAll() {
+                stackAllWindowsOnScreen(windowElement: target)
+            }
+            return true
         default:
             return false
         }
@@ -361,6 +368,61 @@ class MultiWindowManager {
         for (ind, w) in windows.enumerated() {
             cascadeWindow(w, screenFrame: screenFrame, delta: delta, index: ind)
         }
+    }
+
+    /// Moves every window on the screen to its top-left corner, keeping each
+    /// window's size, so they form one stack the stacked-window list can show.
+    /// The stack is in the list's alphabetical order with the first name on
+    /// top, so taking the top window off always uncovers the next name in the
+    /// list. Windows are raised last name first, which leaves the first on top.
+    static func stackAllWindowsOnScreen(windowElement: AccessibilityElement? = nil) {
+        guard let (screens, windows) = allWindowsOnScreen(windowElement: windowElement) else {
+            return
+        }
+        let screenFrame = screens.currentScreen.adjustedVisibleFrame().screenFlipped
+        for w in Array(stackOrder(windows).reversed()) {
+            var rect = w.frame
+            rect.origin = screenFrame.origin
+            rect.size.width = min(rect.size.width, screenFrame.size.width)
+            rect.size.height = min(rect.size.height, screenFrame.size.height)
+            w.setFrame(rect)
+            w.bringToFront()
+        }
+    }
+
+    /// Stacking every window on a screen is hard to undo by hand, so it asks
+    /// first, with the same "don't ask again" box macOS uses for this kind of
+    /// warning. Only a confirmed run can turn the question off.
+    private static func confirmStackAll() -> Bool {
+        if Defaults.stackAllSkipConfirmation.enabled { return true }
+        let alert = NSAlert()
+        alert.alertStyle = .critical
+        alert.messageText = String(localized: "Stack all windows on this screen?")
+        alert.informativeText = String(localized: "Every window on this screen moves to its top-left corner, in alphabetical order. They do not move back on their own.")
+        alert.addButton(withTitle: String(localized: "Stack Windows"))
+        alert.addButton(withTitle: String(localized: "Cancel"))
+        alert.showsSuppressionButton = true
+        alert.suppressionButton?.title = String(localized: "Don't ask again")
+        NSApp.activate(ignoringOtherApps: true)
+        let confirmed = alert.runModal() == .alertFirstButtonReturn
+        if confirmed && alert.suppressionButton?.state == .on {
+            Defaults.stackAllSkipConfirmation.enabled = true
+        }
+        return confirmed
+    }
+
+    /// Windows in the stacked-window list's order: by list title, Finder's
+    /// name sort, window id breaking ties.
+    static func stackOrder(_ windows: [AccessibilityElement]) -> [AccessibilityElement] {
+        let keyed = windows.map { w -> (AccessibilityElement, String, CGWindowID) in
+            let appName = w.pid.flatMap { NSRunningApplication(processIdentifier: $0)?.localizedName }
+            return (w, StackBadgeStackedWindow.listTitle(w.title, processName: appName), w.windowId ?? 0)
+        }
+        return keyed.sorted { lhs, rhs in
+            let comparison = lhs.1.localizedStandardCompare(rhs.1)
+            if comparison != .orderedSame { return comparison == .orderedAscending }
+            return lhs.2 < rhs.2
+        }.map { $0.0 }
     }
 
     private struct CascadeActiveAppParameters {

@@ -213,6 +213,17 @@ struct BehaviorSettingsView: View {
                                 .font(.caption)
                                 .foregroundColor(.secondary)
                         }
+                        Divider()
+                        VStack(alignment: .leading, spacing: 4) {
+                            HStack {
+                                Text("Stack all windows")
+                                Spacer()
+                                windowActionShortcutView(.stackAll)
+                            }
+                            Text("Move every window on the screen to its top-left corner, keeping their sizes, so the window list shows them all")
+                                .font(.caption)
+                                .foregroundColor(.secondary)
+                        }
                     }
                     .padding(.top, 4)
                     .padding(.leading, 12)
