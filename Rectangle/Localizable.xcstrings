@@ -9077,6 +9077,12 @@
             "value" : "ウインドウのあるディスプレイではなく、カーソルがあるディスプレイを使用します。"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os comandos usam a tela onde está o cursor, e não a tela da janela."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10351,6 +10357,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "based on display orientation"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "conforme a orientação da tela"
           }
         },
         "zh-Hans" : {
@@ -23030,6 +23042,12 @@
             "value" : "Liquid Glass for Blur footprint"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar Liquid Glass na pré-visualização desfocada"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27259,6 +27277,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "カーソルがあるディスプレイにウインドウを移動"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover a janela para a tela onde está o cursor"
           }
         },
         "zh-Hans" : {
