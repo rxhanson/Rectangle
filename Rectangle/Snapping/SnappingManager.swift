@@ -365,9 +365,10 @@ class SnappingManager {
             currentSnapArea = nil
             box?.orderOut(nil)
         case .leftMouseDown:
-            // Left alone, as every gesture was while listening stopped for a
-            // fullscreen window: no window lookup, no drag tracking.
+            // Decide ownership at mouse-down so crossing the floating divider later
+            // cannot steal a window's drag or turn a divider drag into a window snap.
             ignoringGesture = fullScreenGate.ignoresGesture(at: event.cgEvent?.location)
+                || (Defaults.windowDivider.enabled && WindowDividerManager.shared.containsPointerEvent(event))
             if ignoringGesture {
                 // A release that never arrived must not leave the previous
                 // gesture behind, as it would not have before.
@@ -377,6 +378,7 @@ class SnappingManager {
                 }
                 return
             }
+            if Defaults.windowDivider.enabled { WindowDividerManager.shared.handleInterruption(event) }
             beginNativeDrag()
             WindowAnimator.shared.finishForNewDrag()
             initialCursorLocation = event.cgEvent?.location

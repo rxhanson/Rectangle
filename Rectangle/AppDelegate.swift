@@ -146,6 +146,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         applicationToggle.reloadFromDefaults()
         shortcutManager.reloadFromDefaults()
         snappingManager.reloadFromDefaults()
+        WindowDividerManager.shared.refreshMonitoring()
         initializeTodo(false)
     }
     
@@ -156,6 +157,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         self.applicationToggle = ApplicationToggle(shortcutManager: shortcutManager)
         self.snappingManager = SnappingManager()
         self.stackBadgeManager = StackBadgeManager()
+        WindowDividerManager.shared.start()
         self.titleBarManager = TitleBarManager()
         self.greenButtonManager = GreenButtonManager()
         self.newWindowActionManager = NewWindowActionManager()
