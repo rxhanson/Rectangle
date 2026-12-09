@@ -46,6 +46,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
     func applicationDidFinishLaunching(_ aNotification: Notification) {
+        Defaults.overlayMaterial.migrateFootprintSetting()
         Defaults.loadFromSupportDir()
         migrateShowEighthsInMenu()
 

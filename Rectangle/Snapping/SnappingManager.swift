@@ -682,7 +682,7 @@ class SnappingManager {
     /// window has animated into it. This only applies while placement animates: an immediate
     /// placement needs no footprint to land in.
     private var footprintFollowsAnimatedPlacement: Bool {
-        WindowAnimator.enabled && Defaults.footprintBlur.enabled
+        WindowAnimator.enabled && Defaults.effectiveOverlayMaterial.usesBlur
     }
 
     private func snapPreviewCompletion() -> (() -> Void)? {
