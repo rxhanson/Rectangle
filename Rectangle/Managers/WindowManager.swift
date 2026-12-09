@@ -138,12 +138,8 @@ class WindowManager {
         let pendingDestination = windowAnimator.destination(for: windowElement)
         let currentWindowRect = pendingDestination ?? windowElement.frame
 
-        var lastRectangleAction = reconcileHistory(windowId: windowId, currentWindowRect: currentWindowRect,
-                                                   updateRestoreRect: parameters.updateRestoreRect)
-        if screens.forgetsLastAction, let windowId {
-            lastRectangleAction = nil
-            windowHistory.lastRectangleActions.removeValue(forKey: windowId)
-        }
+        let previousAction = windowId.flatMap { windowHistory.lastRectangleActions[$0] }
+        let lastRectangleAction = (screens.forgetsLastAction || currentWindowRect != previousAction?.rect) ? nil : previousAction
 
         let ignoreTodo = windowId.map { TodoManager.isTodoWindow($0) } ?? false
 
@@ -187,6 +183,17 @@ class WindowManager {
                                                                  sourceScreens: sourceScreens,
                                                                  destinationScreenIsCurrentScreen: !isMovedAcrossDisplays,
                                                                  lastRectangleAction: lastRectangleAction))
+
+        guard delegate?.acceptsPlacement != false else {
+            reject(parameters)
+            return nil
+        }
+
+        _ = reconcileHistory(windowId: windowId, currentWindowRect: currentWindowRect,
+                             updateRestoreRect: parameters.updateRestoreRect)
+        if screens.forgetsLastAction, let windowId {
+            windowHistory.lastRectangleActions.removeValue(forKey: windowId)
+        }
 
         if let delegate {
             calcResult = delegate.calcResult
@@ -252,6 +259,8 @@ class WindowManager {
         Logger.log("Window is already at its target frame")
         recordAction(windowId: move.windowId, resultingRect: move.currentWindowRect,
                      action: move.calcResult.resultingAction, subAction: move.calcResult.resultingSubAction)
+        Notification.Name.windowActionCompleted.post(object: WindowActionCompletion(result: move.result,
+                                                                                    achievedFrame: move.currentWindowRect))
         return true
     }
 
@@ -394,6 +403,8 @@ class WindowManager {
 
     private func finish(_ placement: ActivePlacement, resultingRect: CGRect) {
         postProcess(result: placement.move.result, resultingRect: resultingRect, incrementCount: !placement.animated)
+        Notification.Name.windowActionCompleted.post(object: WindowActionCompletion(result: placement.move.result,
+                                                                                    achievedFrame: resultingRect))
         placement.move.complete()
     }
 
@@ -460,7 +471,6 @@ class WindowManager {
             }
         }
         DiagnosticTrace.event("window-action-achieved", fields: evidence)
-        Notification.Name.windowActionCompleted.post()
         
         if Logger.logging {
             var logItems = ["\(result.action.name)",
