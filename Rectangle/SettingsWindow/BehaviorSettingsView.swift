@@ -314,7 +314,8 @@ struct BehaviorSettingsView: View {
                                         Text(TodoSidebarSide.left.title).tag(TodoSidebarSide.left)
                                         Text(TodoSidebarSide.right.title).tag(TodoSidebarSide.right)
                                     }
-                                    .frame(width: 90)
+                                    .labelsHidden()
+                                    .fixedSize()
                                 }
                                 
                                 HStack {

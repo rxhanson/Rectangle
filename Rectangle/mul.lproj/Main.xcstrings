@@ -842,7 +842,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "При повторе перемещения или изменения размеров до трети или половины окна оно будет перемещено на следующий экран вместо изменения размеров."
+            "value" : "При повторе перемещения или изменения размеров до трети или половины окна оно будет перемещено на следующий дисплей вместо изменения размеров."
           }
         },
         "sk" : {
@@ -2198,7 +2198,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выход из Rectangle"
+            "value" : "Завершить Rectangle"
           }
         },
         "sk" : {
@@ -2396,7 +2396,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "О Rectangle"
+            "value" : "О приложении «Rectangle»"
           }
         },
         "sk" : {
@@ -2594,7 +2594,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Редактировать"
+            "value" : "Правка"
           }
         },
         "sk" : {
@@ -3926,7 +3926,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выход из Rectangle"
+            "value" : "Завершить Rectangle"
           }
         },
         "sk" : {
@@ -4184,6 +4184,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estilo de animação"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стиль анимации"
           }
         },
         "uk" : {
@@ -5475,6 +5481,12 @@
             "value" : "Aparência do desfoque"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оформление размытия"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5544,6 +5556,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desfocar pré-visualização"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Размытый предпросмотр"
           }
         },
         "uk" : {
@@ -5909,7 +5927,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Использовать выбранное для поиска"
+            "value" : "Найти выбранное"
           }
         },
         "sk" : {
@@ -6425,7 +6443,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не авторизован для управления компьютером"
+            "value" : "Нет доступа к управлению окнами"
           }
         },
         "sk" : {
@@ -6689,6 +6707,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conflito com a organização lado a lado do macOS"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS и Rectangle мешают друг другу"
           }
         },
         "sk" : {
@@ -7670,7 +7694,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Игнорировать frontmost.app"
+            "value" : "Выключить для frontmost.app"
           }
         },
         "sk" : {
@@ -7774,6 +7798,12 @@
             "value" : "Escuro"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Темное"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7843,6 +7873,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Redimensionamento direto"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прямое изменение размера"
           }
         },
         "uk" : {
@@ -7920,6 +7956,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desativar no macOS"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключить в macOS"
           }
         },
         "sk" : {
@@ -8005,6 +8047,12 @@
             "value" : "Desativar no Rectangle"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключить в Rectangle"
+          }
+        },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8086,6 +8134,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ignorar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрыть"
           }
         },
         "sk" : {
@@ -8551,6 +8605,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A organização lado a lado ao arrastar para a borda da tela está ativada no Rectangle e no macOS."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оба раскладывают окна, когда Вы перетягиваете их к краю экрана. Оставьте что-то одно."
           }
         },
         "sk" : {
@@ -9181,6 +9241,12 @@
             "value" : "Oitavos"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/8 экрана"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9261,7 +9327,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дополнительные горячие клавиши"
+            "value" : "Дополнительные сочетания клавиш"
           }
         },
         "uk" : {
@@ -9429,7 +9495,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Помощь"
+            "value" : "Справка"
           }
         },
         "sk" : {
@@ -9939,7 +10005,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rectangle Справка"
+            "value" : "Справка Rectangle"
           }
         },
         "sk" : {
@@ -10041,6 +10107,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seguir o sistema"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как в системе"
           }
         },
         "uk" : {
@@ -10710,7 +10782,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "О программе"
+            "value" : "О приложении"
           }
         },
         "sk" : {
@@ -11220,7 +11292,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вставка"
+            "value" : "Вставить"
           }
         },
         "sk" : {
@@ -11574,7 +11646,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Просмотр"
+            "value" : "Вид"
           }
         },
         "sk" : {
@@ -12084,7 +12156,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Проверить обновления…"
+            "value" : "Проверить наличие обновлений…"
           }
         },
         "sk" : {
@@ -12438,7 +12510,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Просмотр"
+            "value" : "Вид"
           }
         },
         "sk" : {
@@ -14280,7 +14352,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "О Rectangle"
+            "value" : "О приложении"
           }
         },
         "sk" : {
@@ -14616,7 +14688,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вернуть к сохранённому"
+            "value" : "Вернуть к сохраненному"
           }
         },
         "sv-SE" : {
@@ -14790,7 +14862,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показать всё"
+            "value" : "Показать все"
           }
         },
         "sk" : {
@@ -15365,7 +15437,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вынести всё вперёд"
+            "value" : "Вынести все вперед"
           }
         },
         "sv-SE" : {
@@ -15443,6 +15515,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Claro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Светлое"
           }
         },
         "uk" : {
@@ -15764,7 +15842,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Максимизировать"
+            "value" : "Развернуть"
           }
         },
         "sk" : {
@@ -16361,6 +16439,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nonos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/9 экрана"
           }
         },
         "uk" : {
@@ -18086,7 +18170,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Найти предыдущий"
+            "value" : "Найти ранее"
           }
         },
         "sk" : {
@@ -18290,7 +18374,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Минимизировать"
+            "value" : "Убрать в Dock"
           }
         },
         "sk" : {
@@ -19352,7 +19436,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Найти дальше"
+            "value" : "Найти далее"
           }
         },
         "sk" : {
@@ -20486,7 +20570,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите всё"
+            "value" : "Выбрать все"
           }
         },
         "sk" : {
@@ -20868,7 +20952,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Половинки"
+            "value" : "Половины"
           }
         },
         "sk" : {
@@ -20969,6 +21053,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dezesseis avos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 экрана"
           }
         },
         "uk" : {
@@ -21122,7 +21212,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Шестые"
+            "value" : "1/6 экрана"
           }
         },
         "sk" : {
@@ -22199,6 +22289,12 @@
             "value" : "Organizar em colunas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все окна столбцами"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22276,6 +22372,12 @@
             "value" : "Organizar em linhas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все окна рядами"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22339,6 +22441,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lado a lado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разложить все окна"
           }
         },
         "uk" : {
@@ -22410,6 +22518,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A organização lado a lado do macOS foi desativada"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS больше не раскладывает окна у краев экрана"
           }
         },
         "sk" : {
@@ -22487,6 +22601,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A organização lado a lado do Rectangle foi desativada"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle больше не раскладывает окна у краев экрана"
           }
         },
         "uk" : {
@@ -22716,6 +22836,12 @@
             "value" : "Para ajustar a organização lado a lado do macOS, acesse Ajustes do Sistema → Mesa e Dock → Janelas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Окна-плитки в macOS можно настроить здесь: Системные настройки → Рабочий стол и Dock → Окна"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22791,6 +22917,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Para reativá-la, acesse Ajustes do Sistema → Mesa e Dock → Janelas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы включить снова, откройте Системные настройки → Рабочий стол и Dock → Окна"
           }
         },
         "sk" : {
@@ -22870,6 +23002,12 @@
             "value" : "A organização lado a lado na borda superior da tela foi desativada no macOS"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS больше не раскладывает окна у верхнего края экрана"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22945,6 +23083,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lados superior/inferior"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Верхняя/нижняя половины"
           }
         },
         "uk" : {
@@ -23171,6 +23315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Duodécimos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/12 экрана"
           }
         },
         "uk" : {
@@ -23554,6 +23704,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atualização disponível…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступно обновление…"
           }
         },
         "uk" : {
@@ -24117,7 +24273,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скрыть другое"
+            "value" : "Скрыть остальные"
           }
         },
         "sk" : {
@@ -24321,7 +24477,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Авторизовать…"
+            "value" : "Разрешить доступ…"
           }
         },
         "sk" : {
@@ -25131,7 +25287,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сделать всё в верхнем регистре"
+            "value" : "Сделать все в верхнем регистре"
           }
         },
         "sv-SE" : {
@@ -25617,7 +25773,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Редактировать"
+            "value" : "Правка"
           }
         },
         "sk" : {
@@ -26169,7 +26325,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вставить и соотнести стили"
+            "value" : "Вставить и согласовать стиль"
           }
         },
         "sk" : {
@@ -26282,7 +26438,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Шаг ширины (px)"
+            "value" : "Менять ширину на (px)"
           }
         },
         "uk" : {
@@ -26357,6 +26513,12 @@
             "value" : "Não é possível reduzir mais a janela.\nAs janelas podem se sobrepor."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удается уменьшить окно.\nОкна могут перекрываться."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26421,6 +26583,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tamanho mínimo da janela atingido"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это окно нельзя сделать меньше"
           }
         },
         "uk" : {
@@ -26582,7 +26750,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Помощь"
+            "value" : "Справка"
           }
         },
         "sk" : {
@@ -26936,7 +27104,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Копировать"
+            "value" : "Скопировать"
           }
         },
         "sk" : {
@@ -27116,7 +27284,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Использовать всё"
+            "value" : "Использовать все"
           }
         },
         "sv-SE" : {
@@ -28141,7 +28309,7 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Настройки…"
           }
         },
@@ -28334,7 +28502,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выход из Rectangle"
+            "value" : "Завершить Rectangle"
           }
         },
         "sk" : {
