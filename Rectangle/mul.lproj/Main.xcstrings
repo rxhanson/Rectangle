@@ -2024,7 +2024,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перейти до повноекранного режиму"
+            "value" : "Увійти до повноекранного режиму"
           }
         },
         "vi" : {
@@ -2222,7 +2222,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вийти з Rectangle"
+            "value" : "Завершити Rectangle"
           }
         },
         "vi" : {
@@ -2420,7 +2420,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Про Rectangle"
+            "value" : "Про програму «Rectangle»"
           }
         },
         "vi" : {
@@ -2618,7 +2618,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Редагувати"
+            "value" : "Редагування"
           }
         },
         "vi" : {
@@ -3950,7 +3950,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вийти з Rectangle"
+            "value" : "Завершити Rectangle"
           }
         },
         "vi" : {
@@ -5735,7 +5735,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Налаштування…"
+            "value" : "Параметри…"
           }
         },
         "vi" : {
@@ -5933,7 +5933,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Використовувати виділення для пошуку"
+            "value" : "Використати вибране для пошуку"
           }
         },
         "vi" : {
@@ -6449,7 +6449,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не авторизовано для керування вашим комп’ютером"
+            "value" : "Немає доступу до керування вікнами"
           }
         },
         "vi" : {
@@ -6700,7 +6700,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Конфлікт із розкладанням вікон macOS"
+            "value" : "macOS і Rectangle заважають одне одному"
           }
         },
         "vi" : {
@@ -7694,7 +7694,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ігнорувати frontmost.app"
+            "value" : "Вимкнути для frontmost.app"
           }
         },
         "vi" : {
@@ -8562,7 +8562,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкладання вікон перетягуванням до краю екрана увімкнено і в Rectangle, і в macOS."
+            "value" : "Обидва розкладають вікна, коли ви перетягуєте їх до краю екрана. Залиште щось одне."
           }
         },
         "vi" : {
@@ -9184,7 +9184,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Восьмі"
+            "value" : "1/8 екрана"
           }
         },
         "vi" : {
@@ -9267,7 +9267,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Додаткові комбінації клавіш"
+            "value" : "Додаткові клавіатурні скорочення"
           }
         },
         "vi" : {
@@ -9963,7 +9963,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Довідка по Rectangle"
+            "value" : "Довідка Rectangle"
           }
         },
         "vi" : {
@@ -11598,7 +11598,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вигляд"
+            "value" : "Перегляд"
           }
         },
         "vi" : {
@@ -12108,7 +12108,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перевірити оновлення…"
+            "value" : "Перевірити наявність оновлень…"
           }
         },
         "vi" : {
@@ -12462,7 +12462,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вигляд"
+            "value" : "Перегляд"
           }
         },
         "vi" : {
@@ -14814,7 +14814,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показати все"
+            "value" : "Показати всі"
           }
         },
         "vi" : {
@@ -15065,7 +15065,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Більша ширина"
+            "value" : "Збільшити ширину"
           }
         },
         "vi" : {
@@ -15788,7 +15788,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Максимізувати"
+            "value" : "Розгорнути"
           }
         },
         "vi" : {
@@ -16366,7 +16366,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дев'яті"
+            "value" : "1/9 екрана"
           }
         },
         "vi" : {
@@ -20510,7 +20510,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виділити все"
+            "value" : "Вибрати все"
           }
         },
         "vi" : {
@@ -20708,7 +20708,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перейти до виділеного"
+            "value" : "Перейти до вибраного"
           }
         },
         "vi" : {
@@ -20974,7 +20974,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Шістнадцяті"
+            "value" : "1/16 екрана"
           }
         },
         "vi" : {
@@ -21146,7 +21146,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Шості"
+            "value" : "1/6 екрана"
           }
         },
         "vi" : {
@@ -21425,7 +21425,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Менша ширина"
+            "value" : "Зменшити ширину"
           }
         },
         "vi" : {
@@ -22202,7 +22202,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкласти стовпцями"
+            "value" : "Усі вікна стовпцями"
           }
         },
         "zh-Hans" : {
@@ -22279,7 +22279,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкласти рядками"
+            "value" : "Усі вікна рядами"
           }
         },
         "zh-Hans" : {
@@ -22344,7 +22344,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкладання вікон"
+            "value" : "Розкласти всі вікна"
           }
         },
         "zh-Hans" : {
@@ -22421,7 +22421,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкладання вікон у macOS вимкнено"
+            "value" : "macOS більше не розкладає вікна біля країв екрана"
           }
         },
         "vi" : {
@@ -22492,7 +22492,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкладання вікон у Rectangle вимкнено"
+            "value" : "Rectangle більше не розкладає вікна біля країв екрана"
           }
         },
         "vi" : {
@@ -22719,7 +22719,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Щоб налаштувати розкладання вікон macOS, перейдіть до Системні параметри → Робочий стіл і Dock → Вікна"
+            "value" : "Закріплення вікон у macOS можна налаштувати тут: Системні параметри → Робочий стіл і Dock → Вікна"
           }
         },
         "vi" : {
@@ -22802,7 +22802,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Щоб увімкнути його знову, перейдіть до Системні параметри → Робочий стіл і Dock → Вікна"
+            "value" : "Щоб увімкнути знову, відкрийте Системні параметри → Робочий стіл і Dock → Вікна"
           }
         },
         "vi" : {
@@ -22873,7 +22873,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкладання вікон біля верхнього краю екрана в macOS тепер вимкнено"
+            "value" : "macOS більше не розкладає вікна біля верхнього краю екрана"
           }
         },
         "vi" : {
@@ -23176,7 +23176,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дванадцяті"
+            "value" : "1/12 екрана"
           }
         },
         "vi" : {
@@ -24141,7 +24141,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сховати інші"
+            "value" : "Сховати решту"
           }
         },
         "vi" : {
@@ -24345,7 +24345,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Авторизувати…"
+            "value" : "Надати доступ…"
           }
         },
         "vi" : {
@@ -25641,7 +25641,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Редагувати"
+            "value" : "Редагування"
           }
         },
         "vi" : {
@@ -26193,7 +26193,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вставити зі збереженням стилю"
+            "value" : "Вставити і допасувати стиль"
           }
         },
         "vi" : {
@@ -26288,7 +26288,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Крок ширини (пкс)"
+            "value" : "Змінювати ширину на (пкс)"
           }
         },
         "vi" : {
@@ -26426,7 +26426,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Досягнуто мінімального розміру вікна"
+            "value" : "Це вікно не можна зробити меншим"
           }
         },
         "zh-Hans" : {
@@ -26960,7 +26960,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Копіювати"
+            "value" : "Скопіювати"
           }
         },
         "vi" : {
@@ -28165,8 +28165,8 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Налаштування…"
+            "state" : "translated",
+            "value" : "Параметри…"
           }
         },
         "vi" : {
@@ -28358,7 +28358,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вийти з Rectangle"
+            "value" : "Завершити Rectangle"
           }
         },
         "vi" : {
