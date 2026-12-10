@@ -41,7 +41,10 @@ struct WindowMoveAnimation {
     }
 
     private static func profile(for source: ExecutionSource) -> WindowAnimationProfile {
-        source == .keyboardShortcut ? .keyboard : .standard
+        switch source {
+        case .keyboardShortcut, .trackpadGesture: return .keyboard
+        default: return .standard
+        }
     }
 }
 
