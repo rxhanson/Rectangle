@@ -59,6 +59,8 @@ class Defaults {
     static let installVersion = StringDefault(key: "installVersion")
     static let showAllActionsInMenu = OptionalBoolDefault(key: "showAllActionsInMenu")
     static let showAdditionalSizesInMenu = OptionalBoolDefault(key: "showAdditionalSizesInMenu")
+    static let extraSizesOnLargeDisplays = OptionalBoolDefault(key: "extraSizesOnLargeDisplays")
+    static let extraSizesMinPixelWidth = IntDefault(key: "extraSizesMinPixelWidth", defaultValue: 5120)
     static var SUHasLaunchedBefore: Bool { UserDefaults.standard.bool(forKey: "SUHasLaunchedBefore") }
     static let footprintAlpha = DoubleDefault(key: "footprintAlpha")
     static var effectiveFootprintAlpha: Double {
@@ -191,6 +193,8 @@ class Defaults {
         newWindowAction,
         showAllActionsInMenu,
         showAdditionalSizesInMenu,
+        extraSizesOnLargeDisplays,
+        extraSizesMinPixelWidth,
         footprintAlpha,
         footprintBorderWidth,
         footprintFade,

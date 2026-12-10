@@ -256,6 +256,28 @@
         }
       }
     },
+    "Displays at least this many physical pixels wide (for example, 5120 for a 5K or 40\" 5120x2160 ultrawide) automatically reveal the Extra sizes, including eighths." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Displays at least this many physical pixels wide (for example, 5120 for a 5K or 40\" 5120x2160 ultrawide) automatically reveal the Extra sizes, including eighths."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "物理宽度达到此像素数的显示器（例如 5K 显示器或 40 英寸 5120x2160 带鱼屏为 5120）会自动显示包括八等分在内的额外尺寸。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "物理寬度達到此像素數的顯示器（例如 5K 顯示器或 40 吋 5120x2160 寬螢幕為 5120）會自動顯示包括八等分在內的額外尺寸。"
+          }
+        }
+      }
+    },
     "%lld px" : {
       "localizations" : {
         "en" : {
@@ -1660,6 +1682,96 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "400"
+          }
+        }
+      }
+    },
+    "Minimum display pixel width" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum display pixel width"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示器最小像素宽度"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示器最小像素寬度"
+          }
+        }
+      }
+    },
+    "Remember Window Layout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remember Window Layout"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "记住窗口布局"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記住視窗佈局"
+          }
+        }
+      }
+    },
+    "Restore Window Layout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Window Layout"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复窗口布局"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢復視窗佈局"
+          }
+        }
+      }
+    },
+    "Show *Extra* sizes automatically on large displays" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show *Extra* sizes automatically on large displays"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在大尺寸显示器上自动显示*额外*尺寸"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在大尺寸顯示器上自動顯示*額外*尺寸"
           }
         }
       }
@@ -13855,6 +13967,12 @@
     },
     "Extra" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extra"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",

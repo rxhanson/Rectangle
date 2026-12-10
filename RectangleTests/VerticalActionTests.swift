@@ -160,7 +160,12 @@ class VerticalEighthActionTests: XCTestCase {
     }
 
     func testVerticalEighthActionsAreHiddenFromNormalUI() throws {
-        XCTAssertTrue(actions.allSatisfy(\.excludedFromMenu))
+        // Fork behavior: large displays auto-reveal the Extra vertical
+        // eighths, so they are hidden from the normal UI only on smaller
+        // displays. The tests run on whatever display the host has.
+        let expectedHidden = !LargeDisplayDetection.isLargeDisplayAvailable
+        XCTAssertEqual(actions.allSatisfy(\.excludedFromMenu), expectedHidden,
+                       "excludedFromMenu should track LargeDisplayDetection.isLargeDisplayAvailable")
         XCTAssertTrue(actions.allSatisfy { !$0.isDragSnappable })
 
         let controller = ShortcutsViewController()
@@ -184,7 +189,12 @@ class VerticalEighthActionTests: XCTestCase {
             collect(from: controller.outlineView(outlineView, child: index, ofItem: nil))
         }
 
-        XCTAssertTrue(found.isEmpty)
+        if expectedHidden {
+            XCTAssertTrue(found.isEmpty)
+        } else {
+            // On large displays every vertical eighth is exposed.
+            XCTAssertEqual(Set(found), Set(actions))
+        }
     }
 
     private func calculate(_ action: WindowAction,

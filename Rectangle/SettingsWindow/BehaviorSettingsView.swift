@@ -43,6 +43,14 @@ struct BehaviorSettingsView: View {
         return formatter
     }()
 
+    private static let pixelWidthFormatter: NumberFormatter = {
+        let formatter = NumberFormatter()
+        formatter.allowsFloats = false
+        formatter.minimum = 1024
+        formatter.maximum = 16384
+        return formatter
+    }()
+
     var body: some View {
         Form {
             // MARK: - Cycle Sizes & Window Behaviors
@@ -398,6 +406,22 @@ struct BehaviorSettingsView: View {
                         Toggle("Preserve side axis size for half actions, similar to Windows", isOn: $viewModel.halvesPreserveOtherAxisSize)
                         Toggle("Show warning when windows cannot be resized small enough", isOn: $viewModel.showMinimumWindowSizeWarning)
                         Toggle("Show *Extra* shortcuts in menu", isOn: $viewModel.showAdditionalSizesInMenu)
+                        Toggle("Show *Extra* sizes automatically on large displays", isOn: $viewModel.extraSizesOnLargeDisplays)
+                        if viewModel.extraSizesOnLargeDisplays {
+                            VStack(alignment: .leading, spacing: 2) {
+                                HStack {
+                                    Text("Minimum display pixel width")
+                                    Spacer()
+                                    TextField("", value: $viewModel.extraSizesMinPixelWidth, formatter: Self.pixelWidthFormatter)
+                                        .multilineTextAlignment(.trailing)
+                                        .frame(width: 90)
+                                    Stepper("", value: $viewModel.extraSizesMinPixelWidth, in: 1024...16384, step: 512)
+                                }
+                                Text("Displays at least this many physical pixels wide (for example, 5120 for a 5K or 40\" 5120x2160 ultrawide) automatically reveal the Extra sizes, including eighths.")
+                                    .font(.caption)
+                                    .foregroundColor(.secondary)
+                            }
+                        }
                         VStack(alignment: .leading, spacing: 2) {
                             Toggle("Mouse button shortcuts act on the window under the pointer", isOn: $viewModel.mouseButtonShortcutsUseWindowUnderCursor)
                             Text("Keyboard shortcuts always act on the focused window")

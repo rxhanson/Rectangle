@@ -26,6 +26,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var titleBarManager: TitleBarManager!
     private var greenButtonManager: GreenButtonManager!
     private var newWindowActionManager: NewWindowActionManager!
+    private var windowLayoutGuard: WindowLayoutGuard!
     
     private var settingsWindowController: NSWindowController?
     
@@ -73,8 +74,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         mainStatusMenu.autoenablesItems = false
         addMenuIcons()
         addWindowActionMenuItems()
+        self.windowLayoutGuard = WindowLayoutGuard()
 
         NotificationCenter.default.addObserver(self, selector: #selector(rebuildMenu), name: .showAdditionalSizesInMenuChanged, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(rebuildMenu), name: NSApplication.didChangeScreenParametersNotification, object: nil)
 
         updaterController = SPUStandardUpdaterController(updaterDelegate: nil, userDriverDelegate: self)
         
@@ -378,7 +381,7 @@ extension AppDelegate: NSMenuDelegate {
         windowAction.postMenu()
     }
     
-    func addWindowActionMenuItems(showAdditional: Bool = Defaults.showAdditionalSizesInMenu.userEnabled,
+    func addWindowActionMenuItems(showAdditional: Bool = LargeDisplayDetection.showAdditionalSizes,
                                   showAllActions: Bool = Defaults.showAllActionsInMenu.userEnabled) {
         let additionalSizeCategories: Set<WindowActionCategory> = [.eighths, .ninths, .twelfths, .sixteenths, .tiling]
         let submenuOnlyWhenAdditional: Set<WindowActionCategory> = [.thirds, .size]
@@ -438,8 +441,47 @@ extension AppDelegate: NSMenuDelegate {
 
         menuIndex += 1
         addTodoModeMenuItems(startingIndex: menuIndex)
-        // Track total dynamic items: window actions + separators + todo items (4 items + 1 separator)
+
+        // Window layout guard sits at the very top of the menu, above the
+        // window actions, for quick access before sleeping the displays.
+        let rememberItem = NSMenuItem(title: windowLayoutMenuTitle(),
+                                      action: #selector(rememberWindowLayout), keyEquivalent: "")
+        rememberItem.tag = Self.windowLayoutMenuTag
+        rememberItem.target = self
+        mainStatusMenu.insertItem(rememberItem, at: 0)
+
+        let restoreItem = NSMenuItem(title: String(localized: "Restore Window Layout"),
+                                     action: #selector(restoreWindowLayout), keyEquivalent: "")
+        restoreItem.target = self
+        mainStatusMenu.insertItem(restoreItem, at: 1)
+
+        mainStatusMenu.insertItem(NSMenuItem.separator(), at: 2)
+        menuIndex += 3
+        // Track total dynamic items: window actions + separators + todo items (4 items + 1 separator) + layout guard (2 items + 1 separator)
         dynamicMenuItemCount = menuIndex + 5
+    }
+
+    @objc func rememberWindowLayout() {
+        windowLayoutGuard.remember()
+        mainStatusMenu.item(withTag: Self.windowLayoutMenuTag)?.title = windowLayoutMenuTitle()
+    }
+
+    @objc func restoreWindowLayout() {
+        windowLayoutGuard.restore()
+        mainStatusMenu.item(withTag: Self.windowLayoutMenuTag)?.title = windowLayoutMenuTitle()
+    }
+
+    static let windowLayoutMenuTag = 201
+
+    /// "Remember Window Layout" plus the time of the saved snapshot when one
+    /// exists, so the menu shows how fresh the remembered layout is. The
+    /// date is included because the layout is usually kept overnight.
+    private func windowLayoutMenuTitle() -> String {
+        let base = String(localized: "Remember Window Layout")
+        guard let rememberedAt = windowLayoutGuard?.rememberedAt else { return base }
+        let formatter = DateFormatter()
+        formatter.dateFormat = "MM-dd HH:mm"
+        return "\(base) · \(formatter.string(from: rememberedAt))"
     }
 
     @objc func rebuildMenu() {

@@ -128,6 +128,18 @@ final class BehaviorSettingsViewModel {
             Notification.Name.showAdditionalSizesInMenuChanged.post()
         }
     }
+    var extraSizesOnLargeDisplays: Bool {
+        didSet {
+            Defaults.extraSizesOnLargeDisplays.enabled = extraSizesOnLargeDisplays
+            Notification.Name.showAdditionalSizesInMenuChanged.post()
+        }
+    }
+    var extraSizesMinPixelWidth: Int {
+        didSet {
+            Defaults.extraSizesMinPixelWidth.value = extraSizesMinPixelWidth
+            Notification.Name.showAdditionalSizesInMenuChanged.post()
+        }
+    }
     var cyclingOverlapOffset: Bool {
         didSet { Defaults.cyclingOverlapOffset.enabled = cyclingOverlapOffset }
     }
@@ -215,6 +227,8 @@ final class BehaviorSettingsViewModel {
         let vRatio = Defaults.verticalSplitRatio.value
         
         self.showAdditionalSizesInMenu = Defaults.showAdditionalSizesInMenu.userEnabled
+        self.extraSizesOnLargeDisplays = Defaults.extraSizesOnLargeDisplays.enabled ?? true
+        self.extraSizesMinPixelWidth = Defaults.extraSizesMinPixelWidth.value
         self.cyclingOverlapOffset = Defaults.cyclingOverlapOffset.userEnabled
         self.stackBadge = Defaults.stackBadge.userEnabled
         self.stackSameSizeOnly = Defaults.stackSameSizeOnly.userEnabled
@@ -277,6 +291,8 @@ final class BehaviorSettingsViewModel {
         let vRatio = Defaults.verticalSplitRatio.value
         
         self.showAdditionalSizesInMenu = Defaults.showAdditionalSizesInMenu.userEnabled
+        self.extraSizesOnLargeDisplays = Defaults.extraSizesOnLargeDisplays.enabled ?? true
+        self.extraSizesMinPixelWidth = Defaults.extraSizesMinPixelWidth.value
         self.cyclingOverlapOffset = Defaults.cyclingOverlapOffset.userEnabled
         self.stackBadge = Defaults.stackBadge.userEnabled
         self.stackSameSizeOnly = Defaults.stackSameSizeOnly.userEnabled

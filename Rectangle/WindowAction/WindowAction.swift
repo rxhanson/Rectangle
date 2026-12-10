@@ -228,11 +228,14 @@ enum WindowAction: Int, Codable {
     var excludedFromMenu: Bool {
         switch self {
         case .smallerWidth, .largerWidth, .topVerticalThird, .middleVerticalThird, .bottomVerticalThird, .topVerticalTwoThirds, .bottomVerticalTwoThirds,
-             .firstVerticalEighth, .secondVerticalEighth, .thirdVerticalEighth, .fourthVerticalEighth,
-             .fifthVerticalEighth, .sixthVerticalEighth, .seventhVerticalEighth, .lastVerticalEighth,
              .firstVerticalSixth, .secondVerticalSixth, .thirdVerticalSixth,
              .fourthVerticalSixth, .fifthVerticalSixth, .lastVerticalSixth,
              .cycleStackedWindows, .cycleStackedWindowsBackward: return true
+        case .firstVerticalEighth, .secondVerticalEighth, .thirdVerticalEighth, .fourthVerticalEighth,
+             .fifthVerticalEighth, .sixthVerticalEighth, .seventhVerticalEighth, .lastVerticalEighth:
+            // Full-height eighths stay hidden unless a display is wide
+            // enough for 8 columns to be practical (e.g. 5K/40" ultrawide).
+            return !LargeDisplayDetection.isLargeDisplayAvailable
         default: return false
         }
     }
