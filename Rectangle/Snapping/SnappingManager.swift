@@ -164,7 +164,8 @@ class SnappingManager {
         var lastAttemptOrigin: CGPoint
     }
     private var nativeSizeRestore: NativeSizeRestore?
-    var currentSnapArea: SnapArea?
+    private let fitPreview = SnappedWindowFitPreviewController()
+    var currentSnapArea: SnapArea? { didSet { if currentSnapArea == nil { fitPreview.reset() } } }
     var dragPrevY: Double?
     var dragRestrictionExpirationTimestamp: UInt64 = 0
     var dragRestrictionExpired: Bool { DispatchTime.now().uptimeMilliseconds > dragRestrictionExpirationTimestamp }
@@ -466,6 +467,7 @@ class SnappingManager {
             if !windowMoving {
                 guard let geometry = dragGeometry() else { return }
                 currentRect = geometry.currentFrame
+                if geometry.isMoving || geometry.isResizing { fitPreview.invalidate(windowID: windowId) }
                 if geometry.isMoving {
                     windowMoving = true
                     if let windowId {
@@ -487,20 +489,23 @@ class SnappingManager {
                 }
                 
                 if let snapArea = snapAreaContainingCursor(priorSnapArea: currentSnapArea, event: event) {
-                    if snapArea == currentSnapArea {
+                    if snapArea == currentSnapArea && !fitPreview.shouldRefresh(for: snapArea, at: event.timestamp) {
                         return
                     }
 
                     guard let currentRect = currentRect ?? dragGeometry()?.currentFrame else { return }
                     
-                    if Defaults.hapticFeedbackOnSnap.userEnabled {
+                    if snapArea != currentSnapArea, Defaults.hapticFeedbackOnSnap.userEnabled {
                         NSHapticFeedbackManager.defaultPerformer.perform(.alignment, performanceTime: .now)
                     }
                     
                     let currentWindow = Window(id: windowId, rect: currentRect)
                     
-                    if let newBoxRect = getBoxRect(hotSpot: snapArea, currentWindow: currentWindow) {
-                        showSnapPreview(in: newBoxRect, snapArea: snapArea)
+                    switch fitPreview.update(for: snapArea, sameArea: snapArea == currentSnapArea, at: event.timestamp,
+                                             window: currentWindow, element: windowElement, fallback: getBoxRect) {
+                    case .show(let newBoxRect): showSnapPreview(in: newBoxRect, snapArea: snapArea)
+                    case .hide: if box?.realIsVisible == true { box?.orderOut(nil) }
+                    case .unchanged: break
                     }
                     
                     currentSnapArea = snapArea
