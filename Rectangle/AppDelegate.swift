@@ -10,7 +10,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private let accessibilityAuthorization = AccessibilityAuthorization()
     private let statusItem = RectangleStatusItem.instance
     static let windowHistory = WindowHistory()
-    var updaterController: SPUStandardUpdaterController!
+    var updaterController: SPUStandardUpdaterController?
+    static var updatesThroughHomebrew: Bool {
+        Bundle.main.object(forInfoDictionaryKey: "RectangleUpdatesThroughHomebrew") as? String == "YES"
+    }
     var hasPendingUpdate = false {
         didSet {
             Notification.Name.updateAvailability.post()
@@ -76,9 +79,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         NotificationCenter.default.addObserver(self, selector: #selector(rebuildMenu), name: .showAdditionalSizesInMenuChanged, object: nil)
 
-        updaterController = SPUStandardUpdaterController(updaterDelegate: nil, userDriverDelegate: self)
-        
-        checkAutoCheckForUpdates()
+        if Self.updatesThroughHomebrew {
+            updatesMenuItem.isHidden = true
+        } else {
+            updaterController = SPUStandardUpdaterController(updaterDelegate: nil, userDriverDelegate: self)
+            checkAutoCheckForUpdates()
+        }
         
         Notification.Name.configImported.onPost(using: { _ in
             self.checkAutoCheckForUpdates()
@@ -135,7 +141,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func checkAutoCheckForUpdates() {
-        updaterController.updater.automaticallyChecksForUpdates = Defaults.SUEnableAutomaticChecks.enabled
+        updaterController?.updater.automaticallyChecksForUpdates = Defaults.SUEnableAutomaticChecks.enabled
     }
 
     func reloadWindowManagementAfterImport() {
@@ -290,7 +296,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
     @IBAction func checkForUpdates(_ sender: Any) {
-        updaterController.checkForUpdates(sender)
+        updaterController?.checkForUpdates(sender)
     }
     
     @IBAction func authorizeAccessibility(_ sender: Any) {

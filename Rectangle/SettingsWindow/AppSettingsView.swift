@@ -44,15 +44,21 @@ struct AppSettingsView: View {
             
             Section {
                 HStack {
-                    Button(viewModel.hasPendingUpdate ? "Update Available…" : "Check for Updates…") {
-                        viewModel.checkForUpdates()
+                    if AppDelegate.updatesThroughHomebrew {
+                        Text("Updates via Homebrew")
+                    } else {
+                        Button(viewModel.hasPendingUpdate ? "Update Available…" : "Check for Updates…") {
+                            viewModel.checkForUpdates()
+                        }
                     }
                     Spacer()
                     Text(viewModel.versionString)
                         .foregroundColor(.secondary)
                         .font(.callout)
                 }
-                Toggle("Check for updates automatically", isOn: $viewModel.checkForUpdatesAutomatically)
+                if !AppDelegate.updatesThroughHomebrew {
+                    Toggle("Check for updates automatically", isOn: $viewModel.checkForUpdatesAutomatically)
+                }
             }
 
             Section {

@@ -16,6 +16,24 @@ For macOS 10.13 and 10.14: [v0.73](https://github.com/rxhanson/Rectangle/release
 
 ## Installation
 
+### Freeform fork
+
+The [Freeform fork releases](https://github.com/gslava/Rectangle/releases) support macOS 14 and later. When switching from the official cask, export your settings from the App tab, quit Rectangle, then run `brew uninstall --cask rectangle` before installing the fork.
+
+```sh
+brew tap gslava/rectangle https://github.com/gslava/Rectangle.git
+brew trust --cask gslava/rectangle/rectangle-freeform
+brew install --cask gslava/rectangle/rectangle-freeform
+```
+
+For later releases, quit Rectangle, upgrade the cask, then reopen the app.
+
+```sh
+brew update && brew upgrade --cask gslava/rectangle/rectangle-freeform
+```
+
+### Official Rectangle
+
 You can download the latest dmg from <https://rectangleapp.com> or the [Releases page](https://github.com/rxhanson/Rectangle/releases).
 
 Or install with brew cask:
@@ -40,6 +58,12 @@ Drag a window to the edge of the screen. When the mouse cursor reaches the edge 
 | Bottom left or right third, then drag to bottom center | First or last two thirds, respectively |
 
 In **Behavior** > **Extras**, enable **Animate windows** for smooth window resizing, or in **Snap Areas**, enable **Blur footprint** for a blurred snap preview. Both are off by default. Animated snapping keeps the selected edge or center aligned when an app limits its window size or aspect ratio. Dragging a snapped window starts restoring its previous size as the window begins moving, and a quick release lets the remaining restore animation continue. Far-right title-bar grabs can still show visible jumps. Title-bar double-click maximize/restore follows the same animation setting and timing as snapping. Window animation has been tested in known scenarios, but remains experimental because repeatedly updating the window's size and position during the transition may cause issues in some edge cases.
+
+### Freeform window positions
+
+In Settings > **Shortcuts**, expand **⋯** and **Extra**. Click **Select** beside one of **Freeform 1** to **Freeform 4**. The settings window steps aside and every display is dimmed, like when taking a screenshot of a selected area: drag over the area you want and release to save it. The preset's current area is shown with a dashed outline, and the size of the new one is shown beside the pointer. As in the screenshot selection, hold Space while dragging to move the selection, hold Option to resize it around the point where you started, and hold Shift to resize it in one direction only. Press Esc to cancel. Once an area is selected, the preset gets an icon showing where it is on the display, like the other positions. Assign a shortcut to move and resize the focused window to that area.
+
+Selections stay within the display's usable area, so they never cover the menu bar or the Dock. Each preset remembers its display. If that display is disconnected, the preset uses the same proportions on the focused window's display.
 
 ### Tile windows in rows or columns
 
