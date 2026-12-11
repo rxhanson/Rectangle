@@ -5,6 +5,12 @@ on:
     branches: ['**']
     tags: ['v*-freeform.*']
   pull_request:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing Freeform release tag to rebuild
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -16,6 +22,7 @@ defaults:
 env:
   MINIMUM_MACOS: '14.0'
   DMG_NAME: Rectangle-Freeform.dmg
+  RELEASE_TAG: ${{ inputs.release_tag || (github.ref_type == 'tag' && github.ref_name) || '' }}
 
 jobs:
   build:
@@ -24,6 +31,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: ${{ inputs.release_tag && format('refs/tags/{0}', inputs.release_tag) || '' }}
       - name: Test Rectangle
         run: |
           xcodebuild test -project Rectangle.xcodeproj -scheme Rectangle \
@@ -49,8 +57,8 @@ jobs:
           version=$(plutil -extract CFBundleShortVersionString raw "$info")
           build=$(plutil -extract CFBundleVersion raw "$info")
 
-          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$version-freeform.$build" ]]; then
-            echo "Tag $GITHUB_REF_NAME does not match app version $version ($build)." >&2
+          if [[ -n "$RELEASE_TAG" && "$RELEASE_TAG" != "v$version-freeform.$build" ]]; then
+            echo "Tag $RELEASE_TAG does not match app version $version ($build)." >&2
             exit 1
           fi
 
@@ -58,9 +66,13 @@ jobs:
           test "$(plutil -extract RectangleUpdatesThroughHomebrew raw "$info")" = YES
           test "$(plutil -extract LSMinimumSystemVersion raw "$info")" = "$MINIMUM_MACOS"
           codesign --verify --deep --strict "$app"
-          lipo "$executable" -verify_arch arm64 x86_64
+          architectures=$(xcrun lipo -archs "$executable")
 
           for architecture in arm64 x86_64; do
+            if [[ " $architectures " != *" $architecture "* ]]; then
+              echo "Expected $architecture in the archive. Found: $architectures" >&2
+              exit 1
+            fi
             minimum=$(xcrun vtool -arch "$architecture" -show-build "$executable" | awk '$1 == "minos" {print $2}')
             test "$minimum" = "$MINIMUM_MACOS"
             signing=$(codesign --display --arch "$architecture" --verbose=4 "$app" 2>&1)
@@ -83,7 +95,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: github.repository == 'gslava/Rectangle' && github.ref_type == 'tag'
+    if: github.repository == 'gslava/Rectangle' && (github.ref_type == 'tag' || github.event_name == 'workflow_dispatch')
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -103,7 +115,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [[ ! "$GITHUB_REF_NAME" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)-freeform\.([0-9]+)$ ]]; then
+          if [[ ! "$RELEASE_TAG" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)-freeform\.([0-9]+)$ ]]; then
             echo "Expected a release tag in the form v2.0.5-freeform.115." >&2
             exit 1
           fi
@@ -111,15 +123,15 @@ jobs:
           build="${BASH_REMATCH[2]}"
           git fetch origin main
           git switch --detach origin/main
-          git merge-base --is-ancestor "$GITHUB_SHA" HEAD
+          git merge-base --is-ancestor "refs/tags/$RELEASE_TAG" HEAD
 
-          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/rectangle-build/$DMG_NAME" \
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" "$RUNNER_TEMP/rectangle-build/$DMG_NAME" \
               --verify-tag --title "Rectangle Freeform $version ($build)" --notes-from-tag
           fi
 
           # On a retry, use the already-published asset so its cask checksum stays valid.
-          gh release download "$GITHUB_REF_NAME" --pattern "$DMG_NAME" --dir "$RUNNER_TEMP/published"
+          gh release download "$RELEASE_TAG" --pattern "$DMG_NAME" --dir "$RUNNER_TEMP/published"
           checksum=$(sha256sum "$RUNNER_TEMP/published/$DMG_NAME" | cut -d ' ' -f 1)
 
           cask=Casks/rectangle-freeform.rb
