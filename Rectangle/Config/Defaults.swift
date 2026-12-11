@@ -70,7 +70,7 @@ class Defaults {
         }
         return footprintAlpha.value
     }
-    static let footprintBorderWidth = FloatDefault(key: "footprintBorderWidth", defaultValue: 2)
+    static let footprintBorderWidth = DoubleDefault(key: "footprintBorderWidth", defaultValue: 2)
     static let footprintFade = OptionalBoolDefault(key: "footprintFade")
     static let footprintColor = JSONDefault<CodableColor>(key: "footprintColor")
     static let footprintBlur = BoolDefault(key: "footprintBlur")
