@@ -553,7 +553,7 @@
 			repositoryURL = "https://github.com/rxhanson/MASShortcut";
 			requirement = {
 				kind = revision;
-				revision = b92c12ab2af951fb093b038320639b4b30df51de;
+				revision = 30e95b68937745394bebcdf4f72fa4ce2d90cdb5;
 			};
 		};
 		9877B63B29C8AC3600F02D74 /* XCRemoteSwiftPackageReference "Sparkle" */ = {

@@ -22527,7 +22527,7 @@
         "sv-SE" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Left"
+            "value" : "Vänstra halvan"
           }
         },
         "tr" : {
@@ -23098,6 +23098,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "淺色"
+          }
+        }
+      }
+    },
+    "Liquid Glass for Blur footprint" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liquid Glass for Blur footprint"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Liquid Glass 模糊预览背景"
           }
         }
       }
