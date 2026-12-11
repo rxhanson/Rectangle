@@ -26,6 +26,37 @@ final class BehaviorSettingsViewModel {
             Defaults.cooperativeCornerResize.enabled = cooperativeCornerResize
         }
     }
+
+    private var reloadingDefaults = false
+
+    var windowDivider: Bool {
+        didSet {
+            guard !reloadingDefaults, oldValue != windowDivider else { return }
+            Defaults.windowDivider.enabled = windowDivider
+            WindowDividerManager.shared.refreshMonitoring()
+        }
+    }
+
+    var windowDividerEnhanced: Bool {
+        didSet {
+            guard !reloadingDefaults, oldValue != windowDividerEnhanced else { return }
+            Defaults.windowDividerEnhanced.enabled = windowDividerEnhanced
+            WindowDividerManager.shared.interrupt(animated: false)
+        }
+    }
+
+    func setDividerEnhancedFromSettings(_ enabled: Bool) {
+        windowDividerEnhanced = enabled
+        if enabled {
+            WindowDividerCapturePermission.guideIfNeeded(explanation: WindowDividerSnapshot.captureExplanation, onDecline: { [weak self] in
+                if let self {
+                    self.windowDividerEnhanced = false
+                } else {
+                    Defaults.windowDividerEnhanced.enabled = false
+                }
+            })
+        }
+    }
     
     var gapSize: Double
     var skipGapTopEdge: Bool {
@@ -189,6 +220,8 @@ final class BehaviorSettingsViewModel {
         self.selectedCycleSizes = isCycleChanged ? Defaults.selectedCycleSizes.value : CycleSize.defaultSizes
         self.cornerCycleExpansionMode = Defaults.cornerCycleExpansionAxis.value
         self.cooperativeCornerResize = Defaults.cooperativeCornerResize.enabled
+        self.windowDivider = Defaults.windowDivider.enabled
+        self.windowDividerEnhanced = Defaults.windowDividerEnhanced.enabled
         
         self.gapSize = Double(Defaults.gapSize.value)
         self.skipGapTopEdge = Defaults.skipGapTopEdge.enabled
@@ -246,11 +279,15 @@ final class BehaviorSettingsViewModel {
     }
     
     func reloadFromDefaults() {
+        reloadingDefaults = true
+        defer { reloadingDefaults = false }
         self.subsequentExecutionMode = Defaults.subsequentExecutionMode.value
         let isCycleChanged = Defaults.cycleSizesIsChanged.enabled
         self.selectedCycleSizes = isCycleChanged ? Defaults.selectedCycleSizes.value : CycleSize.defaultSizes
         self.cornerCycleExpansionMode = Defaults.cornerCycleExpansionAxis.value
         self.cooperativeCornerResize = Defaults.cooperativeCornerResize.enabled
+        self.windowDivider = Defaults.windowDivider.enabled
+        self.windowDividerEnhanced = Defaults.windowDividerEnhanced.enabled
         
         self.gapSize = Double(Defaults.gapSize.value)
         self.skipGapTopEdge = Defaults.skipGapTopEdge.enabled
