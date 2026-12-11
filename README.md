@@ -16,6 +16,24 @@ For macOS 10.13 and 10.14: [v0.73](https://github.com/rxhanson/Rectangle/release
 
 ## Installation
 
+### Freeform fork
+
+The [Freeform fork releases](https://github.com/gslava/Rectangle/releases) support macOS 14 and later. When switching from the official cask, export your settings from the App tab, quit Rectangle, then run `brew uninstall --cask rectangle` before installing the fork.
+
+```sh
+brew tap gslava/rectangle https://github.com/gslava/Rectangle.git
+brew trust --cask gslava/rectangle/rectangle-freeform
+brew install --cask gslava/rectangle/rectangle-freeform
+```
+
+For later releases, quit Rectangle, upgrade the cask, then reopen the app.
+
+```sh
+brew update && brew upgrade --cask gslava/rectangle/rectangle-freeform
+```
+
+### Official Rectangle
+
 You can download the latest dmg from <https://rectangleapp.com> or the [Releases page](https://github.com/rxhanson/Rectangle/releases).
 
 Or install with brew cask:

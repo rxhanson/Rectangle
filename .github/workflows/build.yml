@@ -1,44 +1,156 @@
 name: Build
 
-on: [push, pull_request]
+on:
+  push:
+    branches: ['**']
+    tags: ['v*-freeform.*']
+  pull_request:
 
-permissions: read-all
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
 
 env:
-  XCODE_PROJECT: "Rectangle.xcodeproj"
-  XCODE_SCHEME: "Rectangle"
-  CODE_SIGN_IDENTITY: "-"
-  BUILD_DIR: "build"
-  XCODE_ARCHIVE: "Rectangle.xcarchive"
-  APP_NAME: "Rectangle.app"
-  EXPORT_OPTIONS_PLIST: "exportOptions.plist"
-  DMG_NAME: "Rectangle"
-  DMG_FILE_NAME: "Rectangle.dmg"
+  MINIMUM_MACOS: '14.0'
+  DMG_NAME: Rectangle-Freeform.dmg
 
 jobs:
   build:
     runs-on: xcode-27
     steps:
-    - name: Checkout
-      uses: actions/checkout@v4
-    - name: Build
-      run: xcodebuild -project "$XCODE_PROJECT" -scheme "$XCODE_SCHEME" archive CODE_SIGN_IDENTITY="$CODE_SIGN_IDENTITY" -archivePath "$BUILD_DIR/$XCODE_ARCHIVE"
-    - name: Export
-      run: |
-        plutil -convert xml1 - -o "$EXPORT_OPTIONS_PLIST" << EOF
-          {
-            "destination": "export",
-            "method": "mac-application"
-          }
-        EOF
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test Rectangle
+        run: |
+          xcodebuild test -project Rectangle.xcodeproj -scheme Rectangle \
+            -destination 'platform=macOS' -parallel-testing-enabled NO \
+            -derivedDataPath "$RUNNER_TEMP/RectangleTests" \
+            CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= ENABLE_HARDENED_RUNTIME=NO \
+            RECTANGLE_UPDATES_THROUGH_HOMEBREW=YES \
+            MACOSX_DEPLOYMENT_TARGET="$MINIMUM_MACOS"
+      - name: Archive Rectangle
+        run: |
+          xcodebuild archive -project Rectangle.xcodeproj -scheme Rectangle \
+            -destination 'generic/platform=macOS' \
+            -archivePath "$RUNNER_TEMP/Rectangle.xcarchive" \
+            CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= ENABLE_HARDENED_RUNTIME=NO \
+            RECTANGLE_UPDATES_THROUGH_HOMEBREW=YES \
+            MACOSX_DEPLOYMENT_TARGET="$MINIMUM_MACOS" \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO
+      - name: Verify and package Rectangle
+        run: |
+          app="$RUNNER_TEMP/Rectangle.xcarchive/Products/Applications/Rectangle.app"
+          info="$app/Contents/Info.plist"
+          executable="$app/Contents/MacOS/Rectangle"
+          version=$(plutil -extract CFBundleShortVersionString raw "$info")
+          build=$(plutil -extract CFBundleVersion raw "$info")
 
-        xcodebuild -exportArchive -archivePath "$BUILD_DIR/$XCODE_ARCHIVE" -exportPath "$BUILD_DIR" -exportOptionsPlist "$EXPORT_OPTIONS_PLIST"
-    - name: Resign App
-      run: codesign --force --deep -s "$CODE_SIGN_IDENTITY" "$BUILD_DIR/$APP_NAME"
-    - name: Make DMG
-      run: hdiutil create -srcdir "$BUILD_DIR" -volname "$DMG_NAME" "$DMG_FILE_NAME"
-    - name: Upload
-      uses: actions/upload-artifact@v4
-      with:
-        name: Build
-        path: ${{ env.DMG_FILE_NAME }}
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$version-freeform.$build" ]]; then
+            echo "Tag $GITHUB_REF_NAME does not match app version $version ($build)." >&2
+            exit 1
+          fi
+
+          test "$(plutil -extract CFBundleIdentifier raw "$info")" = com.knollsoft.Rectangle
+          test "$(plutil -extract RectangleUpdatesThroughHomebrew raw "$info")" = YES
+          test "$(plutil -extract LSMinimumSystemVersion raw "$info")" = "$MINIMUM_MACOS"
+          codesign --verify --deep --strict "$app"
+          lipo -verify_arch arm64 x86_64 "$executable"
+
+          for architecture in arm64 x86_64; do
+            minimum=$(xcrun vtool -arch "$architecture" -show-build "$executable" | awk '$1 == "minos" {print $2}')
+            test "$minimum" = "$MINIMUM_MACOS"
+            signing=$(codesign --display --arch "$architecture" --verbose=4 "$app" 2>&1)
+            grep -q '^Signature=adhoc$' <<<"$signing"
+            if grep -Eq 'flags=.*\([^)]*runtime' <<<"$signing"; then
+              echo "Hardened Runtime is incompatible with this ad-hoc Sparkle build." >&2
+              exit 1
+            fi
+          done
+
+          staging="$RUNNER_TEMP/RectangleDMG"
+          mkdir -p "$staging"
+          ditto "$app" "$staging/Rectangle.app"
+          hdiutil create -quiet -volname 'Rectangle Freeform' -srcfolder "$staging" -format UDZO "$DMG_NAME"
+          hdiutil verify "$DMG_NAME"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Build
+          path: ${{ env.DMG_NAME }}
+          if-no-files-found: error
+
+  publish:
+    if: github.repository == 'gslava/Rectangle' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: rectangle-freeform-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: Build
+          path: ${{ runner.temp }}/rectangle-build
+      - name: Publish release and update the cask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)-freeform\.([0-9]+)$ ]]; then
+            echo "Expected a release tag in the form v2.0.5-freeform.115." >&2
+            exit 1
+          fi
+          version="${BASH_REMATCH[1]}"
+          build="${BASH_REMATCH[2]}"
+          git fetch origin main
+          git switch --detach origin/main
+          git merge-base --is-ancestor "$GITHUB_SHA" HEAD
+
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/rectangle-build/$DMG_NAME" \
+              --verify-tag --title "Rectangle Freeform $version ($build)" --notes-from-tag
+          fi
+
+          # On a retry, use the already-published asset so its cask checksum stays valid.
+          gh release download "$GITHUB_REF_NAME" --pattern "$DMG_NAME" --dir "$RUNNER_TEMP/published"
+          checksum=$(sha256sum "$RUNNER_TEMP/published/$DMG_NAME" | cut -d ' ' -f 1)
+
+          cask=Casks/rectangle-freeform.rb
+          if [[ -f "$cask" ]]; then
+            previous=$(sed -nE 's/^  version "[0-9.]+,([0-9]+)"$/\1/p' "$cask")
+            if [[ -n "$previous" ]] && (( 10#$previous > 10#$build )); then
+              exit 0
+            fi
+          fi
+
+          mkdir -p Casks
+          cat >"$cask" <<EOF
+          cask "rectangle-freeform" do
+            version "$version,$build"
+            sha256 "$checksum"
+
+            url "https://github.com/gslava/Rectangle/releases/download/v#{version.csv.first}-freeform.#{version.csv.second}/Rectangle-Freeform.dmg"
+            name "Rectangle Freeform"
+            desc "Window manager with four selectable Freeform presets"
+            homepage "https://github.com/gslava/Rectangle"
+
+            depends_on macos: ">= :sonoma"
+            conflicts_with cask: "rectangle"
+
+            app "Rectangle.app"
+          end
+          EOF
+          ruby -c "$cask"
+          git add -- "$cask"
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name=gslava -c user.email=itic1gm@gmail.com commit -m "Update Rectangle Freeform cask to $version ($build)"
+          git push origin HEAD:main
