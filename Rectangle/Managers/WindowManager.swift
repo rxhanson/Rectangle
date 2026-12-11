@@ -530,6 +530,6 @@ struct ExecutionParameters {
 }
 
 enum ExecutionSource {
-    case keyboardShortcut, dragToSnap, menuItem, url, titleBar, newWindow
+    case keyboardShortcut, dragToSnap, menuItem, url, titleBar, newWindow, trackpadGesture
 
 }

@@ -65,7 +65,7 @@ struct CooperativeResizeCoordinator {
 
     static func allowsResize(from source: ExecutionSource) -> Bool {
         switch source {
-        case .keyboardShortcut, .dragToSnap:
+        case .keyboardShortcut, .dragToSnap, .trackpadGesture:
             return true
         case .menuItem, .url, .titleBar, .newWindow:
             return false

@@ -138,6 +138,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         updaterController.updater.automaticallyChecksForUpdates = Defaults.SUEnableAutomaticChecks.enabled
     }
 
+    func applicationWillTerminate(_ notification: Notification) {
+        TrackpadGestureManager.shared.stop()
+    }
+
     func reloadWindowManagementAfterImport() {
         // Preferences can import before Accessibility is granted. The managers
         // will read those settings when accessibilityTrusted() creates them.
@@ -159,6 +163,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         self.greenButtonManager = GreenButtonManager()
         self.newWindowActionManager = NewWindowActionManager()
         self.initializeTodo()
+        TrackpadGestureManager.shared.start()
         checkForProblematicApps()
         MacTilingDefaults.checkForBuiltInTiling(skipIfAlreadyNotified: true)
     }
