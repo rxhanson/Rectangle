@@ -48,6 +48,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.delegate as! AppDelegate
     }
     
+    func applicationWillTerminate(_ notification: Notification) {
+        WindowSwitcher.shared.stop()
+    }
+
     func applicationDidFinishLaunching(_ aNotification: Notification) {
         Defaults.loadFromSupportDir()
         migrateShowEighthsInMenu()
@@ -190,6 +194,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         self.greenButtonManager = GreenButtonManager()
         self.newWindowActionManager = NewWindowActionManager()
         self.tiledWindowRaiser = TiledWindowRaiser(windowHistory: Self.windowHistory)
+        tiledWindowRaiser.onGroupsChanged = { WindowSwitcher.shared.publish(groups: $0, tiles: $1) }
+        WindowSwitcher.shared.onPickedAlone = { [weak tiledWindowRaiser] in tiledWindowRaiser?.leaveGroupAlone($0) }
+        WindowSwitcher.shared.start()
         self.initializeTodo()
         checkForProblematicApps()
         MacTilingDefaults.checkForBuiltInTiling(skipIfAlreadyNotified: true)

@@ -20,6 +20,11 @@ final class TiledWindowRaiser {
     private var previousApp: pid_t?
     private var activatedAt = Date.distantPast
     private var observers = [NSObjectProtocol]()
+    /// A window picked on its own in the window switcher: for this switch its group stays where it is.
+    private var alone: (window: CGWindowID, until: Date)?
+    /// Told the groups, and where Rectangle last placed each window, whenever they change: the window
+    /// switcher shows each group as one entry.
+    var onGroupsChanged: (([Set<CGWindowID>], [CGWindowID: CGRect]) -> Void)?
 
     init(windowHistory: WindowHistory) {
         self.windowHistory = windowHistory
@@ -70,8 +75,9 @@ final class TiledWindowRaiser {
 
     /// Rectangle just tiled `window` at `frame`: it leaves its old group and pairs with its neighbours.
     private func pair(_ window: CGWindowID, at frame: CGRect) {
+        defer { onGroupsChanged?(groups, windowHistory.lastRectangleActions.mapValues(\.rect)) }
         // Groups not kept up to date while off would be stale when the setting is turned back on.
-        guard Defaults.raiseTiledWindowsTogether.enabled else { groups = []; return }
+        guard Defaults.raiseTiledWindowsTogether.enabled || Defaults.windowSwitcher.enabled else { groups = []; return }
         let tiles = TiledWindowGroup.tiled(WindowUtil.getWindowList(forceRefresh: true), recorded: windowHistory.lastRectangleActions)
             .filter { $0.id != window }
         let display = Self.displayBounds(containing: CGPoint(x: frame.midX, y: frame.midY))
@@ -104,6 +110,12 @@ final class TiledWindowRaiser {
         }
     }
 
+    /// The window switcher brought `window` forward without its group. Long enough for the activation and
+    /// the app's focus report, both of which raise partners.
+    func leaveGroupAlone(_ window: CGWindowID) {
+        alone = (window, Date().addingTimeInterval(1.5))
+    }
+
     /// Apps that resize in whole characters, such as Terminal, stop a few points short of their tile.
     private static var tolerance: CGFloat { CGFloat(Defaults.gapSize.value) + 20 }
 
@@ -113,6 +125,7 @@ final class TiledWindowRaiser {
         let windows = WindowUtil.getWindowList(forceRefresh: true)
         let tiles = TiledWindowGroup.tiled(windows, recorded: windowHistory.lastRectangleActions).map(\.id)
         let groups = groups
+        let alone = alone
         guard !groups.isEmpty, !tiles.isEmpty else { return }
         // Accessibility calls wait for the app to answer; a hung app must not hold up Rectangle.
         raiseQueue.async {
@@ -125,6 +138,7 @@ final class TiledWindowRaiser {
                     self.lastFocused[pid, default: LastFocus(focusedId, at: Date())].focus(focusedId, onScreen: onScreen, at: Date())
                 }
             }
+            if let alone, alone.window == focusedId, Date() < alone.until { return }
             guard tiles.contains(focusedId), windows.first(where: { $0.level == 0 && $0.alpha > 0 })?.id == focusedId
             else { return }
             focused.setMessagingTimeout(Self.axTimeout)

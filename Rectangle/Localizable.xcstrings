@@ -9744,6 +9744,9 @@
         }
       }
     },
+    "Command-Tab shows the windows on the current Space, windows tiled together as one entry" : {
+
+    },
     "Commands use the display containing the cursor instead of the window." : {
       "localizations" : {
         "es" : {
@@ -18209,6 +18212,9 @@
           }
         }
       }
+    },
+    "Front app's windows" : {
+
     },
     "Gaps between windows" : {
       "localizations" : {
@@ -51100,6 +51106,15 @@
           }
         }
       }
+    },
+    "Window pictures need Screen Recording; without it, app icons are shown" : {
+
+    },
+    "Window switcher" : {
+
+    },
+    "Window Switcher" : {
+
     },
     "Window thumbnails need Screen Recording access. Icons and titles still work." : {
       "localizations" : {

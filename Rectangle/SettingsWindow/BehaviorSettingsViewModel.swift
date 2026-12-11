@@ -40,6 +40,14 @@ final class BehaviorSettingsViewModel {
             Defaults.raiseTiledWindowsTogether.enabled = raiseTiledWindowsTogether
         }
     }
+
+    var windowSwitcher: Bool {
+        didSet {
+            guard Defaults.windowSwitcher.enabled != windowSwitcher else { return }
+            Defaults.windowSwitcher.enabled = windowSwitcher
+            Notification.Name.windowSwitcherChanged.post()
+        }
+    }
     
     var gapSize: Double
     var skipGapTopEdge: Bool {
@@ -205,6 +213,7 @@ final class BehaviorSettingsViewModel {
         self.cooperativeCornerResize = Defaults.cooperativeCornerResize.enabled
         self.fitBesideSnappedWindows = Defaults.fitBesideSnappedWindows.enabled
         self.raiseTiledWindowsTogether = Defaults.raiseTiledWindowsTogether.enabled
+        self.windowSwitcher = Defaults.windowSwitcher.enabled
         
         self.gapSize = Double(Defaults.gapSize.value)
         self.skipGapTopEdge = Defaults.skipGapTopEdge.enabled
@@ -269,6 +278,7 @@ final class BehaviorSettingsViewModel {
         self.cooperativeCornerResize = Defaults.cooperativeCornerResize.enabled
         self.fitBesideSnappedWindows = Defaults.fitBesideSnappedWindows.enabled
         self.raiseTiledWindowsTogether = Defaults.raiseTiledWindowsTogether.enabled
+        self.windowSwitcher = Defaults.windowSwitcher.enabled
         
         self.gapSize = Double(Defaults.gapSize.value)
         self.skipGapTopEdge = Defaults.skipGapTopEdge.enabled
