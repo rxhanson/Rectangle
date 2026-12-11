@@ -58,7 +58,7 @@ jobs:
           test "$(plutil -extract RectangleUpdatesThroughHomebrew raw "$info")" = YES
           test "$(plutil -extract LSMinimumSystemVersion raw "$info")" = "$MINIMUM_MACOS"
           codesign --verify --deep --strict "$app"
-          lipo -verify_arch arm64 x86_64 "$executable"
+          lipo "$executable" -verify_arch arm64 x86_64
 
           for architecture in arm64 x86_64; do
             minimum=$(xcrun vtool -arch "$architecture" -show-build "$executable" | awk '$1 == "minos" {print $2}')
