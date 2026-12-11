@@ -141,7 +141,7 @@ jobs:
             desc "Window manager with four selectable Freeform presets"
             homepage "https://github.com/gslava/Rectangle"
 
-            depends_on macos: ">= :sonoma"
+            depends_on macos: :sonoma
             conflicts_with cask: "rectangle"
 
             app "Rectangle.app"
