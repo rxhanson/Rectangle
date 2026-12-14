@@ -389,24 +389,6 @@ struct BehaviorSettingsView: View {
                 }
             }
             
-            Section {
-                CustomDisclosureGroup {
-                    VStack(alignment: .leading, spacing: 12) {
-                        Divider()
-                        Toggle("Fit remaining space", isOn: $viewModel.fitBesideSnappedWindows)
-                            .accessibilityIdentifier("fitBesideSnappedWindows")
-                    }
-                    .padding(.leading, 12)
-                } label: {
-                    Label {
-                        Text("Adjacent Windows")
-                    } icon: {
-                        Image(systemName: "rectangle.grid.1x2")
-                            .rotationEffect(.degrees(90))
-                    }
-                }
-            }
-
             // MARK: - Extras
             Section {
                 CustomDisclosureGroup {
@@ -414,6 +396,8 @@ struct BehaviorSettingsView: View {
                         Divider()
                         Toggle("Animate windows", isOn: $viewModel.experimentalAnimations)
                         Toggle("Preserve side axis size for half actions, similar to Windows", isOn: $viewModel.halvesPreserveOtherAxisSize)
+                        Toggle("Fit remaining space on side actions", isOn: $viewModel.fitBesideSnappedWindows)
+                            .accessibilityIdentifier("fitBesideSnappedWindows")
                         Toggle("Show warning when windows cannot be resized small enough", isOn: $viewModel.showMinimumWindowSizeWarning)
                         Toggle("Show *Extra* shortcuts in menu", isOn: $viewModel.showAdditionalSizesInMenu)
                         VStack(alignment: .leading, spacing: 2) {
