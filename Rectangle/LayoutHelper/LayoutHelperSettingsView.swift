@@ -136,7 +136,7 @@ private struct LayoutHelperExampleView: View {
             .frame(height: 220)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Drag Notes to the left edge, then choose Research in Layout Helper to fill the right side.")
-            if LayoutHelperCapturePermission.previewsSupported && !previewsAllowed {
+            if !previewsAllowed {
                 Button("Enable Window Thumbnails…", action: enablePreviews)
                     .help(String(localized: "Window thumbnails need Screen Recording access. Icons and titles still work."))
             }

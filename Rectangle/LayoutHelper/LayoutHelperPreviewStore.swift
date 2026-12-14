@@ -7,18 +7,13 @@ enum LayoutHelperCapturePermission {
     private static var revision = 0
     private static var checkedAt: TimeInterval = -.infinity
 
-    static var previewsSupported: Bool {
-        if #available(macOS 14, *) { return true }
-        return false
-    }
-
     /// The last known Screen Recording state. Call `refresh()` to update it; `changed` is posted when it flips.
     private(set) static var previewsAllowed = false
 
     /// Re-checks Screen Recording access in the background, at most once a second.
     /// A permission request in progress takes precedence over the result.
     static func refresh() {
-        guard previewsSupported, !checking, !requesting,
+        guard !checking, !requesting,
               ProcessInfo.processInfo.systemUptime - checkedAt > 1 else { return }
         checking = true
         let previous = revision
@@ -40,7 +35,7 @@ enum LayoutHelperCapturePermission {
     }
 
     static func requestHelperPreviews() {
-        guard #available(macOS 14, *), !requesting else { return }
+        guard !requesting else { return }
         requesting = true
         revision += 1
         Task { @MainActor in
@@ -232,7 +227,7 @@ final class LayoutHelperPreviewStore {
     private var deliver: ((LayoutHelperPreviewKey, NSImage) -> Void)?
     private var failureDelivery: ((LayoutHelperPreviewKey) -> Void)?
     private var expiry: DispatchWorkItem?, pressure: DispatchSourceMemoryPressure?
-    private var contentTask: Any?, contentDate: TimeInterval = 0
+    private var contentTask: Task<SCShareableContent?, Never>?, contentDate: TimeInterval = 0
     private var failures: [LayoutHelperPreviewKey: TimeInterval] = [:]
     private var suspensionReasons = Set<String>()
     private var waitsForFootprint = true
@@ -240,7 +235,7 @@ final class LayoutHelperPreviewStore {
 
     private lazy var queue: LayoutHelperCaptureQueue<LayoutHelperPreviewKey, CGImage> = {
         let queue = LayoutHelperCaptureQueue<LayoutHelperPreviewKey, CGImage>(maxConcurrent: 4) { [weak self] key in
-            guard #available(macOS 14, *), let self, self.canCapture else { return nil }
+            guard let self, self.canCapture else { return nil }
             return await self.capture(key)
         }
         queue.completed = { [weak self] key, image in
@@ -283,7 +278,7 @@ final class LayoutHelperPreviewStore {
     func request(_ keys: [LayoutHelperPreviewKey], waitForFootprint: Bool = true,
                  onFailure: ((LayoutHelperPreviewKey) -> Void)? = nil,
                  deliver: ((LayoutHelperPreviewKey, NSImage) -> Void)? = nil) {
-        guard #available(macOS 14, *), canCapture else {
+        guard canCapture else {
             clear()
             return
         }
@@ -337,7 +332,7 @@ final class LayoutHelperPreviewStore {
         }
     }
 
-    @MainActor @available(macOS 14.0, *)
+    @MainActor
     private func capture(_ key: LayoutHelperPreviewKey) async -> CGImage? {
         if waitsForFootprint { await waitForFootprint() }
         guard !Task.isCancelled, canCapture else { return nil }
@@ -346,7 +341,7 @@ final class LayoutHelperPreviewStore {
             contentDate = now
             contentTask = Task { try? await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: false) }
         }
-        guard let task = contentTask as? Task<SCShareableContent?, Never>,
+        guard let task = contentTask,
               let content = await task.value,
               let window = content.windows.first(where: { $0.windowID == key.id && $0.owningApplication?.processID == key.pid }),
               !Task.isCancelled, canCapture else { return nil }
@@ -371,7 +366,6 @@ final class LayoutHelperPreviewStore {
         return CGSize(width: max(1, floor(size.width * scale)), height: max(1, floor(size.height * scale)))
     }
 
-    @available(macOS 14.0, *)
     static func screenshotConfiguration(for size: CGSize, limit: CGSize = CGSize(width: 420, height: 260),
                                         sourceScale: CGFloat = 1) -> SCStreamConfiguration {
         let pixels = pixelSize(for: size, limit: limit, sourceScale: sourceScale)

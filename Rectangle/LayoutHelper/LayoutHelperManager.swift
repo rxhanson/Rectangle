@@ -475,8 +475,8 @@ final class LayoutHelperManager {
                                           isCurrentWindow: id == currentWindowID,
                                           previewKey: delivery.keys[id], isMinimized: snapshot.isMinimized)
         }
-        let offerPermission = LayoutHelperCapturePermission.previewsSupported && !LayoutHelperCapturePermission.previewsAllowed
-        let waitForPreviews = LayoutHelperCapturePermission.previewsSupported && !offerPermission
+        let offerPermission = !LayoutHelperCapturePermission.previewsAllowed
+        let waitForPreviews = !offerPermission
         let remaining = openCells.dropFirst()
             .map { layout.target(for: layout.cells[$0]).screenFlipped }
         let images = offerPermission ? [:] : delivery.cachedImages(for: items.map(\.id))
@@ -633,7 +633,6 @@ final class LayoutHelperManager {
         let requestPrefetchPreviews: () -> Void = { [weak self] in
             guard let self, Self.enabled, !self.panel.isVisible, self.layout == nil,
                   self.prefetchTarget?.screen === screen, self.prefetchTarget?.excludedID == id,
-                  LayoutHelperCapturePermission.previewsSupported,
                   LayoutHelperCapturePermission.previewsAllowed else { return }
             let keys = self.catalog.windows(on: screen)
                 .filter { $0.id != id }
