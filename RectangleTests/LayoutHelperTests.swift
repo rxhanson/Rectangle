@@ -176,8 +176,8 @@ final class LayoutHelperTests: XCTestCase {
 
         let full = CGRect(x: -1280, y: 30, width: 1280, height: 800)
         let reserved = CGRect(x: -1090, y: 30, width: 1090, height: 800)
-        XCTAssertEqual(LayoutHelperManager.effectiveWorkArea(for: 25, reservedFor: { 25 }, adjustedFrame: { $0 ? full : reserved }), full)
-        XCTAssertEqual(LayoutHelperManager.effectiveWorkArea(for: 71, reservedFor: { 25 }, adjustedFrame: { $0 ? full : reserved }), reserved)
+        XCTAssertEqual(LayoutHelperManager.effectiveWorkArea(for: 25, todoWindowID: { 25 }, frame: { $0 ? full : reserved }), full)
+        XCTAssertEqual(LayoutHelperManager.effectiveWorkArea(for: 71, todoWindowID: { 25 }, frame: { $0 ? full : reserved }), reserved)
     }
 
     func testFixedSizeAndConstrainedPlacementAlignWithoutUnwantedResize() throws {

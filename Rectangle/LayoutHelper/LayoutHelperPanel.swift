@@ -162,7 +162,7 @@ final class LayoutHelperPanel: LayoutHelperSurface {
     override var canBecomeKey: Bool { true }
 
     var visiblePreviewIDs: [CGWindowID] {
-        cards.filter { $0.superview?.visibleRect.intersects($0.frame) == true }.map { $0.item.id }
+        cards.filter(isScrolledIntoView).map { $0.item.id }
     }
 
     var previewRequestIDs: [CGWindowID] {
@@ -174,8 +174,19 @@ final class LayoutHelperPanel: LayoutHelperSurface {
     }
 
     var missingVisiblePreviewIDs: [CGWindowID] {
-        cards.filter { $0.isHidden && $0.preview == nil && $0.superview?.visibleRect.intersects($0.frame) == true }
+        cards.filter { $0.isHidden && $0.preview == nil && isScrolledIntoView($0) }
             .map { $0.item.id }
+    }
+
+    private func isScrolledIntoView(_ card: LayoutHelperCard) -> Bool {
+        card.superview?.visibleRect.intersects(card.frame) == true
+    }
+
+    private func publishVisiblePreviewIDs() {
+        let ids = visiblePreviewIDs
+        guard ids != visibleIDs else { return }
+        visibleIDs = ids
+        onVisiblePreviewsChanged?()
     }
 
     func owns(_ window: NSWindow?) -> Bool { window === self || backdrops.contains { $0 === window } }
@@ -234,18 +245,8 @@ final class LayoutHelperPanel: LayoutHelperSurface {
             let nextIDs = Set(displayItems.map(\.id))
             for card in oldCards where !nextIDs.contains(card.item.id) { card.removeFromSuperview() }
             candidateIDs = items.map(\.id)
-            cards = displayItems.map { item in
-                let reused = existingByID[item.id]
-                let card = reused ?? LayoutHelperCard(item: item)
-                let preserved = !offerPermission
-                    && reused?.item.previewKey == item.previewKey
-                    && reused?.item.sourceSize == item.sourceSize
-                    ? reused?.preview : nil
-                card.item = item; card.state = .off; card.preview = images[item.id] ?? preserved
-                card.isHidden = waitsForPreviews && card.preview == nil && !card.previewUnavailable
-                card.target = self; card.action = #selector(selectCard(_:))
-                if card.superview !== document { document.addSubview(card) }
-                return card
+            cards = displayItems.map {
+                bind(existingByID[$0.id] ?? LayoutHelperCard(item: $0), to: $0, images: images, in: document)
             }
             updatingPreviewLayout = true
             layoutCards(in: scroll, document: document, preserveScroll: false, initialImages: images)
@@ -277,6 +278,18 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         contentView?.layoutSubtreeIfNeeded(); displayIfNeeded()
         animatePresentation()
         if !isVisible { makeKeyAndOrderFront(nil) }
+    }
+
+    /// Points a new or reused card at `item`. A reused card keeps its preview only while the item's source is unchanged.
+    private func bind(_ card: LayoutHelperCard, to item: Item, images: [CGWindowID: NSImage],
+                      in document: NSView) -> LayoutHelperCard {
+        let keepsPreview = !showingPermission && card.item.previewKey == item.previewKey && card.item.sourceSize == item.sourceSize
+        let preview = images[item.id] ?? (keepsPreview ? card.preview : nil)
+        card.item = item; card.state = .off; card.preview = preview
+        card.isHidden = waitsForPreviews && card.preview == nil && !card.previewUnavailable
+        card.target = self; card.action = #selector(selectCard(_:))
+        if card.superview !== document { document.addSubview(card) }
+        return card
     }
 
     private func orderedItems(from items: [Item], images: [CGWindowID: NSImage], waitForPreviews: Bool,
@@ -399,14 +412,7 @@ final class LayoutHelperPanel: LayoutHelperSurface {
 
         candidateIDs = items.map(\.id)
         let displayItems = orderedItems(from: items, images: images, waitForPreviews: waitsForPreviews, preservingVisible: false)
-        cards = displayItems.map { item in
-            let card = LayoutHelperCard(item: item)
-            card.preview = images[item.id]
-            card.isHidden = waitsForPreviews && card.preview == nil
-            card.target = self; card.action = #selector(selectCard(_:))
-            document.addSubview(card)
-            return card
-        }
+        cards = displayItems.map { bind(LayoutHelperCard(item: $0), to: $0, images: images, in: document) }
         layoutCards(in: scroll, document: document, preserveScroll: false, initialImages: images)
 
         self.footerControls = footerControls + (showClose ? [close] : [])
@@ -419,8 +425,7 @@ final class LayoutHelperPanel: LayoutHelperSurface {
             object: scroll.contentView, queue: .main) { [weak self] _ in
                 guard let self else { return }
                 if !self.updatingPreviewLayout { self.finishPresentation() }
-                let ids = self.visiblePreviewIDs
-                if ids != self.visibleIDs { self.visibleIDs = ids; self.onVisiblePreviewsChanged?() }
+                self.publishVisiblePreviewIDs()
             }
     }
 
@@ -454,8 +459,7 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         if preserveScroll {
             scroll.contentView.scroll(to: scroll.contentView.constrainBoundsRect(CGRect(origin: origin, size: scroll.contentView.bounds.size)).origin)
             scroll.reflectScrolledClipView(scroll.contentView)
-            let ids = visiblePreviewIDs
-            if ids != visibleIDs { visibleIDs = ids; onVisiblePreviewsChanged?() }
+            publishVisiblePreviewIDs()
         }
     }
 
@@ -499,7 +503,7 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         animatePresentation(excluding: Set(cards.filter { !ids.contains($0.item.id) }.map { $0.item.id }), preserveExisting: true)
         updateKeyViews()
         if keyboardSelection, !(firstResponder is LayoutHelperCard), firstResponder === initialFirstResponder,
-           let visible = selectableCards.first(where: { $0.superview?.visibleRect.intersects($0.frame) == true }) {
+           let visible = selectableCards.first(where: isScrolledIntoView) {
             let origin = scrollView?.contentView.bounds.origin
             makeFirstResponder(visible)
             if let origin, let scroll = scrollView {
@@ -517,7 +521,7 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         if !preserveExisting { finishPresentation() }
         let reduceMotion = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         let entering = cards.filter {
-            !$0.isHidden && !existingIDs.contains($0.item.id) && $0.superview?.visibleRect.intersects($0.frame) == true
+            !$0.isHidden && !existingIDs.contains($0.item.id) && isScrolledIntoView($0)
         }
         let stagger = min(0.025, 0.1 / Double(max(1, entering.count - 1))), start = CACurrentMediaTime()
         let largest = entering.map { sqrt($0.frame.width * $0.frame.height) }.max() ?? 1

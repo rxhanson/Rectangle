@@ -23,6 +23,18 @@ final class LayoutHelperManager {
         let previousAction: RectangleAction?
     }
 
+    /// A window already placed in the layout, with the frame it must keep for the session to stay valid.
+    private struct RetainedWindow {
+        let id: CGWindowID
+        let pid: pid_t
+        var frame: CGRect
+    }
+
+    private struct PrefetchTarget {
+        let screen: NSScreen
+        let excludedID: CGWindowID?
+    }
+
     private(set) var token = UUID()
     private(set) var panel = LayoutHelperPanel()
     private var snapGeneration: UInt64 = 0
@@ -43,8 +55,7 @@ final class LayoutHelperManager {
     private var keyboardTriggered = false
     private var layout: LayoutHelperLayout?
     private var screen: NSScreen?
-    private var retained: [AccessibilityElement: CGRect] = [:]
-    private var retainedIdentities: [AccessibilityElement: (id: CGWindowID, pid: pid_t)] = [:]
+    private var retained: [AccessibilityElement: RetainedWindow] = [:]
     private var candidates: [CGWindowID: LayoutHelperWindowSnapshot] = [:]
     private var completedCells: Set<Int> = []
     private var currentCell: Int?
@@ -56,10 +67,12 @@ final class LayoutHelperManager {
     private var observers: [(NotificationCenter, NSObjectProtocol)] = []
     private var stageObservation: NSObject?
     private var monitoring = false
-    private var prefetchScreen: NSScreen?
-    private var prefetchExcludedID: CGWindowID?
+    private var prefetchTarget: PrefetchTarget?
 
     private init() {}
+
+    private var retainedIDs: Set<CGWindowID> { Set(retained.values.map(\.id)) }
+    private var anchorIDs: Set<CGWindowID> { Set([anchorWindowID].compactMap { $0 }) }
 
     func containsPointerEvent(_ event: NSEvent) -> Bool { panel.containsPointerEvent(event) }
 
@@ -187,10 +200,7 @@ final class LayoutHelperManager {
         guard let targetScreen = pending.screen
             ?? ScreenDetection().screenContaining(achievedFrame.screenFlipped, screens: NSScreen.screens)
             ?? NSScreen.main else { cancel(); return }
-        let workArea = Self.effectiveWorkArea(for: windowID, reservedFor: {
-            guard Defaults.todo.userEnabled, Defaults.todoMode.enabled, TodoManager.todoScreen == targetScreen else { return nil }
-            return TodoManager.cachedWindowID
-        }, adjustedFrame: { targetScreen.adjustedVisibleFrame($0) })
+        let workArea = Self.workArea(on: targetScreen, anchor: windowID)
         let isFixedSize = (!window.isResizable() && record.action.resizes) || window.isSystemDialog == true
         didSnap(action: record.action, subAction: record.subAction, window: window, windowID: windowID,
                 screen: targetScreen, workArea: workArea, achievedFrame: achievedFrame,
@@ -202,18 +212,15 @@ final class LayoutHelperManager {
         pendingSnap = nil
         anchorWindowID = nil
         if !preservePrefetch {
-            prefetchScreen = nil
-            prefetchExcludedID = nil
+            prefetchTarget = nil
+            catalog.stop()
+            previews.stop()
         }
         if let placingWindow {
             LayoutHelperPlacement.shared.cancel(placingWindow)
             WindowAnimator.shared.cancel(for: placingWindow)
         }
         placingWindow = nil
-        if !preservePrefetch {
-            catalog.stop()
-            previews.stop()
-        }
         pending?.cancel(); pending = nil
         cancelImageDelivery()
         cancelInitialReveal()
@@ -228,7 +235,7 @@ final class LayoutHelperManager {
         panel.dismiss()
         layout = nil; screen = nil; currentCell = nil
         selecting = false; statusMessage = nil
-        retained.removeAll(); retainedIdentities.removeAll()
+        retained.removeAll()
         candidates.removeAll(); completedCells.removeAll()
         return token
     }
@@ -237,7 +244,7 @@ final class LayoutHelperManager {
                  window: AccessibilityElement, windowID: CGWindowID,
                  screen: NSScreen, workArea: CGRect, achievedFrame: CGRect,
                  source: ExecutionSource, isFixedSize: Bool = false) {
-        let keepPrefetch = prefetchScreen === screen && !panel.isVisible && layout == nil
+        let keepPrefetch = prefetchTarget?.screen === screen && !panel.isVisible && layout == nil
         let requestToken = cancel(preservePrefetch: keepPrefetch)
         guard Self.enabled, Self.allows(source), !isFixedSize,
               let plan = LayoutHelperLayout.make(action: action, subAction: subAction,
@@ -255,13 +262,11 @@ final class LayoutHelperManager {
                   let actual = WindowUtil.getWindowList(ids: [windowID], forceRefresh: true)
                     .first(where: { $0.id == windowID && $0.pid == owner }), actual.isOnScreen,
                   LayoutHelperLayout.matches(actual.frame, achievedFrame) else { self.cancel(); return }
-            self.prefetchScreen = nil
-            self.prefetchExcludedID = nil
+            self.prefetchTarget = nil
             self.anchorWindowID = windowID
             self.keyboardTriggered = source == .keyboardShortcut
             self.layout = plan; self.screen = screen
-            self.retained = [window: achievedFrame]
-            self.retainedIdentities = [window: (windowID, owner)]
+            self.retained = [window: RetainedWindow(id: windowID, pid: owner, frame: achievedFrame)]
             self.catalog.didUpdate = { [weak self] in
                 guard let self, self.token == requestToken, !self.selecting else { return }
                 self.showNext()
@@ -293,20 +298,22 @@ final class LayoutHelperManager {
         }
     }
 
-    static func effectiveWorkArea(for anchorID: CGWindowID?, reservedFor: () -> CGWindowID?,
-                                  adjustedFrame: (Bool) -> CGRect) -> CGRect {
-        let reserved = adjustedFrame(false)
-        guard let anchorID, reservedFor() == anchorID else { return reserved }
-        return adjustedFrame(true)
+    /// The Todo sidebar normally reserves part of its screen, unless the anchor is the Todo window itself.
+    static func effectiveWorkArea(for anchorID: CGWindowID?, todoWindowID: () -> CGWindowID?,
+                                  frame: (_ ignoringTodo: Bool) -> CGRect) -> CGRect {
+        frame(anchorID != nil && todoWindowID() == anchorID)
+    }
+
+    private static func workArea(on screen: NSScreen, anchor anchorID: CGWindowID?) -> CGRect {
+        effectiveWorkArea(for: anchorID, todoWindowID: {
+            guard Defaults.todo.userEnabled, Defaults.todoMode.enabled, TodoManager.todoScreen == screen else { return nil }
+            return TodoManager.cachedWindowID
+        }, frame: { screen.adjustedVisibleFrame($0) })
     }
 
     private static func workAreaMatches(_ bounds: CGRect, on screen: NSScreen, for anchorID: CGWindowID?) -> Bool {
-        guard NSScreen.screens.contains(screen) else { return false }
-        let current = effectiveWorkArea(for: anchorID, reservedFor: {
-            guard Defaults.todo.userEnabled, Defaults.todoMode.enabled, TodoManager.todoScreen == screen else { return nil }
-            return TodoManager.cachedWindowID
-        }, adjustedFrame: { screen.adjustedVisibleFrame($0) })
-        return LayoutHelperLayout.matches(current.screenFlipped, bounds)
+        NSScreen.screens.contains(screen)
+            && LayoutHelperLayout.matches(workArea(on: screen, anchor: anchorID).screenFlipped, bounds)
     }
 
     private func visibleOccupants(in plan: LayoutHelperLayout, on screen: NSScreen,
@@ -343,21 +350,18 @@ final class LayoutHelperManager {
         guard let layout, let screen, currentCell == cell,
               Self.workAreaMatches(layout.screen, on: screen, for: anchorWindowID),
               let occupants = visibleOccupants(in: layout, on: screen,
-                                               excluding: Set([anchorWindowID].compactMap { $0 }),
-                                               requireQualification: true,
-                                               excludingOccupants: Set(retainedIdentities.values.map(\.id)).union([id]))
+                                               excluding: anchorIDs, requireQualification: true,
+                                               excludingOccupants: retainedIDs.union([id]))
         else { return false }
         return !occupants.contains { layout.occupiedCells(by: $0.frame).contains(cell) }
     }
 
     private func retainedIsValid() -> Bool {
-        let ids = retainedIdentities.values.map(\.id)
-        let live = ids.isEmpty ? [] : WindowUtil.getWindowList(ids: ids, forceRefresh: true)
-        return retained.allSatisfy { window, frame in
-            guard let identity = retainedIdentities[window],
-                  let info = live.first(where: { $0.id == identity.id && $0.pid == identity.pid }),
+        let live = retained.isEmpty ? [] : WindowUtil.getWindowList(ids: Array(retainedIDs), forceRefresh: true)
+        return retained.values.allSatisfy { window in
+            guard let info = live.first(where: { $0.id == window.id && $0.pid == window.pid }),
                   info.isOnScreen else { return false }
-            return LayoutHelperLayout.matches(info.frame, frame)
+            return LayoutHelperLayout.matches(info.frame, window.frame)
         }
     }
 
@@ -369,14 +373,14 @@ final class LayoutHelperManager {
 
         let windows = catalog.windows(on: screen)
         var occupied = completedCells.union([layout.anchorIndex])
-        for frame in retained.values { occupied.formUnion(layout.occupiedCells(by: frame)) }
-        guard let occupants = visibleOccupants(in: layout, on: screen,
-                                               excluding: Set([anchorWindowID].compactMap { $0 }),
-                                               excludingOccupants: Set(retainedIdentities.values.map(\.id))) else { return }
+        for window in retained.values { occupied.formUnion(layout.occupiedCells(by: window.frame)) }
+        guard let occupants = visibleOccupants(in: layout, on: screen, excluding: anchorIDs,
+                                               excludingOccupants: retainedIDs) else { return }
         for window in occupants { occupied.formUnion(layout.occupiedCells(by: window.frame)) }
-        guard let next = layout.remaining(excluding: occupied).first else { cancel(); return }
+        let openCells = layout.remaining(excluding: occupied)
+        guard let next = openCells.first else { cancel(); return }
 
-        let occupiedIDs = Set(retainedIdentities.values.map(\.id) + occupants.map(\.id))
+        let occupiedIDs = retainedIDs.union(occupants.map(\.id))
         candidates = Dictionary(uniqueKeysWithValues: windows.filter { !occupiedIDs.contains($0.id) }.map { ($0.id, $0) })
         guard !candidates.isEmpty else {
             if !catalog.isRefreshing { cancel() }
@@ -400,11 +404,11 @@ final class LayoutHelperManager {
             return LayoutHelperPanel.Item(id: id, title: snapshot.title, icon: icons[snapshot.pid],
                                           sourceSize: snapshot.frame.size,
                                           isCurrentWindow: id == currentWindowID,
-                                          previewKey: snapshot.previewKey.on(screen), isMinimized: snapshot.isMinimized)
+                                          previewKey: previewKeys[id], isMinimized: snapshot.isMinimized)
         }
         let offerPermission = LayoutHelperCapturePermission.previewsSupported && !LayoutHelperCapturePermission.previewsAllowed
         let waitForPreviews = LayoutHelperCapturePermission.previewsSupported && !offerPermission
-        let remaining = layout.remaining(excluding: occupied).filter { $0 != next }
+        let remaining = openCells.dropFirst()
             .map { layout.target(for: layout.cells[$0]).screenFlipped }
         let deferQueued = panel.isVisible && imageDelivery != nil
         let images: [CGWindowID: NSImage] = offerPermission ? [:] : Dictionary(uniqueKeysWithValues: items.compactMap { item in
@@ -491,8 +495,7 @@ final class LayoutHelperManager {
                 }
                 AppDelegate.windowHistory.lastRectangleActions[snapshot.id] = RectangleAction(action: .specified, subAction: nil, rect: frame, count: 1)
                 self.completedCells.insert(selectedCell)
-                self.retained[window] = frame
-                self.retainedIdentities[window] = (snapshot.id, snapshot.pid)
+                self.retained[window] = RetainedWindow(id: snapshot.id, pid: snapshot.pid, frame: frame)
                 if Defaults.showMinimumWindowSizeWarning.userEnabled,
                    WindowSizeConstraint.isExceeded(requested: target, actual: frame, action: .specified, bundleId: { snapshot.bundleID }) {
                     if self.sizeWarning == nil { self.sizeWarning = WindowSizeWarning() }
@@ -600,8 +603,7 @@ final class LayoutHelperManager {
     }
 
     func cancelPrefetch() {
-        prefetchScreen = nil
-        prefetchExcludedID = nil
+        prefetchTarget = nil
         if !panel.isVisible && layout == nil {
             previews.stop()
             catalog.stop()
@@ -614,12 +616,11 @@ final class LayoutHelperManager {
             cancelPrefetch()
             return
         }
-        if prefetchScreen === screen && prefetchExcludedID == id { return }
-        prefetchScreen = screen
-        prefetchExcludedID = id
+        if let prefetchTarget, prefetchTarget.screen === screen, prefetchTarget.excludedID == id { return }
+        prefetchTarget = PrefetchTarget(screen: screen, excludedID: id)
         let requestPrefetchPreviews: () -> Void = { [weak self] in
             guard let self, Self.enabled, !self.panel.isVisible, self.layout == nil,
-                  self.prefetchScreen === screen, self.prefetchExcludedID == id,
+                  self.prefetchTarget?.screen === screen, self.prefetchTarget?.excludedID == id,
                   LayoutHelperCapturePermission.previewsSupported,
                   LayoutHelperCapturePermission.previewsAllowed else { return }
             let keys = self.catalog.windows(on: screen)

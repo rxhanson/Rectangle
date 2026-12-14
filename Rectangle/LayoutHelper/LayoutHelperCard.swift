@@ -7,6 +7,11 @@ enum LayoutHelperAppearance {
     static let outline = NSColor(calibratedWhite: 0.76, alpha: 1)
     static let selection = NSColor(calibratedWhite: 0.62, alpha: 1)
 
+    static func cardBackground(for appearance: NSAppearance) -> NSColor {
+        let level: CGFloat = appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? 0.12 : 1
+        return NSColor(srgbRed: level, green: level, blue: level, alpha: 1)
+    }
+
     static func cardPath(in rect: CGRect, radius: CGFloat = cardCornerRadius) -> CGPath {
         let clamped = max(0, min(radius, min(rect.width, rect.height) / 2))
         guard clamped > 0 else { return CGPath(rect: rect, transform: nil) }
@@ -150,8 +155,7 @@ final class LayoutHelperPreviewContent: NSView {
         guard let card = superview else { return }
         NSGraphicsContext.saveGraphicsState()
         NSBezierPath(cgPath: LayoutHelperAppearance.cardPath(in: card.bounds.offsetBy(dx: -frame.minX, dy: -frame.minY))).addClip()
-        let dark = effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
-        (previewBackground ?? NSColor(srgbRed: dark ? 0.12 : 1, green: dark ? 0.12 : 1, blue: dark ? 0.12 : 1, alpha: 1)).setFill()
+        (previewBackground ?? LayoutHelperAppearance.cardBackground(for: effectiveAppearance)).setFill()
         bounds.fill()
         if let image = preview ?? icon, image.size.width > 0, image.size.height > 0 {
             let cap: CGFloat = preview == nil ? 64 / max(image.size.width, image.size.height) : .greatestFiniteMagnitude
@@ -245,8 +249,7 @@ final class LayoutHelperCard: NSButton {
     override func draw(_ dirtyRect: NSRect) {
         NSGraphicsContext.saveGraphicsState()
         NSBezierPath(cgPath: LayoutHelperAppearance.cardPath(in: bounds)).addClip()
-        let dark = effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
-        NSColor(srgbRed: dark ? 0.12 : 1, green: dark ? 0.12 : 1, blue: dark ? 0.12 : 1, alpha: 1).setFill()
+        LayoutHelperAppearance.cardBackground(for: effectiveAppearance).setFill()
         bounds.fill()
         let hasPreview = artwork.preview != nil
         if hasPreview {
