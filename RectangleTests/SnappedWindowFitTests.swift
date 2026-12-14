@@ -158,6 +158,22 @@ final class SnappedWindowFitTests: XCTestCase {
         }
         XCTAssertEqual(plan.target, CGRect(x: fitBounds.minX + 720, y: fitBounds.minY, width: 480, height: fitBounds.height))
 
+        // An anchor resized after its snap fits beside its live frame, not the recorded one.
+        let resizedFrame = CGRect(x: fitBounds.minX, y: fitBounds.minY, width: 800, height: fitBounds.height)
+        let resizedList = [WindowInfo(id: 620_021, level: 0, frame: resizedFrame, pid: 123, processName: nil)]
+        guard case .fit(let resizedPlan) = SnappedWindowFit.preview(hotSpot: rightArea, currentWindow: window, windowElement: element,
+                                                                    opportunity: narrow, windowList: { resizedList }) else {
+            return XCTFail("Expected a fitted preview beside the resized anchor")
+        }
+        XCTAssertEqual(resizedPlan.target, CGRect(x: fitBounds.minX + 800, y: fitBounds.minY, width: 400, height: fitBounds.height))
+
+        // Dragged away from its edge, the anchor no longer qualifies.
+        let movedList = [WindowInfo(id: 620_021, level: 0, frame: resizedFrame.offsetBy(dx: 100, dy: 0), pid: 123, processName: nil)]
+        guard case .unchanged = SnappedWindowFit.preview(hotSpot: rightArea, currentWindow: window, windowElement: element,
+                                                         opportunity: narrow, windowList: { movedList }) else {
+            return XCTFail("Expected the ordinary preview once the anchor leaves its edge")
+        }
+
         Defaults.gapSize.value = 8
         let gappedBounds = SnappedWindowFit.effectiveBounds(bounds)
         let wideFrame = CGRect(x: gappedBounds.minX, y: gappedBounds.minY, width: gappedBounds.width - 2, height: gappedBounds.height)

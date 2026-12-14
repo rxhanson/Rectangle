@@ -61,13 +61,14 @@ struct SnappedWindowFit: Equatable {
         let windowInfo = windows[index]
         guard isExposed(windowInfo, inFront: windows[..<index], ignoring: id,
                         ignoredPID: ProcessInfo.processInfo.processIdentifier),
-              windowInfo.pid == opportunity.pid,
-              SnappedWindowFitGeometry.matches(windowInfo.frame, opportunity.frame) else {
+              windowInfo.pid == opportunity.pid else {
             SnappedWindowFitSession.shared.invalidate(opportunity)
             return .unchanged
         }
+        // Fit beside where the anchor is now, so resizing it after the snap still counts.
+        // The edge and full-height checks in resolve decide whether it still qualifies.
         return resolve(action: action, movingWindowID: id, target: target.screenFlipped, bounds: bounds,
-                       gap: gap, anchor: opportunity)
+                       gap: gap, anchor: opportunity.withFrame(windowInfo.frame))
     }
 
     static func effectiveBounds(_ screenFrame: CGRect) -> CGRect {
@@ -138,6 +139,10 @@ struct SnappedWindowFitOpportunity: Equatable {
     let action: WindowAction
     let frame: CGRect
     let bounds: CGRect
+
+    func withFrame(_ frame: CGRect) -> SnappedWindowFitOpportunity {
+        SnappedWindowFitOpportunity(id: id, pid: pid, action: action, frame: frame, bounds: bounds)
+    }
 
     func accepts(action incoming: WindowAction, movingWindowID: CGWindowID, bounds: CGRect) -> Bool {
         guard movingWindowID != id,
