@@ -446,7 +446,9 @@ final class LayoutHelperManager {
             guard let snapshot, let window = snapshot.accessibilityElement(),
                   self.retainedIsValid(), self.selectionTargetIsAvailable(selectedCell, excluding: id) else {
                 self.selecting = false; self.catalog.refresh()
-                self.showNext(message: snapshot == nil ? "That window is not responding. Try again." : "That window could not be placed. Try again.")
+                self.showNext(message: snapshot == nil
+                    ? String(localized: "That window is not responding. Try again.")
+                    : String(localized: "That window could not be placed. Try again."))
                 return
             }
             self.place(window, snapshot: snapshot, target: target, cell: selectedCell,
@@ -505,7 +507,9 @@ final class LayoutHelperManager {
                 self.showNext()
             case .failed:
                 self.catalog.resumeAfterPlacement()
-                self.showNext(message: snapshot.isMinimized ? "That window could not be restored. Try again." : "That window could not be placed. Try again.")
+                self.showNext(message: snapshot.isMinimized
+                    ? String(localized: "That window could not be restored. Try again.")
+                    : String(localized: "That window could not be placed. Try again."))
             case .cancelled:
                 self.cancel()
             }

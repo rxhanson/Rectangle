@@ -20,7 +20,7 @@ final class LayoutHelperCloseButton: NSButton {
 final class LayoutHelperPermissionButton: NSButton {
     init(target: AnyObject?, action: Selector) {
         super.init(frame: .zero)
-        title = "Enable previews…"
+        title = String(localized: "Enable previews…")
         self.target = target; self.action = action
         isBordered = false; bezelStyle = .rounded
         font = .systemFont(ofSize: 12, weight: .medium)
@@ -56,7 +56,7 @@ class LayoutHelperSurface: NSPanel {
         isReleasedWhenClosed = false; isOpaque = false; backgroundColor = .clear; hasShadow = false
         animationBehavior = .none; level = .floating; hidesOnDeactivate = false
         collectionBehavior = [.transient, .moveToActiveSpace]
-        title = "Layout Helper"; setAccessibilityLabel("Layout Helper")
+        title = String(localized: "Layout Helper"); setAccessibilityLabel(title)
         updateAppearance()
         for name in [Notification.Name.blurStyleChanged, .blurAppearanceChanged, .configImported, UserDefaults.didChangeNotification] {
             appearanceObservers.append(notifications.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
@@ -372,7 +372,8 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         let close = LayoutHelperCloseButton(title: "×", target: self, action: #selector(dismissPicker))
         close.isBordered = false; close.wantsLayer = true
         close.font = .systemFont(ofSize: 22, weight: .regular)
-        close.setAccessibilityLabel("Dismiss Layout Helper"); close.toolTip = "Dismiss (Escape)"
+        close.setAccessibilityLabel(String(localized: "Dismiss Layout Helper"))
+        close.toolTip = String(localized: "Dismiss (Escape)")
         let showClose = Defaults.layoutHelperCloseButton.enabled
         let closeSurface = BlurSurfaceView(
             frame: NSRect(x: width - LayoutHelperAppearance.controlInset - 15,
@@ -390,7 +391,7 @@ final class LayoutHelperPanel: LayoutHelperSurface {
             let permission = LayoutHelperPermissionButton(target: self, action: #selector(requestPermission))
             let buttonWidth = min(156, max(1, width - 40))
             permission.frame = NSRect(x: (width - buttonWidth) / 2, y: max(0, height - 40), width: buttonWidth, height: 28)
-            permission.toolTip = "Window previews need Screen Recording access. Icons and titles still work."
+            permission.toolTip = String(localized: "Window previews need Screen Recording access. Icons and titles still work.")
             surface.addSubview(permission); footerControls.append(permission)
         }
 

@@ -140,7 +140,7 @@ final class LayoutHelperWindowCatalog {
         let excludedTodo = Defaults.todo.userEnabled ? TodoManager.cachedWindowID : nil
         let appInfo = NSWorkspace.shared.runningApplications.reduce(into: [pid_t: (String, String)]()) { result, app in
             guard !app.isTerminated, !app.isHidden, app.activationPolicy == .regular else { return }
-            result[app.processIdentifier] = (app.bundleIdentifier ?? "", app.localizedName ?? "Window")
+            result[app.processIdentifier] = (app.bundleIdentifier ?? "", app.localizedName ?? String(localized: "Window"))
         }
         refreshID += 1
         let request = refreshID, epoch = generation, cancellation = cancellation

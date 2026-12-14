@@ -219,8 +219,8 @@ final class LayoutHelperCard: NSButton {
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     private func updateAccessibilityStatus() {
-        let status = item.isMinimized ? "minimized" : item.isCurrentWindow ? String(localized: "Current window") : nil
-        toolTip = ([item.title] + [status, previewUnavailable ? "Preview unavailable" : nil].compactMap { $0 }).joined(separator: " — ")
+        let status = item.isMinimized ? String(localized: "Minimized") : item.isCurrentWindow ? String(localized: "Current window") : nil
+        toolTip = ([item.title] + [status, previewUnavailable ? String(localized: "Preview unavailable") : nil].compactMap { $0 }).joined(separator: " — ")
         setAccessibilityLabel(toolTip)
     }
 
@@ -276,7 +276,7 @@ final class LayoutHelperCard: NSButton {
         outline.addClip()
         if item.isMinimized {
             if artwork.preview != nil { NSColor.gray.withAlphaComponent(0.08).setFill(); imageArea.fill() }
-            let status = "Minimized" as NSString
+            let status = String(localized: "Minimized") as NSString
             let attrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 12, weight: .medium), .foregroundColor: NSColor.white]
             let size = status.size(withAttributes: attrs)
             let badge = NSRect(x: imageArea.midX - (size.width + 20) / 2, y: imageArea.maxY - 36, width: size.width + 20, height: 24)

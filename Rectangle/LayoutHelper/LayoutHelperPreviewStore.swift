@@ -45,10 +45,10 @@ enum LayoutHelperCapturePermission {
             NSApp.activate(ignoringOtherApps: true)
             let alert = NSAlert()
             alert.alertStyle = .informational
-            alert.messageText = "Enable window thumbnails?"
-            alert.informativeText = "Screen Recording access lets Layout Helper show window thumbnails. Otherwise, it uses icons and titles. No images are saved or audio captured."
-            alert.addButton(withTitle: "Enable Previews")
-            alert.addButton(withTitle: "Use Icons and Titles")
+            alert.messageText = String(localized: "Enable window thumbnails?")
+            alert.informativeText = String(localized: "Screen Recording access lets Layout Helper show window thumbnails. Otherwise, it uses icons and titles. No images are saved or audio captured.")
+            alert.addButton(withTitle: String(localized: "Enable Previews"))
+            alert.addButton(withTitle: String(localized: "Use Icons and Titles"))
             guard alert.runModal() == .alertFirstButtonReturn else { setAllowed(false); return }
             let granted = (try? await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)) != nil
                 || CGPreflightScreenCaptureAccess()
