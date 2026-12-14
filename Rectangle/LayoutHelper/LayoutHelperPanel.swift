@@ -310,6 +310,26 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         backdrops.first(where: { $0.frame == frame })?.orderOut(nil)
     }
 
+    private func makeCloseButton(panelWidth width: CGFloat) -> (button: NSButton, surface: NSView) {
+        let close = LayoutHelperCloseButton(title: "", target: self, action: #selector(dismissPicker))
+        close.isBordered = false
+        close.wantsLayer = true
+        close.setAccessibilityLabel(String(localized: "Dismiss Layout Helper"))
+        close.toolTip = String(localized: "Dismiss (Escape)")
+        let surface = BlurSurfaceView(
+            frame: NSRect(x: width - LayoutHelperAppearance.controlInset - 15,
+                          y: LayoutHelperAppearance.controlInset - 15, width: 30, height: 30),
+            material: .popover, cornerRadius: 15, notifications: notifications, presentation: Self.blurPresentation
+        )
+        let container = LayoutHelperDocument(frame: surface.content.bounds)
+        container.autoresizingMask = [.width, .height]
+        close.frame = container.bounds
+        close.autoresizingMask = [.width, .height]
+        container.addSubview(close)
+        surface.content.addSubview(container)
+        return (close, surface)
+    }
+
     func configure(in frame: CGRect, items: [Item], offerPermission: Bool, message: String? = nil,
                    keyboardTriggered: Bool = false, images: [CGWindowID: NSImage] = [:],
                    waitForPreviews: Bool = false, separateBackground: Bool = false) {
@@ -323,23 +343,7 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         let surface = prepare(in: frame, drawsBackground: !separateBackground)
         let width = surface.bounds.width, height = surface.bounds.height
 
-        let close = LayoutHelperCloseButton(title: "", target: self, action: #selector(dismissPicker))
-        close.isBordered = false
-        close.wantsLayer = true
-        close.setAccessibilityLabel(String(localized: "Dismiss Layout Helper"))
-        close.toolTip = String(localized: "Dismiss (Escape)")
-        let showClose = Defaults.layoutHelperCloseButton.enabled
-        let closeSurface = BlurSurfaceView(
-            frame: NSRect(x: width - LayoutHelperAppearance.controlInset - 15,
-                          y: LayoutHelperAppearance.controlInset - 15, width: 30, height: 30),
-            material: .popover, cornerRadius: 15, notifications: notifications, presentation: Self.blurPresentation
-        )
-        let closeContainer = LayoutHelperDocument(frame: closeSurface.content.bounds)
-        closeContainer.autoresizingMask = [.width, .height]
-        close.frame = closeContainer.bounds
-        close.autoresizingMask = [.width, .height]
-        closeContainer.addSubview(close)
-        closeSurface.content.addSubview(closeContainer)
+        let close = Defaults.layoutHelperCloseButton.enabled ? makeCloseButton(panelWidth: width) : nil
 
         let footerHeight: CGFloat = offerPermission ? 48 : 0
         var footerControls: [NSView] = []
@@ -365,7 +369,7 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         let document = LayoutHelperDocument()
         scroll.documentView = document
         surface.addSubview(scroll)
-        if showClose { surface.addSubview(closeSurface, positioned: .above, relativeTo: scroll) }
+        if let close { surface.addSubview(close.surface, positioned: .above, relativeTo: scroll) }
         let horizontal: CGFloat = min(24, width / 8)
         if let message {
             let label = NSTextField(wrappingLabelWithString: message)
@@ -379,9 +383,9 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         cards = displayItems.map { bind(LayoutHelperCard(item: $0), to: $0, images: images, in: document) }
         layoutCards(in: scroll, document: document, preserveScroll: false, initialImages: images)
 
-        self.footerControls = footerControls + (showClose ? [close] : [])
+        self.footerControls = footerControls + [close?.button].compactMap { $0 }
         updateKeyViews()
-        let fallback: NSView? = showClose ? close : contentView
+        let fallback: NSView? = close?.button ?? contentView
         initialFirstResponder = keyboardSelection ? firstSelectableCard ?? fallback : contentView
         scroll.contentView.postsBoundsChangedNotifications = true
         visibleIDs = visiblePreviewIDs

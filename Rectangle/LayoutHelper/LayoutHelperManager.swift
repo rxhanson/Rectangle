@@ -41,6 +41,12 @@ final class LayoutHelperManager {
         let excludedID: CGWindowID?
     }
 
+    /// How long the chooser waits after a snap before checking the window's frame and appearing.
+    private static let dragSnapSettleDelay = 0.05
+    private static let commandSnapSettleDelay = 0.08
+    /// How often an open session checks that its screen and placed windows are unchanged.
+    private static let validationInterval = 0.8
+
     private(set) var token = UUID()
     private(set) var panel = LayoutHelperPanel()
     private var snapGeneration: UInt64 = 0
@@ -326,7 +332,7 @@ final class LayoutHelperManager {
                 self.showNext()
             }
             self.catalog.refresh()
-            self.refreshTimer = Timer.scheduledTimer(withTimeInterval: 0.8, repeats: true) { [weak self] _ in
+            self.refreshTimer = Timer.scheduledTimer(withTimeInterval: Self.validationInterval, repeats: true) { [weak self] _ in
                 self?.validateSession()
             }
             if self.catalog.hasCurrentInventory && !self.catalog.isEnumerating {
@@ -334,7 +340,8 @@ final class LayoutHelperManager {
             }
         }
         pending = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + (source == .dragToSnap ? 0.05 : 0.08), execute: work)
+        let delay = source == .dragToSnap ? Self.dragSnapSettleDelay : Self.commandSnapSettleDelay
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
     }
 
     private func installInputMonitors() {

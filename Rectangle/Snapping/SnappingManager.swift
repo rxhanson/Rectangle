@@ -364,9 +364,8 @@ class SnappingManager {
             if box?.waitingForPlacement == true { box?.orderOut(nil) }
             guard event.keyCode == 53, nativeGesture.held else { return }
             nativeGesture.cancel()
-            if LayoutHelperManager.enabled { LayoutHelperManager.shared.cancelPrefetch() }
             currentSnapArea = nil
-            box?.orderOut(nil)
+            withdrawSnapPreview()
         case .leftMouseDown:
             // Left alone, as every gesture was while listening stopped for a
             // fullscreen window: no window lookup, no drag tracking.
@@ -408,10 +407,7 @@ class SnappingManager {
                 // A coalesced final drag can leave the preview on the previous screen.
                 // Commit the release event's position, including withdrawal from an edge.
                 currentSnapArea = snapAreaForNativeRelease(event)
-                if currentSnapArea == nil {
-                    if LayoutHelperManager.enabled { LayoutHelperManager.shared.cancelPrefetch() }
-                    box?.orderOut(nil)
-                }
+                if currentSnapArea == nil { withdrawSnapPreview() }
             }
             if let currentSnapArea = self.currentSnapArea {
                 nativeSizeRestore = nil
@@ -433,7 +429,7 @@ class SnappingManager {
                         if canSnap(event) {
                             let completion = snapPreviewCompletion()
                             snapArea.action.postSnap(windowElement: windowElement, windowId: windowId, screen: snapArea.screen, completion: dragSnapCompletion(wrapping: completion), cancellation: completion)
-                        } else { box?.orderOut(nil) }
+                        } else { withdrawSnapPreview() }
                         self.currentSnapArea = nil
                     }
                 }
@@ -486,8 +482,7 @@ class SnappingManager {
                 retryNativeSizeRestore(cursor: event.cgEvent?.location)
                 if !canSnap(event) {
                     if currentSnapArea != nil {
-                        if LayoutHelperManager.enabled { LayoutHelperManager.shared.cancelPrefetch() }
-                        box?.orderOut(nil)
+                        withdrawSnapPreview()
                         currentSnapArea = nil
                     }
                     return
@@ -516,8 +511,7 @@ class SnappingManager {
                     currentSnapArea = snapArea
                 } else {
                     if currentSnapArea != nil {
-                        if LayoutHelperManager.enabled { LayoutHelperManager.shared.cancelPrefetch() }
-                        box?.orderOut(nil)
+                        withdrawSnapPreview()
                         currentSnapArea = nil
                     }
                 }
@@ -694,6 +688,12 @@ class SnappingManager {
     /// placement needs no footprint to land in.
     private var footprintFollowsAnimatedPlacement: Bool {
         WindowAnimator.enabled && Defaults.footprintBlur.enabled
+    }
+
+    /// Hides the snap preview when the drag will not snap, and stops Layout Helper preparing for it.
+    private func withdrawSnapPreview() {
+        if LayoutHelperManager.enabled { LayoutHelperManager.shared.cancelPrefetch() }
+        box?.orderOut(nil)
     }
 
     private func dragSnapCompletion(wrapping completion: (() -> Void)?) -> (() -> Void)? {
