@@ -357,7 +357,8 @@ class SnappingManager {
     }
     
     func handle(event: NSEvent) {
-        if LayoutHelperManager.enabled && LayoutHelperManager.shared.containsPointerEvent(event) { return }
+        // Must stay first: Layout Helper claims chooser events and ends its session before any drag starts.
+        if LayoutHelperManager.enabled, LayoutHelperManager.shared.filter(event) { return }
         switch event.type {
         case .keyDown:
             if box?.waitingForPlacement == true { box?.orderOut(nil) }
@@ -380,7 +381,6 @@ class SnappingManager {
                 return
             }
             beginNativeDrag()
-            if LayoutHelperManager.enabled { LayoutHelperManager.shared.cancel() }
             WindowAnimator.shared.finishForNewDrag()
             initialCursorLocation = event.cgEvent?.location
             // The main queue can handle this after the pointer and window have

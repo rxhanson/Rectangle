@@ -79,7 +79,14 @@ final class LayoutHelperManager {
     private var retainedIDs: Set<CGWindowID> { Set(retained.values.map(\.id)) }
     private var anchorIDs: Set<CGWindowID> { Set([anchorWindowID].compactMap { $0 }) }
 
-    func containsPointerEvent(_ event: NSEvent) -> Bool { panel.containsPointerEvent(event) }
+    /// SnappingManager calls this first for every event, before any drag handling.
+    /// Returns true when the event belongs to the open chooser and must not start a snap.
+    /// Any other mouse-down ends the session before a new drag looks up its window.
+    func filter(_ event: NSEvent) -> Bool {
+        if panel.containsPointerEvent(event) { return true }
+        if event.type == .leftMouseDown { cancel() }
+        return false
+    }
 
     static func refreshMonitoring() {
         (Defaults.layoutHelper.userEnabled ? shared : instance)?.updateMonitoring()

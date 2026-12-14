@@ -114,6 +114,47 @@ final class LayoutHelperTests: XCTestCase {
         XCTAssertEqual(helper.token, snapToken)
     }
 
+    @MainActor
+    func testDragEventFilterClaimsChooserEventsAndEndsSessionOnOtherClicks() throws {
+        let savedHelper = Defaults.layoutHelper.enabled
+        Defaults.layoutHelper.enabled = true
+        LayoutHelperManager.refreshMonitoring()
+        let helper = LayoutHelperManager.shared
+        defer {
+            helper.cancel()
+            Defaults.layoutHelper.enabled = savedHelper
+            LayoutHelperManager.refreshMonitoring()
+        }
+
+        func mouseEvent(_ type: NSEvent.EventType, location: NSPoint, windowNumber: Int = 0) throws -> NSEvent {
+            try XCTUnwrap(NSEvent.mouseEvent(with: type, location: location, modifierFlags: [], timestamp: 0,
+                                             windowNumber: windowNumber, context: nil, eventNumber: 0,
+                                             clickCount: 1, pressure: 1))
+        }
+
+        // A click away from any chooser ends the session and is left for drag snapping.
+        var token = helper.cancel()
+        XCTAssertFalse(helper.filter(try mouseEvent(.leftMouseDown, location: NSPoint(x: 5, y: 5))))
+        XCTAssertNotEqual(helper.token, token)
+
+        // Events that cannot start a drag leave the session alone.
+        token = helper.token
+        XCTAssertFalse(helper.filter(try mouseEvent(.leftMouseDragged, location: NSPoint(x: 5, y: 5))))
+        XCTAssertFalse(helper.filter(try mouseEvent(.leftMouseUp, location: NSPoint(x: 5, y: 5))))
+        XCTAssertEqual(helper.token, token)
+
+        // While the chooser is open, clicks on it are claimed and keep the session.
+        let region = CGRect(x: 40, y: 40, width: 640, height: 480)
+        helper.panel.configure(in: region, items: [.init(id: 1, title: "First", icon: nil)], offerPermission: false)
+        helper.panel.orderFrontRegardless()
+        XCTAssertTrue(helper.panel.isVisible)
+        token = helper.token
+        let onChooser = try mouseEvent(.leftMouseDown, location: NSPoint(x: 20, y: 20),
+                                       windowNumber: helper.panel.windowNumber)
+        XCTAssertTrue(helper.filter(onChooser))
+        XCTAssertEqual(helper.token, token)
+    }
+
     func testLayoutOccupancyAndOcclusionDetermineRemainingCells() throws {
         let bounds = CGRect(x: -178, y: -1050, width: 1920, height: 1025)
         let plan = try XCTUnwrap(LayoutHelperLayout.make(
