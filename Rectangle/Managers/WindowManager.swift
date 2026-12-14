@@ -252,6 +252,8 @@ class WindowManager {
         Logger.log("Window is already at its target frame")
         recordAction(windowId: move.windowId, resultingRect: move.currentWindowRect,
                      action: move.calcResult.resultingAction, subAction: move.calcResult.resultingSubAction)
+        Notification.Name.windowActionCompleted.post(object: WindowActionCompletion(result: move.result,
+                                                                                    achievedFrame: move.currentWindowRect))
         return true
     }
 
@@ -394,6 +396,8 @@ class WindowManager {
 
     private func finish(_ placement: ActivePlacement, resultingRect: CGRect) {
         postProcess(result: placement.move.result, resultingRect: resultingRect, incrementCount: !placement.animated)
+        Notification.Name.windowActionCompleted.post(object: WindowActionCompletion(result: placement.move.result,
+                                                                                    achievedFrame: resultingRect))
         placement.move.complete()
     }
 
@@ -460,7 +464,6 @@ class WindowManager {
             }
         }
         DiagnosticTrace.event("window-action-achieved", fields: evidence)
-        Notification.Name.windowActionCompleted.post()
         
         if Logger.logging {
             var logItems = ["\(result.action.name)",

@@ -69,3 +69,9 @@ protocol WindowManagerDelegateProvider {
     /// A delegate for this move, or nil when this feature doesn't apply to it.
     func delegate(for request: WindowMoveRequest) -> WindowManagerDelegate?
 }
+
+/// The final frame in AX coordinates after placement and any display retries.
+struct WindowActionCompletion {
+    let result: ResultParameters
+    let achievedFrame: CGRect
+}
