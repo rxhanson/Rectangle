@@ -389,6 +389,8 @@ struct BehaviorSettingsView: View {
                 }
             }
             
+            LayoutHelperSettingsSection()
+
             // MARK: - Extras
             Section {
                 CustomDisclosureGroup {

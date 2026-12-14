@@ -13,6 +13,10 @@ class Defaults {
     static let selectedCycleSizes = CycleSizesDefault()
     static let cycleSizesIsChanged = BoolDefault(key: "cycleSizesIsChanged")
     static let cornerCycleExpansionAxis = IntEnumDefault<CornerCycleExpansionMode>(key: "cornerCycleExpansionAxis", defaultValue: .horizontal)
+    static let layoutHelper = OptionalBoolDefault(key: "layoutHelper")
+    static let layoutHelperKeyboard = BoolDefault(key: "layoutHelperKeyboard")
+    static let layoutHelperCloseButton = BoolDefault(key: "layoutHelperCloseButton", defaultValue: true)
+    static let layoutHelperDenseGrids = BoolDefault(key: "layoutHelperDenseGrids")
     static let cooperativeCornerResize = BoolDefault(key: "cooperativeCornerResize")
     static let fitBesideSnappedWindows = BoolDefault(key: "fitBesideSnappedWindows")
     static let experimentalWindowAnimations = BoolDefault(key: "experimentalWindowAnimations")
@@ -154,6 +158,10 @@ class Defaults {
         cornerCycleExpansionAxis,
         cooperativeCornerResize,
         fitBesideSnappedWindows,
+        layoutHelper,
+        layoutHelperKeyboard,
+        layoutHelperCloseButton,
+        layoutHelperDenseGrids,
         experimentalWindowAnimations,
         allowAnyShortcut,
         windowSnapping,
