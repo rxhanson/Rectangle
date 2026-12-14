@@ -49,12 +49,11 @@ final class LayoutHelperManager {
     private var pending: DispatchWorkItem?
     private let previews = LayoutHelperPreviewStore()
     private let catalog = LayoutHelperWindowCatalog()
-    private var pendingImages: [LayoutHelperPreviewKey: NSImage] = [:]
-    private var imageDelivery: DispatchWorkItem?
-    private var initialReveal: DispatchWorkItem?
-    private var initialRevealCompleted = false
-    private var failedInitialKeys = Set<LayoutHelperPreviewKey>()
-    private var previewKeys: [CGWindowID: LayoutHelperPreviewKey] = [:]
+    private lazy var delivery: LayoutHelperPreviewDelivery = {
+        let delivery = LayoutHelperPreviewDelivery(store: previews, panel: panel)
+        delivery.onInitialPreviewsReady = { [weak self] in self?.showNext() }
+        return delivery
+    }()
     private var icons: [pid_t: NSImage] = [:]
     private var appOrder = LayoutHelperWindowOrder()
     private var anchorWindowID: CGWindowID?
@@ -162,7 +161,7 @@ final class LayoutHelperManager {
         observe(center, LayoutHelperCapturePermission.changed) { [weak self] _ in
             guard let self else { return }
             if !LayoutHelperCapturePermission.previewsAllowed {
-                self.cancelImageDelivery()
+                self.delivery.cancelQueuedImages()
                 self.previews.clear()
             }
             if self.layout != nil, !self.selecting { self.showNext() }
@@ -264,11 +263,8 @@ final class LayoutHelperManager {
         placingWindow = nil
         pending?.cancel()
         pending = nil
-        cancelImageDelivery()
-        cancelInitialReveal()
-        initialRevealCompleted = false
+        delivery.reset()
         if !Self.enabled { previews.clear() }
-        previewKeys.removeAll()
         icons.removeAll()
         appOrder = LayoutHelperWindowOrder()
         refreshTimer?.invalidate()
@@ -454,43 +450,32 @@ final class LayoutHelperManager {
             if !catalog.isRefreshing { cancel() }
             return
         }
-        if currentCell != next {
-            cancelImageDelivery()
-            cancelInitialReveal()
-            initialRevealCompleted = false
-        }
+        if currentCell != next { delivery.reset() }
         currentCell = next
         let target = layout.target(for: layout.cells[next])
         let candidateWindows = windows.filter { candidates[$0.id] != nil }
         let currentWindowID = candidateWindows.first { !$0.isMinimized && LayoutHelperLayout.matches($0.frame, target) }?.id
         let appOrderedIDs = appOrder.ordered(candidateWindows.map { ($0.id, $0.bundleID.isEmpty ? "pid:\($0.pid)" : $0.bundleID) })
         let orderedIDs = appOrderedIDs.filter { $0 == currentWindowID } + appOrderedIDs.filter { $0 != currentWindowID }
-        previewKeys = Dictionary(uniqueKeysWithValues: candidateWindows.map { ($0.id, $0.previewKey.on(screen)) })
+        delivery.keys = Dictionary(uniqueKeysWithValues: candidateWindows.map { ($0.id, $0.previewKey.on(screen)) })
         let items = orderedIDs.compactMap { id -> LayoutHelperPanel.Item? in
             guard let snapshot = candidates[id] else { return nil }
             if icons[snapshot.pid] == nil { icons[snapshot.pid] = NSRunningApplication(processIdentifier: snapshot.pid)?.icon }
             return LayoutHelperPanel.Item(id: id, title: snapshot.title, icon: icons[snapshot.pid],
                                           sourceSize: snapshot.frame.size,
                                           isCurrentWindow: id == currentWindowID,
-                                          previewKey: previewKeys[id], isMinimized: snapshot.isMinimized)
+                                          previewKey: delivery.keys[id], isMinimized: snapshot.isMinimized)
         }
         let offerPermission = LayoutHelperCapturePermission.previewsSupported && !LayoutHelperCapturePermission.previewsAllowed
         let waitForPreviews = LayoutHelperCapturePermission.previewsSupported && !offerPermission
         let remaining = openCells.dropFirst()
             .map { layout.target(for: layout.cells[$0]).screenFlipped }
-        let deferQueued = panel.isVisible && imageDelivery != nil
-        let images: [CGWindowID: NSImage] = offerPermission ? [:] : Dictionary(uniqueKeysWithValues: items.compactMap { item in
-            guard let key = previewKeys[item.id], !(deferQueued && pendingImages[key] != nil),
-                  let image = previews.cached(key) else { return nil }
-            return (item.id, image)
-        })
-        if !panel.isVisible && !initialRevealCompleted && waitForPreviews && images.isEmpty {
-            requestInitialPreviews(for: orderedIDs.compactMap { previewKeys[$0] },
-                                   targetCount: min(4, items.count), cell: next)
+        let images = offerPermission ? [:] : delivery.cachedImages(for: items.map(\.id))
+        if !panel.isVisible && !delivery.revealed && waitForPreviews && images.isEmpty {
+            delivery.requestInitialPreviews(for: orderedIDs, targetCount: min(4, items.count))
             return
         }
-        cancelInitialReveal()
-        initialRevealCompleted = true
+        delivery.markRevealed()
         let usesKeyboard = panel.hasActiveSession ? panel.keyboardSelection : keyboardTriggered
         panel.show(in: target.screenFlipped, items: items, offerPermission: offerPermission, message: statusMessage,
                    remainingRegions: remaining, keyboardTriggered: usesKeyboard, images: images,
@@ -540,7 +525,7 @@ final class LayoutHelperManager {
         placingWindow = window
         panel.beginPlacement()
         previews.stop()
-        cancelImageDelivery()
+        delivery.cancelQueuedImages()
         catalog.suspendForPlacement()
 
         let bounds = layout.screen, initial = layout.cells[selectedCell]
@@ -610,91 +595,12 @@ final class LayoutHelperManager {
         catalog.refresh()
     }
 
-    private static let previewBatchInterval: TimeInterval = 0.095
-    private static let initialRevealGraceInterval: TimeInterval = 0.14
-
-    private func requestInitialPreviews(for keys: [LayoutHelperPreviewKey], targetCount: Int, cell: Int) {
-        let captureToken = token
-        if initialReveal == nil {
-            let work = DispatchWorkItem { [weak self] in
-                guard let self, self.token == captureToken, self.currentCell == cell, !self.panel.isVisible else { return }
-                self.initialReveal = nil
-                self.initialRevealCompleted = true
-                self.showNext()
-            }
-            initialReveal = work
-            DispatchQueue.main.asyncAfter(deadline: .now() + Self.initialRevealGraceInterval, execute: work)
-        }
-        let checkReady: () -> Void = { [weak self] in
-            guard let self, self.token == captureToken, self.currentCell == cell, !self.panel.isVisible else { return }
-            let settledCount = keys.prefix(max(1, targetCount)).filter {
-                self.previews.cached($0) != nil || self.failedInitialKeys.contains($0)
-            }.count
-            if settledCount >= max(1, targetCount) {
-                self.cancelInitialReveal()
-                self.initialRevealCompleted = true
-                self.showNext()
-            }
-        }
-        previews.request(keys, waitForFootprint: false, onFailure: { [weak self] key in
-            self?.failedInitialKeys.insert(key)
-            checkReady()
-        }) { _, _ in
-            checkReady()
-        }
-    }
-
-    private func cancelInitialReveal() {
-        initialReveal?.cancel()
-        initialReveal = nil
-        failedInitialKeys.removeAll()
-    }
-
     private func refreshPreviews() {
         guard Self.enabled else {
             cancel()
             return
         }
-        guard panel.isVisible else { return }
-        let captureToken = token, cell = currentCell
-        previews.request(panel.previewRequestIDs.compactMap { previewKeys[$0] }, onFailure: { [weak self] key in
-            guard let self, self.token == captureToken, self.currentCell == cell,
-                  self.panel.isVisible, self.previewKeys[key.id] == key else { return }
-            self.panel.previewFailed(for: key.id)
-        }) { [weak self] key, image in
-            guard let self, self.token == captureToken, self.currentCell == cell,
-                  self.previewKeys[key.id] == key else { return }
-            self.pendingImages[key] = image
-            let missing = self.panel.missingVisiblePreviewIDs
-            let readyIDs = Set(self.pendingImages.keys.filter { self.previewKeys[$0.id] == $0 }.map(\.id))
-            if !missing.isEmpty, Set(missing).isSubset(of: readyIDs) {
-                self.flushPendingImages(token: captureToken, cell: cell)
-                return
-            }
-            guard self.imageDelivery == nil else { return }
-            let work = DispatchWorkItem { [weak self] in
-                self?.flushPendingImages(token: captureToken, cell: cell)
-            }
-            self.imageDelivery = work
-            DispatchQueue.main.asyncAfter(deadline: .now() + Self.previewBatchInterval, execute: work)
-        }
-    }
-
-    private func flushPendingImages(token captureToken: UUID, cell: Int?) {
-        imageDelivery?.cancel()
-        imageDelivery = nil
-        let images = pendingImages
-        pendingImages.removeAll()
-        guard self.token == captureToken, self.currentCell == cell, panel.isVisible else { return }
-        panel.updateImages(Dictionary(uniqueKeysWithValues: images.compactMap { k, img in
-            previewKeys[k.id] == k ? (k.id, img) : nil
-        }))
-    }
-
-    private func cancelImageDelivery() {
-        imageDelivery?.cancel()
-        imageDelivery = nil
-        pendingImages.removeAll()
+        delivery.requestVisiblePreviews()
     }
 
     func cancelPrefetch() {
