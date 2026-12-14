@@ -734,6 +734,9 @@ class SnappingManager {
     }
     
     func getBoxRect(hotSpot: SnapArea, currentWindow: Window) -> CGRect? {
+        if case .fit(let plan) = SnappedWindowFit.preview(hotSpot: hotSpot, currentWindow: currentWindow, windowElement: windowElement) {
+            return plan.target.screenFlipped
+        }
         if let calculation = WindowCalculationFactory.calculationsByAction[hotSpot.action] {
             
             let ignoreTodo = currentWindow.id.map { TodoManager.isTodoWindow($0) } ?? false

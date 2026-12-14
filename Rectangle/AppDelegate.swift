@@ -148,9 +148,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         initializeTodo(false)
     }
     
+    /// The first provider with a delegate handles a move, so fitting beside a snapped window
+    /// takes priority over cooperative resize moving the neighbor.
+    static func moveDelegateProviders() -> [WindowManagerDelegateProvider] {
+        [SnappedWindowFitProvider(), CooperativeResizeDelegateProvider(windowHistory: windowHistory)]
+    }
+
     func accessibilityTrusted() {
         self.windowCalculationFactory = WindowCalculationFactory()
-        self.windowManager = WindowManager()
+        self.windowManager = WindowManager(delegateProviders: Self.moveDelegateProviders())
         self.shortcutManager = ShortcutManager(windowManager: windowManager)
         self.applicationToggle = ApplicationToggle(shortcutManager: shortcutManager)
         self.snappingManager = SnappingManager()
