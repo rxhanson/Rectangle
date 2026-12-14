@@ -98,6 +98,10 @@ final class LayoutHelperManager {
         }
     }
 
+    private static func onMain(_ work: @escaping () -> Void) {
+        if Thread.isMainThread { work() } else { DispatchQueue.main.async(execute: work) }
+    }
+
     private func observe(_ center: NotificationCenter, _ name: Notification.Name,
                          queue: OperationQueue? = .main, _ block: @escaping (Notification) -> Void) {
         observers.append((center, center.addObserver(forName: name, object: nil, queue: queue, using: block)))
@@ -109,14 +113,14 @@ final class LayoutHelperManager {
         let workspace = NSWorkspace.shared.notificationCenter
         let distributed = DistributedNotificationCenter.default()
 
+        // Window actions can post from any thread. Handle them synchronously when already on main,
+        // so the snap is recorded before the action runs.
         observe(center, .windowActionWillExecute, queue: nil) { [weak self] note in
             let params = note.object as? ExecutionParameters
-            if Thread.isMainThread { self?.handleWindowActionWillExecute(params) }
-            else { DispatchQueue.main.async { self?.handleWindowActionWillExecute(params) } }
+            Self.onMain { self?.handleWindowActionWillExecute(params) }
         }
         observe(center, .windowActionCompleted, queue: nil) { [weak self] _ in
-            if Thread.isMainThread { self?.finishPendingSnap() }
-            else { DispatchQueue.main.async { self?.finishPendingSnap() } }
+            Self.onMain { self?.finishPendingSnap() }
         }
         stageObservation = StageUtil.observeEnabled { [weak self] in if !Self.enabled { self?.cancel() } }
 
@@ -285,7 +289,7 @@ final class LayoutHelperManager {
         return token
     }
 
-    func didSnap(action: WindowAction, subAction: SubWindowAction? = nil,
+    private func didSnap(action: WindowAction, subAction: SubWindowAction? = nil,
                  window: AccessibilityElement, windowID: CGWindowID,
                  screen: NSScreen, workArea: CGRect, achievedFrame: CGRect,
                  source: ExecutionSource, isFixedSize: Bool = false) {

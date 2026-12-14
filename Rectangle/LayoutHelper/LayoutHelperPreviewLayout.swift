@@ -4,6 +4,8 @@ import Cocoa
 enum LayoutHelperPreviewLayout {
     static let titleHeight: CGFloat = 40
     static let fallbackCardSize = CGSize(width: 200, height: 150)
+    /// Assumed window size when the real one is unknown or unusable.
+    static let fallbackSourceSize = CGSize(width: 800, height: 500)
     struct Result {
         let frames: [CGRect]
         let height: CGFloat
@@ -14,9 +16,8 @@ enum LayoutHelperPreviewLayout {
     }
 
     static func sourceSize(for imageSize: CGSize?, fallback: CGSize) -> CGSize {
-        guard let imageSize, imageSize.width.isFinite, imageSize.height.isFinite,
-              imageSize.width > 0, imageSize.height > 0 else { return fallback }
-        if fallback.width.isFinite, fallback.height.isFinite, fallback.width > 0, fallback.height > 0 {
+        guard let imageSize, LayoutHelperGeometry.valid(imageSize) else { return fallback }
+        if LayoutHelperGeometry.valid(fallback) {
             let fitted = max(imageSize.width / fallback.width, imageSize.height / fallback.height)
             if abs(imageSize.width - fallback.width * fitted) <= 1,
                abs(imageSize.height - fallback.height * fitted) <= 1 { return fallback }
@@ -26,8 +27,8 @@ enum LayoutHelperPreviewLayout {
     }
 
     static func cardFrame(for imageSize: CGSize?, in slot: CGRect) -> CGRect {
-        guard let imageSize, imageSize.width.isFinite, imageSize.height.isFinite,
-              imageSize.width > 0, imageSize.height > 0, slot.width > 0, slot.height > titleHeight else { return slot }
+        guard let imageSize, LayoutHelperGeometry.valid(imageSize),
+              slot.width > 0, slot.height > titleHeight else { return slot }
         let scale = min(slot.width / imageSize.width, (slot.height - titleHeight) / imageSize.height)
         let size = CGSize(width: imageSize.width * scale, height: imageSize.height * scale + titleHeight)
         return CGRect(x: slot.midX - size.width / 2, y: slot.midY - size.height / 2, width: size.width, height: size.height)
@@ -35,7 +36,7 @@ enum LayoutHelperPreviewLayout {
 
     static func arrange(sizes: [CGSize], in viewport: CGSize, compact: Bool = false, expandedCards: [Bool] = []) -> Result {
         let width = max(1, viewport.width), height = max(1, viewport.height), gap: CGFloat = 16
-        let sources = sizes.map { $0.width.isFinite && $0.height.isFinite && $0.width > 0 && $0.height > 0 ? $0 : CGSize(width: 800, height: 500) }
+        let sources = sizes.map { LayoutHelperGeometry.valid($0) ? $0 : fallbackSourceSize }
         let floors = sources.indices.map { index -> CGSize in
             guard expandedCards.indices.contains(index), expandedCards[index] else { return .zero }
             let minimumWidth = min(fallbackCardSize.width, width)

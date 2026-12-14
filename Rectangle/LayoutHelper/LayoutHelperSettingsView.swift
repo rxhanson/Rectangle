@@ -19,30 +19,27 @@ final class LayoutHelperSettingsModel {
     }
 
     var layoutHelperKeyboard = false {
-        didSet {
-            guard !reloading, oldValue != layoutHelperKeyboard else { return }
-            Defaults.layoutHelperKeyboard.enabled = layoutHelperKeyboard
-            LayoutHelperManager.cancelSession()
-        }
+        didSet { store(layoutHelperKeyboard, changedFrom: oldValue, in: Defaults.layoutHelperKeyboard) }
     }
 
     var layoutHelperCloseButton = true {
-        didSet {
-            guard !reloading, oldValue != layoutHelperCloseButton else { return }
-            Defaults.layoutHelperCloseButton.enabled = layoutHelperCloseButton
-            LayoutHelperManager.cancelSession()
-        }
+        didSet { store(layoutHelperCloseButton, changedFrom: oldValue, in: Defaults.layoutHelperCloseButton) }
     }
 
     var layoutHelperDenseGrids = false {
-        didSet {
-            guard !reloading, oldValue != layoutHelperDenseGrids else { return }
-            Defaults.layoutHelperDenseGrids.enabled = layoutHelperDenseGrids
-            LayoutHelperManager.cancelSession()
-        }
+        didSet { store(layoutHelperDenseGrids, changedFrom: oldValue, in: Defaults.layoutHelperDenseGrids) }
     }
 
     var stageManagerEnabled = false
+    /// The sub-options only apply while Layout Helper is on and Stage Manager is off.
+    var optionsDisabled: Bool { !layoutHelper || stageManagerEnabled }
+
+    /// Saves a sub-option and closes any open chooser so the change applies to the next snap.
+    private func store(_ value: Bool, changedFrom oldValue: Bool, in setting: BoolDefault) {
+        guard !reloading, oldValue != value else { return }
+        setting.enabled = value
+        LayoutHelperManager.cancelSession()
+    }
     var previewPermissionAllowed = false
 
     init() {
@@ -101,16 +98,16 @@ struct LayoutHelperSettingsSection: View {
                         }
                     }
                     Toggle("Show close button", isOn: $model.layoutHelperCloseButton)
-                        .disabled(!model.layoutHelper || model.stageManagerEnabled)
+                        .disabled(model.optionsDisabled)
                         .accessibilityIdentifier("layoutHelperCloseButton")
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Show Layout Helper for")
                             .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                         VStack(alignment: .leading, spacing: 12) {
                             Toggle("Keyboard and menu snaps", isOn: $model.layoutHelperKeyboard)
-                                .disabled(!model.layoutHelper || model.stageManagerEnabled)
+                                .disabled(model.optionsDisabled)
                             Toggle("Grids with eight or more cells", isOn: $model.layoutHelperDenseGrids)
-                                .disabled(!model.layoutHelper || model.stageManagerEnabled)
+                                .disabled(model.optionsDisabled)
                         }
                     }
                     if model.layoutHelper {

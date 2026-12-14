@@ -94,10 +94,6 @@ struct LayoutHelperPreviewKey: Hashable {
 }
 
 enum LayoutHelperPreviewValidation {
-    static func validSourceSize(_ size: CGSize) -> Bool {
-        size.width.isFinite && size.height.isFinite && size.width > 1 && size.height > 1
-    }
-
     static func isValid(_ image: CGImage) -> Bool {
         guard image.width > 1, image.height > 1 else { return false }
         if hasNonZeroAlpha(image, width: 16, height: 16, quality: .low) { return true }
@@ -171,6 +167,9 @@ final class LayoutHelperCaptureQueue<Key: Hashable, Value> {
 }
 
 final class LayoutHelperImageCache<Key: Hashable> {
+    /// How long a captured thumbnail stays usable.
+    static var maximumAge: TimeInterval { 120 }
+
     private struct Entry {
         let image: CGImage
         let captured: TimeInterval
@@ -184,7 +183,7 @@ final class LayoutHelperImageCache<Key: Hashable> {
 
     init(byteLimit: Int = 32 * 1024 * 1024) { self.byteLimit = byteLimit }
 
-    func image(for key: Key, now: TimeInterval, maximumAge: TimeInterval = 120) -> CGImage? {
+    func image(for key: Key, now: TimeInterval, maximumAge: TimeInterval = LayoutHelperImageCache.maximumAge) -> CGImage? {
         guard var entry = entries[key] else { return nil }
         guard now - entry.captured <= maximumAge else {
             remove(key)
@@ -197,7 +196,7 @@ final class LayoutHelperImageCache<Key: Hashable> {
     }
 
     func image(matching predicate: (Key) -> Bool, now: TimeInterval) -> CGImage? {
-        guard let key = entries.filter({ predicate($0.key) && now - $0.value.captured <= 120 })
+        guard let key = entries.filter({ predicate($0.key) && now - $0.value.captured <= Self.maximumAge })
             .max(by: { $0.value.captured < $1.value.captured })?.key else { return nil }
         return image(for: key, now: now)
     }
@@ -220,7 +219,7 @@ final class LayoutHelperImageCache<Key: Hashable> {
     func remove(_ key: Key) { if let old = entries.removeValue(forKey: key) { byteCount -= old.cost } }
 
     func prune(now: TimeInterval, keeping: (Key) -> Bool = { _ in true }) {
-        for key in Array(entries.keys) where !keeping(key) || now - entries[key]!.captured > 120 { remove(key) }
+        for key in Array(entries.keys) where !keeping(key) || now - entries[key]!.captured > Self.maximumAge { remove(key) }
     }
 
     func removeAll() {
@@ -230,7 +229,8 @@ final class LayoutHelperImageCache<Key: Hashable> {
 }
 
 final class LayoutHelperPreviewStore {
-    private let cache = LayoutHelperImageCache<LayoutHelperPreviewKey>()
+    private typealias Cache = LayoutHelperImageCache<LayoutHelperPreviewKey>
+    private let cache = Cache()
     private var wanted = Set<LayoutHelperPreviewKey>()
     private var deliver: ((LayoutHelperPreviewKey, NSImage) -> Void)?
     private var failureDelivery: ((LayoutHelperPreviewKey) -> Void)?
@@ -331,7 +331,7 @@ final class LayoutHelperPreviewStore {
         expiry?.cancel()
         let work = DispatchWorkItem { [weak self] in self?.clear() }
         expiry = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 120, execute: work)
+        DispatchQueue.main.asyncAfter(deadline: .now() + Cache.maximumAge, execute: work)
     }
 
     @MainActor private func waitForFootprint() async {
@@ -354,7 +354,7 @@ final class LayoutHelperPreviewStore {
               let window = content.windows.first(where: { $0.windowID == key.id && $0.owningApplication?.processID == key.pid }),
               !Task.isCancelled, canCapture else { return nil }
         if waitsForFootprint { await waitForFootprint() }
-        guard !Task.isCancelled, canCapture, LayoutHelperPreviewValidation.validSourceSize(window.frame.size) else { return nil }
+        guard !Task.isCancelled, canCapture, LayoutHelperGeometry.valid(window.frame.size, minimum: 1) else { return nil }
         do {
             let config = Self.screenshotConfiguration(for: window.frame.size,
                 limit: CGSize(width: key.captureWidth, height: key.captureHeight), sourceScale: key.captureScale)
@@ -364,7 +364,7 @@ final class LayoutHelperPreviewStore {
             let valid = await Task.detached(priority: .userInitiated) { LayoutHelperPreviewValidation.isValid(image) }.value
             return !Task.isCancelled && valid ? image : nil
         } catch {
-            if !Task.isCancelled { failures[key] = Date.timeIntervalSinceReferenceDate }
+            // The queue's `failed` handler records the failure.
             return nil
         }
     }

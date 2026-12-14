@@ -46,8 +46,13 @@ final class LayoutHelperPermissionButton: NSButton {
 final class LayoutHelperPanel: LayoutHelperSurface {
     struct Item {
         let id: CGWindowID, title: String, icon: NSImage?
-        var sourceSize: CGSize = CGSize(width: 800, height: 500)
+        var sourceSize = LayoutHelperPreviewLayout.fallbackSourceSize
         var isCurrentWindow = false, previewKey: LayoutHelperPreviewKey? = nil, isMinimized = false
+    }
+
+    private enum AnimationKey {
+        static let entrance = "layoutHelperEntrance"
+        static let settle = "layoutHelperSettle"
     }
 
     var onSelect: ((CGWindowID) -> Void)?
@@ -146,7 +151,7 @@ final class LayoutHelperPanel: LayoutHelperSurface {
             let anchorOffset = scrollAnchor.map { $0.frame.minY - scrollPosition.y }
             let settledFrames = Dictionary(uniqueKeysWithValues: oldCards.compactMap { card -> (CGWindowID, CGRect)? in
                 guard let parent = card.superview, !card.isHidden,
-                      card.layer?.animation(forKey: "layoutHelperEntrance") == nil else { return nil }
+                      card.layer?.animation(forKey: AnimationKey.entrance) == nil else { return nil }
                 let currentFrame = card.layer?.presentation()?.frame ?? card.frame
                 return (card.item.id, convertToScreen(parent.convert(currentFrame, to: nil)))
             })
@@ -223,7 +228,7 @@ final class LayoutHelperPanel: LayoutHelperSurface {
     private func animateInPlaceSettle(from settledFrames: [CGWindowID: CGRect], existingIDs: Set<CGWindowID>) {
         guard !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion else { return }
         for card in cards where existingIDs.contains(card.item.id) && !card.isHidden {
-            guard card.layer?.animation(forKey: "layoutHelperEntrance") == nil,
+            guard card.layer?.animation(forKey: AnimationKey.entrance) == nil,
                   let previous = settledFrames[card.item.id], let parent = card.superview,
                   let layer = card.layer else { continue }
             let current = convertToScreen(parent.convert(card.frame, to: nil))
@@ -236,17 +241,17 @@ final class LayoutHelperPanel: LayoutHelperSurface {
             var transform = CATransform3DMakeScale(scaleX, scaleY, 1)
             transform.m41 = previous.minX - current.minX + current.width * layer.anchorPoint.x * (scaleX - 1)
             transform.m42 = current.maxY - previous.maxY + current.height * layer.anchorPoint.y * (scaleY - 1)
-            layer.removeAnimation(forKey: "layoutHelperSettle")
+            layer.removeAnimation(forKey: AnimationKey.settle)
             let animation = CABasicAnimation(keyPath: "transform")
             animation.fromValue = NSValue(caTransform3D: transform)
             animation.toValue = NSValue(caTransform3D: CATransform3DIdentity)
             animation.duration = 0.18
             animation.timingFunction = PreviewLayerTransition.deceleration
-            layer.add(animation, forKey: "layoutHelperSettle")
+            layer.add(animation, forKey: AnimationKey.settle)
         }
     }
 
-    static func regionSlideOffset(from previous: CGRect, to next: CGRect) -> CGPoint {
+    private static func regionSlideOffset(from previous: CGRect, to next: CGRect) -> CGPoint {
         let dx = previous.midX - next.midX, dy = next.midY - previous.midY
         let distance = hypot(dx, dy)
         return distance > 0 ? CGPoint(x: dx / distance * 8, y: dy / distance * 8) : .zero
@@ -491,14 +496,14 @@ final class LayoutHelperPanel: LayoutHelperSurface {
             group.duration = duration
             group.fillMode = .backwards
             group.beginTime = layer.convertTime(start + (slideOffset != nil || reduceMotion ? 0 : Double(index) * stagger), from: nil)
-            layer.add(group, forKey: "layoutHelperEntrance")
+            layer.add(group, forKey: AnimationKey.entrance)
         }
     }
 
     private func finishPresentation() {
         for card in cards {
-            card.layer?.removeAnimation(forKey: "layoutHelperEntrance")
-                card.layer?.removeAnimation(forKey: "layoutHelperSettle")
+            card.layer?.removeAnimation(forKey: AnimationKey.entrance)
+                card.layer?.removeAnimation(forKey: AnimationKey.settle)
         }
     }
 

@@ -7,9 +7,13 @@ enum LayoutHelperGeometry {
             && abs(lhs.maxX - rhs.maxX) <= tolerance && abs(lhs.maxY - rhs.maxY) <= tolerance
     }
 
+    /// Finite dimensions larger than `minimum` on both axes.
+    static func valid(_ size: CGSize, minimum: CGFloat = 0) -> Bool {
+        size.width.isFinite && size.height.isFinite && size.width > minimum && size.height > minimum
+    }
+
     static func valid(_ rect: CGRect) -> Bool {
-        !rect.isNull && rect.minX.isFinite && rect.minY.isFinite
-            && rect.width.isFinite && rect.height.isFinite && rect.width > 0 && rect.height > 0
+        !rect.isNull && rect.minX.isFinite && rect.minY.isFinite && valid(rect.size)
     }
 }
 
