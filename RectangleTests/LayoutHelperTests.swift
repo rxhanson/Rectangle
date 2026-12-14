@@ -298,14 +298,14 @@ final class LayoutHelperTests: XCTestCase {
 
         panel.previewFailed(for: 7)
         XCTAssertFalse(card.isHidden)
-        XCTAssertTrue(card.accessibilityLabel()?.contains("Preview unavailable") == true)
+        XCTAssertTrue(card.accessibilityLabel()?.contains("Thumbnail unavailable") == true)
         var selected: CGWindowID?
         panel.onSelect = { selected = $0 }
         card.performClick(nil)
         XCTAssertEqual(selected, 7)
 
         panel.updateImages([7: NSImage(size: CGSize(width: 180, height: 120))])
-        XCTAssertFalse(card.accessibilityLabel()?.contains("Preview unavailable") == true)
+        XCTAssertFalse(card.accessibilityLabel()?.contains("Thumbnail unavailable") == true)
     }
 
     @MainActor

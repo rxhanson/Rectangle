@@ -12,9 +12,8 @@ final class LayoutHelperSettingsModel {
             guard !reloading, oldValue != layoutHelper else { return }
             Defaults.layoutHelper.enabled = layoutHelper
             LayoutHelperManager.refreshMonitoring()
-            if layoutHelper {
-                LayoutHelperCapturePermission.requestHelperPreviews { [weak self] in self?.refreshPreviewPermission() }
-            }
+            // Turning Layout Helper on is when to ask for window thumbnails; the chooser offers it again later.
+            if layoutHelper { LayoutHelperCapturePermission.requestHelperPreviews() }
         }
     }
 
@@ -36,20 +35,10 @@ final class LayoutHelperSettingsModel {
         setting.enabled = value
         LayoutHelperManager.cancelSession()
     }
-    var previewPermissionAllowed = false
 
     init() {
         reloadFromDefaults()
         stageManagerEnabled = StageUtil.stageCapable && StageUtil.stageEnabled
-        refreshPreviewPermission()
-        LayoutHelperCapturePermission.refresh()
-        observers.append(NotificationCenter.default.addObserver(forName: LayoutHelperCapturePermission.changed, object: nil, queue: .main) { [weak self] _ in
-            self?.refreshPreviewPermission()
-        })
-        // Returning from System Settings is when Screen Recording access usually changes.
-        observers.append(NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
-            LayoutHelperCapturePermission.refresh()
-        })
         observers.append(NotificationCenter.default.addObserver(forName: .configImported, object: nil, queue: .main) { [weak self] _ in
             self?.reloadFromDefaults()
         })
@@ -67,13 +56,6 @@ final class LayoutHelperSettingsModel {
         layoutHelperKeyboard = Defaults.layoutHelperKeyboard.enabled
         layoutHelperDenseGrids = Defaults.layoutHelperDenseGrids.enabled
     }
-
-    func refreshPreviewPermission() { previewPermissionAllowed = LayoutHelperCapturePermission.previewsAllowed }
-
-    func enablePreviews() {
-        LayoutHelperManager.cancelSession()
-        LayoutHelperCapturePermission.requestHelperPreviews { [weak self] in self?.refreshPreviewPermission() }
-    }
 }
 
 @MainActor
@@ -87,7 +69,7 @@ struct LayoutHelperSettingsSection: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Divider()
                     VStack(alignment: .leading, spacing: 4) {
-                        Toggle("Layout Helper", isOn: $model.layoutHelper)
+                        Toggle("Show the Layout Helper for Snap Areas", isOn: $model.layoutHelper)
                             .disabled(model.stageManagerEnabled)
                             .accessibilityIdentifier("layoutHelper")
                         if model.stageManagerEnabled {
@@ -95,30 +77,10 @@ struct LayoutHelperSettingsSection: View {
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                     }
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("Show Layout Helper for")
-                            .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-                        VStack(alignment: .leading, spacing: 12) {
-                            Toggle("Keyboard and menu snaps", isOn: $model.layoutHelperKeyboard)
-                                .disabled(model.optionsDisabled)
-                            Toggle("Grids with eight or more cells", isOn: $model.layoutHelperDenseGrids)
-                                .disabled(model.optionsDisabled)
-                        }
-                    }
-                    if model.layoutHelper {
-                        if !LayoutHelperCapturePermission.previewsSupported {
-                            Text("Window thumbnails require macOS 14 or later.")
-                                .font(.caption).foregroundStyle(.secondary)
-                        } else if model.previewPermissionAllowed {
-                            Text("Window thumbnails enabled.")
-                                .font(.caption).foregroundStyle(.secondary)
-                        } else {
-                            Button("Enable previews…") { model.enablePreviews() }
-                                .disabled(model.stageManagerEnabled)
-                            Text("Thumbnails need Screen Recording access. Icons and titles work without it.")
-                                .font(.caption).foregroundStyle(.secondary)
-                        }
-                    }
+                    Toggle("Also show for keyboard shortcuts and menu commands", isOn: $model.layoutHelperKeyboard)
+                        .disabled(model.optionsDisabled)
+                    Toggle("Include eighths, ninths, twelfths, and sixteenths", isOn: $model.layoutHelperDenseGrids)
+                        .disabled(model.optionsDisabled)
                 }
                 .padding(.leading, 12)
             } label: {
@@ -130,7 +92,11 @@ struct LayoutHelperSettingsSection: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel("Layout Helper example")
                     .popover(isPresented: $showingExample, arrowEdge: .trailing) {
-                        LayoutHelperExampleView()
+                        LayoutHelperExampleView(enablePreviews: {
+                            showingExample = false
+                            LayoutHelperManager.cancelSession()
+                            LayoutHelperCapturePermission.requestHelperPreviews()
+                        })
                     }
                 }
             }
@@ -139,7 +105,9 @@ struct LayoutHelperSettingsSection: View {
 }
 
 private struct LayoutHelperExampleView: View {
+    let enablePreviews: () -> Void
     @Environment(\.colorScheme) private var colorScheme
+    @State private var previewsAllowed = LayoutHelperCapturePermission.previewsAllowed
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -168,9 +136,17 @@ private struct LayoutHelperExampleView: View {
             .frame(height: 220)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Drag Notes to the left edge, then choose Research in Layout Helper to fill the right side.")
+            if LayoutHelperCapturePermission.previewsSupported && !previewsAllowed {
+                Button("Enable Window Thumbnails…", action: enablePreviews)
+                    .help(String(localized: "Window thumbnails need Screen Recording access. Icons and titles still work."))
+            }
         }
         .padding(16)
         .frame(width: 420)
+        .onAppear { LayoutHelperCapturePermission.refresh() }
+        .onReceive(NotificationCenter.default.publisher(for: LayoutHelperCapturePermission.changed)) { _ in
+            previewsAllowed = LayoutHelperCapturePermission.previewsAllowed
+        }
     }
 
     private func mockWindow(_ title: LocalizedStringKey, accent: Color) -> some View {

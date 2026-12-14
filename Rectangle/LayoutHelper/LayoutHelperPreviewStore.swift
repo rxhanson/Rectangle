@@ -39,18 +39,12 @@ enum LayoutHelperCapturePermission {
         if didChange { NotificationCenter.default.post(name: changed, object: nil) }
     }
 
-    static func requestHelperPreviews(completion: @escaping () -> Void = {}) {
-        guard #available(macOS 14, *), !requesting else {
-            completion()
-            return
-        }
+    static func requestHelperPreviews() {
+        guard #available(macOS 14, *), !requesting else { return }
         requesting = true
         revision += 1
         Task { @MainActor in
-            defer {
-                requesting = false
-                completion()
-            }
+            defer { requesting = false }
             if CGPreflightScreenCaptureAccess() {
                 setAllowed(true)
                 return
@@ -60,7 +54,7 @@ enum LayoutHelperCapturePermission {
             alert.alertStyle = .informational
             alert.messageText = String(localized: "Enable window thumbnails?")
             alert.informativeText = String(localized: "Screen Recording access lets Layout Helper show window thumbnails. Otherwise, it uses icons and titles. No images are saved or audio captured.")
-            alert.addButton(withTitle: String(localized: "Enable Previews"))
+            alert.addButton(withTitle: String(localized: "Enable Window Thumbnails"))
             alert.addButton(withTitle: String(localized: "Use Icons and Titles"))
             guard alert.runModal() == .alertFirstButtonReturn else {
                 setAllowed(false)

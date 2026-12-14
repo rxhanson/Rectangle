@@ -19,7 +19,7 @@ final class LayoutHelperCloseButton: NSButton {
 final class LayoutHelperPermissionButton: NSButton {
     init(target: AnyObject?, action: Selector) {
         super.init(frame: .zero)
-        title = String(localized: "Enable previews…")
+        title = String(localized: "Enable Window Thumbnails…")
         self.target = target
         self.action = action
         isBordered = false
@@ -27,7 +27,7 @@ final class LayoutHelperPermissionButton: NSButton {
         font = .systemFont(ofSize: 12, weight: .medium)
         contentTintColor = .labelColor
         focusRingType = .exterior
-        setAccessibilityIdentifier("layoutHelperEnablePreviews")
+        setAccessibilityIdentifier("layoutHelperEnableWindowThumbnails")
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
@@ -345,9 +345,10 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         var footerControls: [NSView] = []
         if offerPermission {
             let permission = LayoutHelperPermissionButton(target: self, action: #selector(requestPermission))
-            let buttonWidth = min(156, max(1, width - 40))
+            // Fit the label, but never wider than the panel allows.
+            let buttonWidth = min(ceil(permission.intrinsicContentSize.width) + 28, max(1, width - 40))
             permission.frame = NSRect(x: (width - buttonWidth) / 2, y: max(0, height - 40), width: buttonWidth, height: 28)
-            permission.toolTip = String(localized: "Window previews need Screen Recording access. Icons and titles still work.")
+            permission.toolTip = String(localized: "Window thumbnails need Screen Recording access. Icons and titles still work.")
             surface.addSubview(permission)
             footerControls.append(permission)
         }

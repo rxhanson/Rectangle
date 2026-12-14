@@ -173,7 +173,7 @@ final class LayoutHelperCard: NSButton {
 
     private func updateAccessibilityStatus() {
         let status = item.isMinimized ? String(localized: "Minimized") : item.isCurrentWindow ? String(localized: "Current window") : nil
-        toolTip = ([item.title] + [status, previewUnavailable ? String(localized: "Preview unavailable") : nil].compactMap { $0 }).joined(separator: " — ")
+        toolTip = ([item.title] + [status, previewUnavailable ? String(localized: "Thumbnail unavailable") : nil].compactMap { $0 }).joined(separator: " — ")
         setAccessibilityLabel(toolTip)
     }
 
