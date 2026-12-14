@@ -127,31 +127,52 @@ final class SnappedWindowFitTests: XCTestCase {
         XCTAssertFalse(session.hasPotentialAnchor)
     }
 
-    func testPreviewControllerFallbackHideAndInvalidate() {
+    func testDragPreviewFitsNoRoomAndFallsBack() {
+        let savedFit = Defaults.fitBesideSnappedWindows.enabled
+        let savedGap = Defaults.gapSize.value
+        let savedOverlap = Defaults.cyclingOverlapOffset.enabled
+        defer {
+            Defaults.fitBesideSnappedWindows.enabled = savedFit
+            Defaults.gapSize.value = savedGap
+            Defaults.cyclingOverlapOffset.enabled = savedOverlap
+        }
+        Defaults.fitBesideSnappedWindows.enabled = true
+        Defaults.gapSize.value = 0
+        Defaults.cyclingOverlapOffset.enabled = false
+
         let screen = RepeatedMaximizeTestScreen(frame: bounds)
         let rightArea = SnapArea(screen: screen, directional: .r, action: .rightHalf)
-        let window = Window(id: 2, rect: CGRect(x: 50, y: 50, width: 360, height: 480))
-        let ordinaryRect = CGRect(x: 600, y: 0, width: 600, height: 800)
-        let fittedRect = CGRect(x: 720, y: 0, width: 480, height: 800)
-        let session = SnappedWindowFitSession(observeWorkspace: false)
-        session.record(SnappedWindowFitOpportunity(id: 1, pid: 123, action: .leftHalf,
-            frame: CGRect(x: 0, y: 0, width: 720, height: 800), bounds: bounds))
+        let element = FakeWindow(id: 620_020, frame: CGRect(x: 50, y: 50, width: 360, height: 480))
+        let window = Window(id: 620_020, rect: CGRect(x: 50, y: 50, width: 360, height: 480))
+        let fitBounds = SnappedWindowFit.effectiveBounds(bounds)
+        func anchor(width: CGFloat) -> (SnappedWindowFitOpportunity, [WindowInfo]) {
+            let frame = CGRect(x: fitBounds.minX, y: fitBounds.minY, width: width, height: fitBounds.height)
+            return (SnappedWindowFitOpportunity(id: 620_021, pid: 123, action: .leftHalf, frame: frame, bounds: fitBounds),
+                    [WindowInfo(id: 620_021, level: 0, frame: frame, pid: 123, processName: nil)])
+        }
 
-        var resolved: CGRect? = fittedRect
-        let controller = SnappedWindowFitPreviewController(refreshInterval: 0.15, enabled: { true }, session: { session },
-            resolveBoxRect: { _, _, _, _ in resolved })
+        let (narrow, narrowList) = anchor(width: 720)
+        guard case .fit(let plan) = SnappedWindowFit.preview(hotSpot: rightArea, currentWindow: window, windowElement: element,
+                                                             opportunity: narrow, windowList: { narrowList }) else {
+            return XCTFail("Expected a fitted preview")
+        }
+        XCTAssertEqual(plan.target, CGRect(x: fitBounds.minX + 720, y: fitBounds.minY, width: 480, height: fitBounds.height))
 
-        XCTAssertEqual(controller.update(for: rightArea, sameArea: false, at: 1.0, window: window,
-                                         element: nil, fallback: { _, _ in ordinaryRect }), .show(fittedRect))
-        resolved = nil
-        XCTAssertTrue(controller.shouldRefresh(for: rightArea, at: 1.2))
-        XCTAssertEqual(controller.update(for: rightArea, sameArea: true, at: 1.2, window: window,
-                                         element: nil, fallback: { _, _ in ordinaryRect }), .hide)
-        controller.invalidate(windowID: 1)
-        XCTAssertNil(session.current)
-        XCTAssertEqual(controller.update(for: rightArea, sameArea: true, at: 1.4, window: window,
-                                         element: nil, fallback: { _, _ in ordinaryRect }), .show(ordinaryRect))
-        controller.reset()
+        Defaults.gapSize.value = 8
+        let gappedBounds = SnappedWindowFit.effectiveBounds(bounds)
+        let wideFrame = CGRect(x: gappedBounds.minX, y: gappedBounds.minY, width: gappedBounds.width - 2, height: gappedBounds.height)
+        let wide = SnappedWindowFitOpportunity(id: 620_021, pid: 123, action: .leftHalf, frame: wideFrame, bounds: gappedBounds)
+        let wideList = [WindowInfo(id: 620_021, level: 0, frame: wideFrame, pid: 123, processName: nil)]
+        guard case .noRoom = SnappedWindowFit.preview(hotSpot: rightArea, currentWindow: window, windowElement: element,
+                                                      opportunity: wide, windowList: { wideList }) else {
+            return XCTFail("Expected no room beside a near-full-width anchor")
+        }
+
+        Defaults.gapSize.value = 0
+        guard case .unchanged = SnappedWindowFit.preview(hotSpot: rightArea, currentWindow: window, windowElement: element,
+                                                         opportunity: nil, windowList: { narrowList }) else {
+            return XCTFail("Expected the ordinary preview without an anchor")
+        }
     }
 
     func testAcceptsPlacementRejectionPreservesRestoreAndHistory() {

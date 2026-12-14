@@ -70,34 +70,6 @@ struct SnappedWindowFit: Equatable {
                        gap: gap, anchor: opportunity)
     }
 
-    static func previewRect(for target: WindowCalculationResult, window: Window, screenFrame: CGRect,
-                            opportunity: SnappedWindowFitOpportunity? = SnappedWindowFitSession.shared.current,
-                            windowList: @escaping () -> [WindowInfo] = { WindowUtil.getWindowList(forceRefresh: true) },
-                            adjustedTarget: () -> CGRect?) -> CGRect? {
-        let ordinaryPreview = target.rect
-        let action = target.resultingAction
-        guard Defaults.fitBesideSnappedWindows.enabled,
-              SnappedWindowFitAxis(action: action) != nil,
-              let opportunity,
-              let id = window.id,
-              opportunity.accepts(action: action, movingWindowID: id,
-                                  bounds: effectiveBounds(screenFrame)),
-              let fittedInput = adjustedTarget()
-        else { return ordinaryPreview }
-
-        switch resolve(action: action, window: window,
-                       initialTarget: target.initialRect, target: fittedInput,
-                       screenFrame: screenFrame, opportunity: opportunity,
-                       windowList: windowList) {
-        case .fit(let plan):
-            return plan.target.screenFlipped
-        case .unchanged:
-            return ordinaryPreview
-        case .noRoom:
-            return nil
-        }
-    }
-
     static func effectiveBounds(_ screenFrame: CGRect) -> CGRect {
         GapCalculation.applyGaps(screenFrame, gapSize: max(0, Defaults.gapSize.value),
                                  skipTopGap: Defaults.skipGapTopEdge.enabled).screenFlipped
