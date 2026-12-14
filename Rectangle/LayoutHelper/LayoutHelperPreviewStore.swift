@@ -3,7 +3,7 @@ import ScreenCaptureKit
 
 enum LayoutHelperCapturePermission {
     static let changed = Notification.Name("layoutHelperCapturePermissionChanged")
-    private static var checking = false, requesting = false, cachedAllowed = false
+    private static var checking = false, requesting = false
     private static var revision = 0
     private static var checkedAt: TimeInterval = -.infinity
 
@@ -12,26 +12,29 @@ enum LayoutHelperCapturePermission {
         return false
     }
 
-    static var previewsAllowed: Bool {
-        guard previewsSupported else { return false }
-        if !checking, !requesting, ProcessInfo.processInfo.systemUptime - checkedAt > 1 {
-            checking = true
-            let previous = revision
-            DispatchQueue.global(qos: .utility).async {
-                let allowed = CGPreflightScreenCaptureAccess()
-                DispatchQueue.main.async {
-                    checking = false
-                    guard previous == revision else { return }
-                    setAllowed(allowed)
-                }
+    /// The last known Screen Recording state. Call `refresh()` to update it; `changed` is posted when it flips.
+    private(set) static var previewsAllowed = false
+
+    /// Re-checks Screen Recording access in the background, at most once a second.
+    /// A permission request in progress takes precedence over the result.
+    static func refresh() {
+        guard previewsSupported, !checking, !requesting,
+              ProcessInfo.processInfo.systemUptime - checkedAt > 1 else { return }
+        checking = true
+        let previous = revision
+        DispatchQueue.global(qos: .utility).async {
+            let allowed = CGPreflightScreenCaptureAccess()
+            DispatchQueue.main.async {
+                checking = false
+                guard previous == revision else { return }
+                setAllowed(allowed)
             }
         }
-        return cachedAllowed
     }
 
     private static func setAllowed(_ allowed: Bool) {
-        let didChange = cachedAllowed != allowed
-        cachedAllowed = allowed
+        let didChange = previewsAllowed != allowed
+        previewsAllowed = allowed
         checkedAt = ProcessInfo.processInfo.systemUptime
         if didChange { NotificationCenter.default.post(name: changed, object: nil) }
     }

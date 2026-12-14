@@ -108,6 +108,7 @@ final class LayoutHelperManager {
 
     private func startMonitoring() {
         monitoring = true
+        LayoutHelperCapturePermission.refresh()
         let center = NotificationCenter.default
         let workspace = NSWorkspace.shared.notificationCenter
         let distributed = DistributedNotificationCenter.default()
@@ -192,6 +193,7 @@ final class LayoutHelperManager {
             return
         }
         if panel.hasActiveSession { cancel() }
+        LayoutHelperCapturePermission.refresh()
         let element = parameters.windowElement ?? AccessibilityElement.getFrontWindowElement()
         let windowID = parameters.windowId ?? element?.getWindowId()
         snapGeneration &+= 1
@@ -590,6 +592,7 @@ final class LayoutHelperManager {
             cancel()
             return
         }
+        LayoutHelperCapturePermission.refresh()
         if !LayoutHelperCapturePermission.previewsAllowed { previews.clear() }
         previews.removeClosedWindows(live: Set(WindowUtil.getWindowList(all: true, forceRefresh: true).map(\.id)))
         catalog.refresh()
@@ -619,6 +622,7 @@ final class LayoutHelperManager {
         }
         if let prefetchTarget, prefetchTarget.screen === screen, prefetchTarget.excludedID == id { return }
         prefetchTarget = PrefetchTarget(screen: screen, excludedID: id)
+        LayoutHelperCapturePermission.refresh()
         let requestPrefetchPreviews: () -> Void = { [weak self] in
             guard let self, Self.enabled, !self.panel.isVisible, self.layout == nil,
                   self.prefetchTarget?.screen === screen, self.prefetchTarget?.excludedID == id,

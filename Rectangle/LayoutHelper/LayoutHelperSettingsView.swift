@@ -46,11 +46,14 @@ final class LayoutHelperSettingsModel {
         reloadFromDefaults()
         stageManagerEnabled = StageUtil.stageCapable && StageUtil.stageEnabled
         refreshPreviewPermission()
-        for name in [LayoutHelperCapturePermission.changed, NSApplication.didBecomeActiveNotification] {
-            observers.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
-                self?.refreshPreviewPermission()
-            })
-        }
+        LayoutHelperCapturePermission.refresh()
+        observers.append(NotificationCenter.default.addObserver(forName: LayoutHelperCapturePermission.changed, object: nil, queue: .main) { [weak self] _ in
+            self?.refreshPreviewPermission()
+        })
+        // Returning from System Settings is when Screen Recording access usually changes.
+        observers.append(NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
+            LayoutHelperCapturePermission.refresh()
+        })
         observers.append(NotificationCenter.default.addObserver(forName: .configImported, object: nil, queue: .main) { [weak self] _ in
             self?.reloadFromDefaults()
         })
