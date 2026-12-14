@@ -2,10 +2,10 @@ import Cocoa
 
 final class LayoutHelperWindowElement: AccessibilityElement {
     private let id: CGWindowID
-    init(_ element: AXUIElement, messagingTimeout: Float = 0.05, windowID: CGWindowID) {
+    init(_ element: AXUIElement, windowID: CGWindowID) {
         id = windowID
         super.init(element)
-        setMessagingTimeout(messagingTimeout)
+        setMessagingTimeout(0.05)
     }
     override var windowId: CGWindowID? { id }
 }
@@ -73,15 +73,15 @@ final class LayoutHelperWindowCatalog {
     private var rejected = Set<CGWindowID>()
     private var observers: [pid_t: AXObserver] = [:]
     private var generation = 0, refreshID = 0
-    private var enumerating = false, enumerationRunning = false, refreshAgain = false
+    private(set) var isEnumerating = false
+    private var enumerationRunning = false, refreshAgain = false
     private var invalidation: DispatchWorkItem?, updateDelivery: DispatchWorkItem?
     private var cancellation = Cancellation()
     private let windowList: () -> [WindowInfo]
     private(set) var isSuspended = false
     private(set) var hasCurrentInventory = false
-    var isEnumerating: Bool { enumerating }
     var didUpdate: (() -> Void)?
-    var isRefreshing: Bool { enumerating || !running.isEmpty || !waiting.isEmpty }
+    var isRefreshing: Bool { isEnumerating || !running.isEmpty || !waiting.isEmpty }
 
     init(windowList: @escaping () -> [WindowInfo] = { WindowUtil.getWindowList(all: true, forceRefresh: true) }) {
         self.windowList = windowList
@@ -100,7 +100,7 @@ final class LayoutHelperWindowCatalog {
     func resumeAfterPlacement() { guard isSuspended else { return }; isSuspended = false; refresh() }
 
     private func discardPendingWork() {
-        generation += 1; refreshID += 1; enumerating = false; refreshAgain = false
+        generation += 1; refreshID += 1; isEnumerating = false; refreshAgain = false
         cancellation.cancel(); cancellation = Cancellation()
         updateDelivery?.cancel(); updateDelivery = nil
         invalidation?.cancel(); invalidation = nil
@@ -135,8 +135,8 @@ final class LayoutHelperWindowCatalog {
 
     func refresh() {
         guard !isSuspended else { return }
-        guard !enumerationRunning else { refreshAgain = true; enumerating = true; return }
-        enumerationRunning = true; enumerating = true
+        guard !enumerationRunning else { refreshAgain = true; isEnumerating = true; return }
+        enumerationRunning = true; isEnumerating = true
         let excludedTodo = Defaults.todo.userEnabled ? TodoManager.cachedWindowID : nil
         let appInfo = NSWorkspace.shared.runningApplications.reduce(into: [pid_t: (String, String)]()) { result, app in
             guard !app.isTerminated, !app.isHidden, app.activationPolicy == .regular else { return }
@@ -156,7 +156,7 @@ final class LayoutHelperWindowCatalog {
             }
             DispatchQueue.main.async { [weak self] in
                 guard let self else { return }
-                self.enumerationRunning = false; self.enumerating = false
+                self.enumerationRunning = false; self.isEnumerating = false
                 let again = self.refreshAgain; self.refreshAgain = false
                 if self.generation == epoch, self.refreshID == request, !self.isSuspended {
                     self.apply(infos: infos, applications: apps)

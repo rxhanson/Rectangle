@@ -245,7 +245,6 @@ final class LayoutHelperTests: XCTestCase {
             id: 7,
             title: "Small minimized window",
             icon: nil,
-            unavailableReason: nil,
             sourceSize: CGSize(width: 90, height: 60),
             isMinimized: true
         )
@@ -264,7 +263,7 @@ final class LayoutHelperTests: XCTestCase {
         card.performClick(nil)
         XCTAssertEqual(selected, 7)
 
-        panel.updateImage(NSImage(size: CGSize(width: 180, height: 120)), for: 7)
+        panel.updateImages([7: NSImage(size: CGSize(width: 180, height: 120))])
         XCTAssertFalse(card.accessibilityLabel()?.contains("Preview unavailable") == true)
     }
 
@@ -273,8 +272,8 @@ final class LayoutHelperTests: XCTestCase {
         let panel = LayoutHelperPanel()
         defer { panel.close() }
         let items: [LayoutHelperPanel.Item] = [
-            .init(id: 1, title: "First", icon: nil, unavailableReason: nil),
-            .init(id: 2, title: "Second", icon: nil, unavailableReason: nil)
+            .init(id: 1, title: "First", icon: nil),
+            .init(id: 2, title: "Second", icon: nil)
         ]
         let region = CGRect(x: 40, y: 40, width: 640, height: 520)
 

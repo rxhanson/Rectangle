@@ -43,11 +43,9 @@ final class LayoutHelperPermissionButton: NSButton {
 class LayoutHelperSurface: NSPanel {
     var onDismiss: (() -> Void)?
     let notifications: NotificationCenter
-    private var frameTransition: Timer?
     private var appearanceObservers: [NSObjectProtocol] = []
     private weak var backgroundShadow: LayoutHelperShadow?
     private weak var backgroundBlur: BlurSurfaceView?
-    private(set) var destinationFrame: CGRect?
 
     override var canBecomeMain: Bool { false }
     override var canBecomeKey: Bool { false }
@@ -75,30 +73,6 @@ class LayoutHelperSurface: NSPanel {
         backgroundShadow?.isHidden = backgroundBlur?.usesLiquidGlass == true
     }
 
-    func stopFrameTransition() {
-        frameTransition?.invalidate(); frameTransition = nil; destinationFrame = nil
-    }
-
-    func transitionFrame(to target: CGRect, duration: TimeInterval) {
-        stopFrameTransition()
-        let start = frame
-        guard duration > 0, start != target else { setFrame(target, display: true); return }
-        destinationFrame = target
-        let began = ProcessInfo.processInfo.systemUptime
-        let timer = Timer(timeInterval: 1 / 60, repeats: true) { [weak self] timer in
-            guard let self else { timer.invalidate(); return }
-            let t = min(1, (ProcessInfo.processInfo.systemUptime - began) / duration)
-            let p = CGFloat(1 - pow(1 - t, 3))
-            self.setFrame(CGRect(x: start.minX + (target.minX - start.minX) * p,
-                                 y: start.minY + (target.minY - start.minY) * p,
-                                 width: start.width + (target.width - start.width) * p,
-                                 height: start.height + (target.height - start.height) * p), display: true)
-            if t == 1 { self.stopFrameTransition() }
-        }
-        frameTransition = timer
-        RunLoop.main.add(timer, forMode: .common)
-    }
-
     static func blurPresentation() -> BlurSurfaceView.Presentation {
         BlurSurfaceView.Presentation(
             usesLiquidGlass: Defaults.footprintBlur.enabled && Defaults.blurMaterial.value == .liquidGlass,
@@ -107,7 +81,6 @@ class LayoutHelperSurface: NSPanel {
     }
 
     @discardableResult func prepare(in frame: CGRect, drawsBackground: Bool = true) -> NSView {
-        stopFrameTransition()
         setFrame(frame, display: false)
         let root = LayoutHelperDocument(frame: CGRect(origin: .zero, size: frame.size))
         let inset = LayoutHelperPreviewLayout.inset(for: frame.size)
@@ -162,7 +135,7 @@ class LayoutHelperSurface: NSPanel {
 
 final class LayoutHelperPanel: LayoutHelperSurface {
     struct Item {
-        let id: CGWindowID, title: String, icon: NSImage?, unavailableReason: String?
+        let id: CGWindowID, title: String, icon: NSImage?
         var sourceSize: CGSize = CGSize(width: 800, height: 500)
         var isCurrentWindow = false, previewKey: LayoutHelperPreviewKey? = nil, isMinimized = false
     }
@@ -175,18 +148,17 @@ final class LayoutHelperPanel: LayoutHelperSurface {
     private var updatingPreviewLayout = false
     private var visibleIDs: [CGWindowID] = []
     private var cards: [LayoutHelperCard] = []
-    private var reusableCards: [LayoutHelperCard] = []
     private var candidateIDs: [CGWindowID] = []
     private var footerControls: [NSView] = []
     private var scrollView: NSScrollView?
     private var showingPermission = false, waitsForPreviews = false
     private var shownMessage: String?
     private var backdrops: [LayoutHelperSurface] = []
-    private var reflowUntil: TimeInterval = 0
     private var regionEntranceOffset: CGPoint?
 
     var hasActiveSession: Bool { !backdrops.isEmpty }
-    var isTransitioning: Bool { ProcessInfo.processInfo.systemUptime < reflowUntil }
+    private var selectableCards: [LayoutHelperCard] { cards.filter { !$0.isHidden } }
+    private var firstSelectableCard: LayoutHelperCard? { cards.first { !$0.isHidden } }
     override var canBecomeKey: Bool { true }
 
     var visiblePreviewIDs: [CGWindowID] {
@@ -215,19 +187,19 @@ final class LayoutHelperPanel: LayoutHelperSurface {
 
     func show(in frame: CGRect, items: [Item], offerPermission: Bool, message: String? = nil,
               remainingRegions: [CGRect] = [], keyboardTriggered: Bool = false,
-              images: [CGWindowID: NSImage] = [:], waitForPreviews: Bool = false, continuing: Bool = false) {
+              images: [CGWindowID: NSImage] = [:], waitForPreviews: Bool = false) {
         regionEntranceOffset = hasActiveSession
             ? (self.frame != frame ? Self.regionSlideOffset(from: self.frame, to: frame) : (!isVisible ? .zero : regionEntranceOffset))
             : nil
-        reconcileBackdrops(for: [frame] + remainingRegions, continuing: continuing)
+        reconcileBackdrops(for: [frame] + remainingRegions)
         var images = offerPermission ? [:] : images
         for card in cards where !offerPermission && images[card.item.id] == nil {
             if let item = items.first(where: { $0.id == card.item.id }),
                item.previewKey == card.item.previewKey, item.sourceSize == card.item.sourceSize,
                let image = card.preview { images[item.id] = image }
         }
-        if isVisible, self.frame == frame, showingPermission == offerPermission, shownMessage == message,
-           candidateIDs == items.map(\.id) {
+        let sameSurface = isVisible && self.frame == frame && showingPermission == offerPermission && shownMessage == message
+        if sameSurface, candidateIDs == items.map(\.id) {
             let itemsByID = Dictionary(uniqueKeysWithValues: items.map { ($0.id, $0) })
             var geometryChanged = false
             for card in cards {
@@ -240,22 +212,16 @@ final class LayoutHelperPanel: LayoutHelperSurface {
             }
             applyImages(images, rearranging: geometryChanged)
             updateKeyViews()
-            if keyboardSelection, let focused = firstResponder as? LayoutHelperCard, !focused.isEnabled {
-                makeFirstResponder(cards.first(where: { $0.isEnabled && !$0.isHidden }))
-            }
             return
         }
-        let reusing = isVisible && showingPermission == offerPermission && shownMessage == message
-            && (self.frame == frame || continuing)
-        let regionChanged = continuing && self.frame != frame
-        let oldCards = reusing ? cards : []
-        let visibleExistingIDs = Set(oldCards.filter { !$0.isHidden }.map { $0.item.id })
         let focusedID = (firstResponder as? LayoutHelperCard)?.item.id
-        let scrollPosition = scrollView?.contentView.bounds.origin ?? .zero
-        let scrollAnchor = oldCards.first { !$0.isHidden && $0.frame.maxY > scrollPosition.y }
-        let anchorOffset = scrollAnchor.map { $0.frame.minY - scrollPosition.y }
 
-        if reusing, !regionChanged, let scroll = scrollView, let document = scroll.documentView {
+        if sameSurface, let scroll = scrollView, let document = scroll.documentView {
+            let oldCards = cards
+            let visibleExistingIDs = Set(oldCards.filter { !$0.isHidden }.map { $0.item.id })
+            let scrollPosition = scroll.contentView.bounds.origin
+            let scrollAnchor = oldCards.first { !$0.isHidden && $0.frame.maxY > scrollPosition.y }
+            let anchorOffset = scrollAnchor.map { $0.frame.minY - scrollPosition.y }
             let settledFrames = Dictionary(uniqueKeysWithValues: oldCards.compactMap { card -> (CGWindowID, CGRect)? in
                 guard let parent = card.superview, !card.isHidden,
                       card.layer?.animation(forKey: "layoutHelperEntrance") == nil else { return nil }
@@ -292,9 +258,9 @@ final class LayoutHelperPanel: LayoutHelperSurface {
             updatingPreviewLayout = false
             updateKeyViews()
             let fallback: NSView? = footerControls.last ?? contentView
-            initialFirstResponder = keyboardSelection ? cards.first(where: { $0.isEnabled && !$0.isHidden }) ?? fallback : contentView
+            initialFirstResponder = keyboardSelection ? firstSelectableCard ?? fallback : contentView
             makeFirstResponder(keyboardSelection
-                ? cards.first(where: { $0.item.id == focusedID && $0.isEnabled && !$0.isHidden }) ?? initialFirstResponder
+                ? selectableCards.first(where: { $0.item.id == focusedID }) ?? initialFirstResponder
                 : contentView)
             visibleIDs = visiblePreviewIDs
             animatePresentation(excluding: visibleExistingIDs, preserveExisting: true)
@@ -302,29 +268,14 @@ final class LayoutHelperPanel: LayoutHelperSurface {
             return
         }
 
-        let oldFrames = Dictionary(uniqueKeysWithValues: oldCards.compactMap { card -> (CGWindowID, CGRect)? in
-            guard let parent = card.superview, !card.isHidden else { return nil }
-            let currentFrame = card.layer?.animation(forKey: "layoutHelperEntrance") != nil
-                ? card.frame : (card.layer?.presentation()?.frame ?? card.frame)
-            return (card.item.id, convertToScreen(parent.convert(currentFrame, to: nil)))
-        })
-        reusableCards = oldCards
         configure(in: frame, items: items, offerPermission: offerPermission, message: message,
                   keyboardTriggered: keyboardTriggered, images: images, waitForPreviews: waitForPreviews,
                   separateBackground: true)
         makeFirstResponder(keyboardSelection
-            ? cards.first(where: { $0.item.id == focusedID && $0.isEnabled && !$0.isHidden }) ?? initialFirstResponder
+            ? selectableCards.first(where: { $0.item.id == focusedID }) ?? initialFirstResponder
             : contentView)
-        if reusing, let scroll = scrollView {
-            var origin = scrollPosition
-            if let anchor = scrollAnchor, let offset = anchorOffset,
-               let card = cards.first(where: { $0.item.id == anchor.item.id }) { origin.y = card.frame.minY - offset }
-            scroll.contentView.scroll(to: scroll.contentView.constrainBoundsRect(CGRect(origin: origin, size: scroll.contentView.bounds.size)).origin)
-            scroll.reflectScrolledClipView(scroll.contentView)
-        }
         contentView?.layoutSubtreeIfNeeded(); displayIfNeeded()
-        animatePresentation(excluding: visibleExistingIDs, preserveExisting: false)
-        if reusing { animateReflow(from: oldFrames, regionChanged: regionChanged) }
+        animatePresentation()
         if !isVisible { makeKeyAndOrderFront(nil) }
     }
 
@@ -367,53 +318,16 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         }
     }
 
-    private func animateReflow(from oldFrames: [CGWindowID: CGRect], regionChanged: Bool) {
-        let duration: TimeInterval = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion ? 0 : 0.18
-        reflowUntil = ProcessInfo.processInfo.systemUptime + duration
-        guard duration > 0 else { return }
-        let viewport = scrollView.map { convertToScreen($0.convert($0.bounds, to: nil)) }
-        for card in cards {
-            guard let previous = oldFrames[card.item.id], let parent = card.superview,
-                  let layer = card.layer, !card.isHidden else { continue }
-            let current = convertToScreen(parent.convert(card.frame, to: nil))
-            guard current.width > 0, current.height > 0 else { continue }
-            let relocates = regionChanged && viewport?.contains(previous) != true
-            if !relocates,
-               abs(previous.minX - current.minX) <= 1, abs(previous.minY - current.minY) <= 1,
-               abs(previous.width - current.width) <= 1, abs(previous.height - current.height) <= 1 {
-                continue
-            }
-            let scaleX = previous.width / current.width, scaleY = previous.height / current.height
-            var transform = CATransform3DMakeScale(scaleX, scaleY, 1)
-            transform.m41 = previous.minX - current.minX + current.width * layer.anchorPoint.x * (scaleX - 1)
-            transform.m42 = current.maxY - previous.maxY + current.height * layer.anchorPoint.y * (scaleY - 1)
-            layer.removeAnimation(forKey: "layoutHelperReflow")
-            let animation = CABasicAnimation(keyPath: relocates ? "opacity" : "transform")
-            animation.fromValue = relocates ? 0 : NSValue(caTransform3D: transform)
-            animation.toValue = relocates ? 1 : NSValue(caTransform3D: CATransform3DIdentity)
-            animation.duration = duration
-            animation.timingFunction = PreviewLayerTransition.deceleration
-            layer.add(animation, forKey: "layoutHelperReflow")
-        }
-    }
-
     static func regionSlideOffset(from previous: CGRect, to next: CGRect) -> CGPoint {
         let dx = previous.midX - next.midX, dy = next.midY - previous.midY
         let distance = hypot(dx, dy)
         return distance > 0 ? CGPoint(x: dx / distance * 8, y: dy / distance * 8) : .zero
     }
 
-    private func reconcileBackdrops(for regions: [CGRect], continuing: Bool = false) {
-        let duration: TimeInterval = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion ? 0 : 0.18
-        if continuing, backdrops.count == regions.count, zip(backdrops, regions).allSatisfy({ $0.frame.intersects($1) }) {
-            zip(backdrops, regions).forEach { $0.transitionFrame(to: $1, duration: duration) }
-            return
-        }
-        for backdrop in backdrops where !regions.contains(backdrop.destinationFrame ?? backdrop.frame) {
-            backdrop.stopFrameTransition(); backdrop.orderOut(nil)
-        }
+    private func reconcileBackdrops(for regions: [CGRect]) {
+        for backdrop in backdrops where !regions.contains(backdrop.frame) { backdrop.orderOut(nil) }
         backdrops = regions.map { region in
-            let backdrop = backdrops.first(where: { ($0.destinationFrame ?? $0.frame) == region }) ?? {
+            let backdrop = backdrops.first(where: { $0.frame == region }) ?? {
                 let surface = LayoutHelperSurface(notifications: notifications)
                 surface.onDismiss = { [weak self] in self?.onDismiss?() }
                 surface.prepare(in: region)
@@ -486,25 +400,19 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         candidateIDs = items.map(\.id)
         let displayItems = orderedItems(from: items, images: images, waitForPreviews: waitsForPreviews, preservingVisible: false)
         cards = displayItems.map { item in
-            let reused = reusableCards.first { $0.item.id == item.id }
-            let card = reused ?? LayoutHelperCard(item: item)
-            let preserved = !offerPermission
-                && reused?.item.previewKey == item.previewKey
-                && reused?.item.sourceSize == item.sourceSize
-                ? reused?.preview : nil
-            card.item = item; card.state = .off; card.preview = images[item.id] ?? preserved
+            let card = LayoutHelperCard(item: item)
+            card.preview = images[item.id]
             card.isHidden = waitsForPreviews && card.preview == nil
             card.target = self; card.action = #selector(selectCard(_:))
             document.addSubview(card)
             return card
         }
-        reusableCards.removeAll()
         layoutCards(in: scroll, document: document, preserveScroll: false, initialImages: images)
 
         self.footerControls = footerControls + (showClose ? [close] : [])
         updateKeyViews()
         let fallback: NSView? = showClose ? close : contentView
-        initialFirstResponder = keyboardSelection ? cards.first(where: { $0.isEnabled && !$0.isHidden }) ?? fallback : contentView
+        initialFirstResponder = keyboardSelection ? firstSelectableCard ?? fallback : contentView
         scroll.contentView.postsBoundsChangedNotifications = true
         visibleIDs = visiblePreviewIDs
         scrollObserver = NotificationCenter.default.addObserver(forName: NSView.boundsDidChangeNotification,
@@ -552,11 +460,10 @@ final class LayoutHelperPanel: LayoutHelperSurface {
     }
 
     private func updateKeyViews() {
-        let controls: [NSView] = cards.filter { $0.isEnabled && !$0.isHidden } + footerControls
+        let controls: [NSView] = selectableCards + footerControls
         for (index, control) in controls.enumerated() { control.nextKeyView = controls[(index + 1) % controls.count] }
     }
 
-    func updateImage(_ image: NSImage, for id: CGWindowID) { applyImages([id: image]) }
     func updateImages(_ images: [CGWindowID: NSImage]) { applyImages(images) }
 
     private func applyImages(_ images: [CGWindowID: NSImage], rearranging: Bool = false) {
@@ -592,7 +499,7 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         animatePresentation(excluding: Set(cards.filter { !ids.contains($0.item.id) }.map { $0.item.id }), preserveExisting: true)
         updateKeyViews()
         if keyboardSelection, !(firstResponder is LayoutHelperCard), firstResponder === initialFirstResponder,
-           let visible = cards.first(where: { !$0.isHidden && $0.isEnabled && $0.superview?.visibleRect.intersects($0.frame) == true }) {
+           let visible = selectableCards.first(where: { $0.superview?.visibleRect.intersects($0.frame) == true }) {
             let origin = scrollView?.contentView.bounds.origin
             makeFirstResponder(visible)
             if let origin, let scroll = scrollView {
@@ -606,10 +513,9 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         if let card = cards.first(where: { $0.item.id == id }) { card.state = .on; card.needsDisplay = true }
     }
 
-    func animatePresentation(excluding existingIDs: Set<CGWindowID> = [],
-                             reduceMotion: Bool = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion,
-                             preserveExisting: Bool = false) {
+    private func animatePresentation(excluding existingIDs: Set<CGWindowID> = [], preserveExisting: Bool = false) {
         if !preserveExisting { finishPresentation() }
+        let reduceMotion = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         let entering = cards.filter {
             !$0.isHidden && !existingIDs.contains($0.item.id) && $0.superview?.visibleRect.intersects($0.frame) == true
         }
@@ -653,28 +559,24 @@ final class LayoutHelperPanel: LayoutHelperSurface {
     private func finishPresentation() {
         for card in cards {
             card.layer?.removeAnimation(forKey: "layoutHelperEntrance")
-            card.layer?.removeAnimation(forKey: "layoutHelperReflow")
-            card.layer?.removeAnimation(forKey: "layoutHelperSettle")
+                card.layer?.removeAnimation(forKey: "layoutHelperSettle")
         }
     }
 
     func dismiss() {
-        reflowUntil = 0; reusableCards.removeAll()
-        backdrops.forEach { $0.stopFrameTransition(); $0.orderOut(nil) }; backdrops.removeAll()
+        backdrops.forEach { $0.orderOut(nil) }; backdrops.removeAll()
         finishPresentation()
         if let scrollObserver { NotificationCenter.default.removeObserver(scrollObserver) }; scrollObserver = nil
         orderOut(nil); regionEntranceOffset = nil; cards.removeAll(); footerControls.removeAll(); contentView = nil
     }
 
     override func sendEvent(_ event: NSEvent) {
-        if isTransitioning, [.leftMouseDown, .leftMouseUp, .rightMouseDown].contains(event.type)
-            || (event.type == .keyDown && [36, 76, 49].contains(event.keyCode)) { return }
         if [.leftMouseDown, .rightMouseDown, .keyDown, .scrollWheel].contains(event.type) { finishPresentation() }
         if event.type == .leftMouseDown { setKeyboardSelection(false) }
         if event.type == .keyDown, [48, 123, 124, 125, 126, 36, 76, 49].contains(event.keyCode) {
             let entering = !keyboardSelection
             setKeyboardSelection(true)
-            if entering, let first = cards.first(where: { $0.isEnabled && !$0.isHidden }) {
+            if entering, let first = firstSelectableCard {
                 makeFirstResponder(first); first.scrollToVisible(first.bounds)
                 if [48, 123, 124, 125, 126].contains(event.keyCode) { return }
             }
@@ -693,7 +595,7 @@ final class LayoutHelperPanel: LayoutHelperSurface {
     }
 
     private func moveSelection(keyCode: UInt16) {
-        let eligible = cards.filter { $0.isEnabled && !$0.isHidden }
+        let eligible = selectableCards
         guard !eligible.isEmpty else { return }
         let current = firstResponder as? LayoutHelperCard
         var destination: LayoutHelperCard?

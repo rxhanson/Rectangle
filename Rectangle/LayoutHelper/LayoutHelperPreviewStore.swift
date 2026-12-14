@@ -109,7 +109,7 @@ enum LayoutHelperPreviewValidation {
 
 /// Main-thread queue with bounded in-flight captures; generations discard stale results.
 final class LayoutHelperCaptureQueue<Key: Hashable, Value> {
-    var load: (Key) async -> Value?
+    private let load: (Key) async -> Value?
     var completed: (Key, Value) -> Void = { _, _ in }
     var failed: (Key) -> Void = { _ in }
     private let maxConcurrent: Int

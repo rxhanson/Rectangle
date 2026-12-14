@@ -61,7 +61,7 @@ struct LayoutHelperPreviewLayout {
         return CGSize(width: imageSize.width * scale, height: imageSize.height * scale)
     }
 
-    static func cardFrame(for imageSize: CGSize?, in slot: CGRect, isMinimized: Bool = false) -> CGRect {
+    static func cardFrame(for imageSize: CGSize?, in slot: CGRect) -> CGRect {
         guard let imageSize, imageSize.width.isFinite, imageSize.height.isFinite,
               imageSize.width > 0, imageSize.height > 0, slot.width > 0, slot.height > titleHeight else { return slot }
         let scale = min(slot.width / imageSize.width, (slot.height - titleHeight) / imageSize.height)
@@ -178,7 +178,7 @@ final class LayoutHelperCard: NSButton {
     private let foreground = LayoutHelperCardForeground()
     var item: LayoutHelperPanel.Item {
         didSet {
-            title = item.title; isEnabled = item.unavailableReason == nil
+            title = item.title
             updateAccessibilityStatus()
             artwork.icon = item.icon; artwork.isMinimized = item.isMinimized
             artwork.needsDisplay = true; foreground.needsDisplay = true; needsDisplay = true
@@ -198,12 +198,12 @@ final class LayoutHelperCard: NSButton {
 
     override var allowsVibrancy: Bool { false }
     override var isFlipped: Bool { true }
-    override var acceptsFirstResponder: Bool { isEnabled }
+    override var acceptsFirstResponder: Bool { true }
 
     init(item: LayoutHelperPanel.Item) {
         self.item = item
         super.init(frame: .zero)
-        isBordered = false; focusRingType = .none; title = item.title; isEnabled = item.unavailableReason == nil
+        isBordered = false; focusRingType = .none; title = item.title
         updateAccessibilityStatus(); setAccessibilityRole(.button)
         wantsLayer = true; layer?.shadowColor = NSColor.black.cgColor
         layer?.shadowOpacity = 0.07; layer?.shadowRadius = 12; layer?.shadowOffset = .zero
@@ -215,13 +215,13 @@ final class LayoutHelperCard: NSButton {
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     private func updateAccessibilityStatus() {
-        let status = item.unavailableReason ?? (item.isMinimized ? "minimized" : item.isCurrentWindow ? String(localized: "Current window") : nil)
+        let status = item.isMinimized ? "minimized" : item.isCurrentWindow ? String(localized: "Current window") : nil
         toolTip = ([item.title] + [status, previewUnavailable ? "Preview unavailable" : nil].compactMap { $0 }).joined(separator: " — ")
         setAccessibilityLabel(toolTip)
     }
 
     private func updatePreviewFrame() {
-        frame = LayoutHelperPreviewLayout.cardFrame(for: artwork.preview?.size, in: layoutSlot, isMinimized: item.isMinimized)
+        frame = LayoutHelperPreviewLayout.cardFrame(for: artwork.preview?.size, in: layoutSlot)
     }
 
     override func layout() {
@@ -262,7 +262,7 @@ final class LayoutHelperCard: NSButton {
     }
 
     func drawForeground() {
-        let selected = state == .on || (isEnabled && (window as? LayoutHelperPanel)?.keyboardSelection == true && window?.firstResponder === self)
+        let selected = state == .on || ((window as? LayoutHelperPanel)?.keyboardSelection == true && window?.firstResponder === self)
         let lineWidth: CGFloat = selected ? 2 : 1
         let outline = NSBezierPath(cgPath: LayoutHelperAppearance.cardPath(
             in: bounds.insetBy(dx: lineWidth / 2, dy: lineWidth / 2),

@@ -85,10 +85,6 @@ final class LayoutHelperPlacement {
         active[window]?.cancel()
     }
 
-    func cancelAll() {
-        for window in Array(active.keys) { cancel(window) }
-    }
-
     @discardableResult
     func place(_ result: ResultParameters, placement: ImmediateWindowPlacement,
                animated: Bool, minimized: Bool = false,

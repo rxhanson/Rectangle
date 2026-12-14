@@ -21,7 +21,6 @@ final class LayoutHelperManager {
         let windowId: CGWindowID?
         let screen: NSScreen?
         let previousAction: RectangleAction?
-        var handled = false
     }
 
     private(set) var token = UUID()
@@ -60,7 +59,6 @@ final class LayoutHelperManager {
     private var prefetchScreen: NSScreen?
     private var prefetchExcludedID: CGWindowID?
 
-    var isPresenting: Bool { panel.isVisible || selecting }
     private init() {}
 
     func containsPointerEvent(_ event: NSEvent) -> Bool { panel.containsPointerEvent(event) }
@@ -176,8 +174,7 @@ final class LayoutHelperManager {
     }
 
     private func finishPendingSnap() {
-        guard var pending = pendingSnap, !pending.handled else { return }
-        pending.handled = true
+        guard let pending = pendingSnap else { return }
         pendingSnap = nil
         guard Self.enabled, Self.allows(pending.source),
               let window = pending.windowElement,
@@ -401,7 +398,7 @@ final class LayoutHelperManager {
             guard let snapshot = candidates[id] else { return nil }
             if icons[snapshot.pid] == nil { icons[snapshot.pid] = NSRunningApplication(processIdentifier: snapshot.pid)?.icon }
             return LayoutHelperPanel.Item(id: id, title: snapshot.title, icon: icons[snapshot.pid],
-                                          unavailableReason: nil, sourceSize: snapshot.frame.size,
+                                          sourceSize: snapshot.frame.size,
                                           isCurrentWindow: id == currentWindowID,
                                           previewKey: snapshot.previewKey.on(screen), isMinimized: snapshot.isMinimized)
         }
@@ -431,7 +428,7 @@ final class LayoutHelperManager {
 
     private func select(_ id: CGWindowID) {
         guard Self.enabled else { cancel(); return }
-        guard !selecting, !panel.isTransitioning, let layout, let screen, let selectedCell = currentCell,
+        guard !selecting, let layout, let screen, let selectedCell = currentCell,
               candidates[id] != nil else { return }
         guard selectionTargetIsAvailable(selectedCell, excluding: id) else { catalog.refresh(); showNext(); return }
 
