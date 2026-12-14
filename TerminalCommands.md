@@ -130,7 +130,7 @@ defaults write com.knollsoft.Rectangle halvesPreserveOtherAxisSize -bool true
 
 ## Adjust macOS Ventura Stage Manager size
 
-By default, the Stage Manager area will be set to 190, if enabled.
+By default, Rectangle leaves 190 points for Stage Manager on each display that has recent apps.
 
 ```bash
 defaults write com.knollsoft.Rectangle stageSize -float <VALUE>
@@ -142,6 +142,14 @@ To set it to a proportion of your screen's width, set it to a value between 0 an
 defaults write com.knollsoft.Rectangle stageSize -float <VALUE_BETWEEN_0_AND_1>
 ```
 
+To keep that space on every display even when the recent apps strip is empty, enable this option and restart Rectangle.
+
+```bash
+defaults write com.knollsoft.Rectangle reserveStageSpaceWhenEmpty -bool true
+```
+
+This applies only while Stage Manager is on and macOS is set to show recent apps. Set the option to `false` to return to the default behavior.
+
 ## Make Center respect the Stage Manager strip
 
 By default, Center and the extra centering with prominence command ignore the Stage Manager strip and center the window on the full width of the screen, even while the other actions leave room for the strip. Enable this to have those two commands leave room for it too:
@@ -150,7 +158,7 @@ By default, Center and the extra centering with prominence command ignore the St
 defaults write com.knollsoft.Rectangle alwaysAccountForStage -bool true
 ```
 
-This only affects those two commands. Like every other action, they only leave room for the strip while it is actually showing with windows in it, so this is not a way to keep a permanent gap on that side of the screen; for that, see [Setting gaps at the screen edges](#setting-gaps-at-the-screen-edges).
+This only affects those two commands. When enabled, they follow the [same Stage Manager settings](#adjust-macos-ventura-stage-manager-size) as other actions. To keep a gap even when Stage Manager is off, see [Setting gaps at the screen edges](#setting-gaps-at-the-screen-edges).
 
 ## Enable Todo Mode
 
