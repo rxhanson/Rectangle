@@ -44,9 +44,6 @@ protocol WindowManagerDelegate {
     /// The target this move aims for, possibly revised from the one it was given.
     var calcResult: WindowCalculationResult { get }
 
-    /// Returns false to decline the move before saving Restore state or superseding pending work.
-    var acceptsPlacement: Bool { get }
-
     /// Whether the window is already where the move would put it, or nil to compare frames.
     /// Only called while no animation is pending, so it may record state.
     func isAlreadyAchieved() -> Bool?
@@ -61,7 +58,6 @@ protocol WindowManagerDelegate {
 }
 
 extension WindowManagerDelegate {
-    var acceptsPlacement: Bool { true }
     func isAlreadyAchieved() -> Bool? { nil }
     func place(result: ResultParameters, moveWindow: (CGRect, ResultParameters) -> Void) -> CGRect? { nil }
     func moveDidSettle(resultingRect: CGRect, screenFrame: CGRect) {}

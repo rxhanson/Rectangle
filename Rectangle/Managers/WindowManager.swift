@@ -138,8 +138,12 @@ class WindowManager {
         let pendingDestination = windowAnimator.destination(for: windowElement)
         let currentWindowRect = pendingDestination ?? windowElement.frame
 
-        let previousAction = windowId.flatMap { windowHistory.lastRectangleActions[$0] }
-        let lastRectangleAction = (screens.forgetsLastAction || currentWindowRect != previousAction?.rect) ? nil : previousAction
+        var lastRectangleAction = reconcileHistory(windowId: windowId, currentWindowRect: currentWindowRect,
+                                                   updateRestoreRect: parameters.updateRestoreRect)
+        if screens.forgetsLastAction, let windowId {
+            lastRectangleAction = nil
+            windowHistory.lastRectangleActions.removeValue(forKey: windowId)
+        }
 
         let ignoreTodo = windowId.map { TodoManager.isTodoWindow($0) } ?? false
 
@@ -184,14 +188,6 @@ class WindowManager {
                                                                  destinationScreenIsCurrentScreen: !isMovedAcrossDisplays,
                                                                  lastRectangleAction: lastRectangleAction))
 
-        guard delegate?.acceptsPlacement != false else {
-            reject(parameters)
-            return nil
-        }
-
-        reconcileHistory(windowId: windowId, currentWindowRect: currentWindowRect,
-                         updateRestoreRect: parameters.updateRestoreRect, forgetLastAction: screens.forgetsLastAction)
-
         if let delegate {
             calcResult = delegate.calcResult
         }
@@ -221,20 +217,29 @@ class WindowManager {
                            result: result)
     }
 
-    /// Drops a last action the window has moved away from (or that the screens forget) and saves the Restore frame.
-    /// Runs only once a move is accepted, so a declined move leaves history untouched.
+    /// Forgets history for a window moved since Rectangle last placed it, and saves its restore rect.
+    /// - Returns: The last action, if it still describes the window
     private func reconcileHistory(windowId: CGWindowID?, currentWindowRect: CGRect,
-                                  updateRestoreRect: Bool, forgetLastAction: Bool) {
-        guard let windowId else { return }
-        let windowMovedExternally = currentWindowRect != windowHistory.lastRectangleActions[windowId]?.rect
+                                  updateRestoreRect: Bool) -> RectangleAction? {
+        var lastRectangleAction = windowId.flatMap { windowHistory.lastRectangleActions[$0] }
 
-        if windowMovedExternally || forgetLastAction {
-            windowHistory.lastRectangleActions.removeValue(forKey: windowId)
+        let windowMovedExternally = currentWindowRect != lastRectangleAction?.rect
+
+        if windowMovedExternally {
+            lastRectangleAction = nil
+            if let windowId {
+                windowHistory.lastRectangleActions.removeValue(forKey: windowId)
+            }
         }
 
-        if updateRestoreRect, windowHistory.restoreRects[windowId] == nil || windowMovedExternally {
-            windowHistory.restoreRects[windowId] = currentWindowRect
+        if updateRestoreRect, let windowId {
+            if windowHistory.restoreRects[windowId] == nil
+                || windowMovedExternally {
+                windowHistory.restoreRects[windowId] = currentWindowRect
+            }
         }
+
+        return lastRectangleAction
     }
 
     /// Returns true when the window is already where the move would put it, recording that as the action.

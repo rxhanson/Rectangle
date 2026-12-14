@@ -38,11 +38,23 @@ final class SnappedWindowFitTests: XCTestCase {
         XCTAssertEqual(fit.unpaddedTarget(for: result), CGRect(x: 720, y: 0, width: 480, height: 800))
     }
 
-    func testNoRoomAndMismatchedTargets() {
+    func testTooLittleRoomAndMismatchedTargets() {
         let fullAnchor = SnappedWindowFitOpportunity(id: 1, pid: 123, action: .leftHalf,
             frame: CGRect(x: 0, y: 0, width: 1_195, height: 800), bounds: bounds)
         XCTAssertEqual(SnappedWindowFit.resolve(action: .rightHalf, movingWindowID: 2,
-            target: CGRect(x: 600, y: 0, width: 600, height: 800), bounds: bounds, gap: 10, anchor: fullAnchor), .noRoom)
+            target: CGRect(x: 600, y: 0, width: 600, height: 800), bounds: bounds, gap: 10, anchor: fullAnchor), .unchanged)
+
+        // Less than the minimum left over falls back to the ordinary half rather than a sliver.
+        func remaining(_ width: CGFloat) -> SnappedWindowFit.Resolution {
+            SnappedWindowFit.resolve(action: .rightHalf, movingWindowID: 2,
+                target: CGRect(x: 600, y: 0, width: 600, height: 800), bounds: bounds, gap: 0,
+                anchor: SnappedWindowFitOpportunity(id: 1, pid: 123, action: .leftHalf,
+                    frame: CGRect(x: 0, y: 0, width: bounds.width - width, height: 800), bounds: bounds))
+        }
+        XCTAssertEqual(remaining(SnappedWindowFit.minimumLength - 1), .unchanged)
+        XCTAssertEqual(remaining(SnappedWindowFit.minimumLength),
+                       .fit(SnappedWindowFit(target: CGRect(x: bounds.width - SnappedWindowFit.minimumLength, y: 0,
+                                                            width: SnappedWindowFit.minimumLength, height: 800))))
 
         let anchor = SnappedWindowFitOpportunity(id: 1, pid: 123, action: .leftHalf,
             frame: CGRect(x: 0, y: 0, width: 720, height: 800), bounds: bounds)
@@ -125,7 +137,7 @@ final class SnappedWindowFitTests: XCTestCase {
         XCTAssertFalse(session.hasPotentialAnchor)
     }
 
-    func testDragPreviewFitsNoRoomAndFallsBack() {
+    func testDragPreviewFitsAndFallsBack() {
         let savedFit = Defaults.fitBesideSnappedWindows.enabled
         let savedGap = Defaults.gapSize.value
         let savedOverlap = Defaults.cyclingOverlapOffset.enabled
@@ -191,9 +203,9 @@ final class SnappedWindowFitTests: XCTestCase {
         let wideFrame = CGRect(x: gappedBounds.minX, y: gappedBounds.minY, width: gappedBounds.width - 2, height: gappedBounds.height)
         let wide = SnappedWindowFitOpportunity(id: 620_021, pid: 123, action: .leftHalf, frame: wideFrame, bounds: gappedBounds)
         let wideList = [WindowInfo(id: 620_021, level: 0, frame: wideFrame, pid: 123, processName: nil)]
-        guard case .noRoom = SnappedWindowFit.preview(hotSpot: rightArea, currentWindow: window, windowElement: element,
-                                                      session: session(wide), windowList: { wideList }) else {
-            return XCTFail("Expected no room beside a near-full-width anchor")
+        guard case .unchanged = SnappedWindowFit.preview(hotSpot: rightArea, currentWindow: window, windowElement: element,
+                                                         session: session(wide), windowList: { wideList }) else {
+            return XCTFail("Expected the ordinary preview beside a near-full-width anchor")
         }
 
         Defaults.gapSize.value = 0
@@ -203,38 +215,47 @@ final class SnappedWindowFitTests: XCTestCase {
         }
     }
 
-    func testAcceptsPlacementRejectionPreservesRestoreAndHistory() {
-        let windowId: CGWindowID = 620_010
+    func testFitProviderRunsBeforeCooperativeResize() {
+        let providers = AppDelegate.moveDelegateProviders()
+        XCTAssertEqual(providers.count, 2)
+        XCTAssertTrue(providers.first is SnappedWindowFitProvider)
+        XCTAssertTrue(providers.last is CooperativeResizeDelegateProvider)
+    }
+
+    func testFittedMoveSkipsLaterProviders() {
+        let windowId: CGWindowID = 620_030
         let savedRestore = AppDelegate.windowHistory.restoreRects
         let savedActions = AppDelegate.windowHistory.lastRectangleActions
-        let savedFit = Defaults.fitBesideSnappedWindows.enabled
         let savedAnim = Defaults.experimentalWindowAnimations.enabled
         defer {
             AppDelegate.windowHistory.restoreRects = savedRestore
             AppDelegate.windowHistory.lastRectangleActions = savedActions
-            Defaults.fitBesideSnappedWindows.enabled = savedFit
             Defaults.experimentalWindowAnimations.enabled = savedAnim
         }
-        Defaults.fitBesideSnappedWindows.enabled = true
         Defaults.experimentalWindowAnimations.enabled = false
-
-        let priorFrame = CGRect(x: 50, y: 50, width: 500, height: 350)
-        let priorRestore = CGRect(x: 20, y: 60, width: 500, height: 300)
-        AppDelegate.windowHistory.lastRectangleActions[windowId] = RectangleAction(action: .centerHalf, rect: priorFrame, count: 2)
-        AppDelegate.windowHistory.restoreRects[windowId] = priorRestore
 
         let screen = RepeatedMaximizeTestScreen(frame: bounds)
         let window = FakeWindow(id: windowId, frame: CGRect(x: 100, y: 100, width: 400, height: 400))
         let session = SnappedWindowFitSession(observeWorkspace: false)
-        session.record(SnappedWindowFitOpportunity(id: 620_011, pid: 500, action: .leftHalf,
-            frame: CGRect(x: 0, y: 0, width: 1_195, height: 800), bounds: bounds))
-        let fit = SnappedWindowFitProvider(enabled: { true }, session: { session }, resolve: { _, _, _ in .noRoom })
-        let manager = WindowManager(screenDetection: FixedScreenDetection(screen: screen), delegateProviders: [fit])
+        var resolution = SnappedWindowFit.Resolution.unchanged
+        let fit = SnappedWindowFitProvider(enabled: { true }, session: { session }, resolve: { request, _, _ in
+            if case .fit = resolution { return .fit(SnappedWindowFit(target: request.calcResult.rect.screenFlipped)) }
+            return resolution
+        })
+        let later = RecordingProvider()
+        let manager = WindowManager(screenDetection: FixedScreenDetection(screen: screen), delegateProviders: [fit, later])
+        let anchor = SnappedWindowFitOpportunity(id: 620_031, pid: 500, action: .leftHalf,
+            frame: CGRect(x: 0, y: 0, width: 720, height: 800), bounds: bounds)
 
+        session.record(anchor)
+        resolution = .fit(SnappedWindowFit(target: .zero))
         manager.execute(ExecutionParameters(.rightHalf, windowElement: window))
-        XCTAssertEqual(window.writeCount, 0)
-        XCTAssertEqual(AppDelegate.windowHistory.lastRectangleActions[windowId]?.action, .centerHalf)
-        XCTAssertEqual(AppDelegate.windowHistory.restoreRects[windowId], priorRestore)
+        XCTAssertEqual(later.requests, 0)
+
+        session.record(anchor)
+        resolution = .unchanged
+        manager.execute(ExecutionParameters(.rightHalf, windowElement: window))
+        XCTAssertEqual(later.requests, 1)
     }
 
     func testFitTogglePersistsAndExports() throws {
@@ -257,7 +278,6 @@ final class SnappedWindowFitTests: XCTestCase {
 private final class FakeWindow: AccessibilityElement {
     private let id: CGWindowID
     private let fixedFrame: CGRect
-    private(set) var writeCount = 0
 
     init(id: CGWindowID, frame: CGRect) {
         self.id = id
@@ -274,7 +294,15 @@ private final class FakeWindow: AccessibilityElement {
     override var isSystemDialog: Bool? { false }
     override func getWindowId() -> CGWindowID? { id }
     override func isResizable() -> Bool { true }
-    override func setFrame(_ frame: CGRect, adjustSizeFirst: Bool = true, adjustPosition: Bool = true) { writeCount += 1 }
+    override func setFrame(_ frame: CGRect, adjustSizeFirst: Bool = true, adjustPosition: Bool = true) {}
+}
+
+private final class RecordingProvider: WindowManagerDelegateProvider {
+    private(set) var requests = 0
+    func delegate(for request: WindowMoveRequest) -> WindowManagerDelegate? {
+        requests += 1
+        return nil
+    }
 }
 
 private final class FixedScreenDetection: ScreenDetection {

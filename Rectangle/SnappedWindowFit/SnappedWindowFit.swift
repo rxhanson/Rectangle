@@ -33,10 +33,12 @@ enum SnappedWindowFitAxis {
 struct SnappedWindowFit: Equatable {
     let target: CGRect
 
+    /// Below this much remaining space a fit would leave a sliver, so the ordinary half is used instead.
+    static let minimumLength: CGFloat = 200
+
     enum Resolution: Equatable {
         case unchanged
         case fit(SnappedWindowFit)
-        case noRoom
     }
 
     static func resolve(action: WindowAction, window: Window, initialTarget: CGRect, target: CGRect,
@@ -96,7 +98,7 @@ struct SnappedWindowFit: Equatable {
         let start = incomingTrails ? anchorRect.maxX + gap : bounds.minX
         let end = incomingTrails ? bounds.maxX : anchorRect.minX - gap
         // Compare signed edges before constructing CGRect, which standardizes negative widths.
-        guard end > start else { return .noRoom }
+        guard end - start >= minimumLength else { return .unchanged }
         return .fit(Self(target: axis.rect(CGRect(x: start, y: bounds.minY, width: end - start, height: bounds.height))))
     }
 

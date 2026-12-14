@@ -96,8 +96,6 @@ final class SnappedWindowFitProvider: WindowManagerDelegateProvider {
         case .unchanged:
             inFlight[key] = MoveState(element: request.windowElement, order: order, fitted: false)
             return nil
-        case .noRoom:
-            return FittedMove(calcResult: request.calcResult, acceptsPlacement: false)
         case .fit(let plan):
             inFlight[key] = MoveState(element: request.windowElement, order: order, fitted: true)
             var result = request.calcResult
@@ -110,5 +108,4 @@ final class SnappedWindowFitProvider: WindowManagerDelegateProvider {
 
 private struct FittedMove: WindowManagerDelegate {
     let calcResult: WindowCalculationResult
-    var acceptsPlacement = true
 }

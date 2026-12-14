@@ -501,8 +501,6 @@ class SnappingManager {
                     
                     if let newBoxRect = getBoxRect(hotSpot: snapArea, currentWindow: currentWindow) {
                         showSnapPreview(in: newBoxRect, snapArea: snapArea)
-                    } else if box?.realIsVisible == true {
-                        box?.orderOut(nil)
                     }
                     
                     currentSnapArea = snapArea
@@ -736,10 +734,8 @@ class SnappingManager {
     }
     
     func getBoxRect(hotSpot: SnapArea, currentWindow: Window) -> CGRect? {
-        switch SnappedWindowFit.preview(hotSpot: hotSpot, currentWindow: currentWindow, windowElement: windowElement) {
-        case .fit(let plan): return plan.target.screenFlipped
-        case .noRoom: return nil
-        case .unchanged: break
+        if case .fit(let plan) = SnappedWindowFit.preview(hotSpot: hotSpot, currentWindow: currentWindow, windowElement: windowElement) {
+            return plan.target.screenFlipped
         }
         if let calculation = WindowCalculationFactory.calculationsByAction[hotSpot.action] {
             
