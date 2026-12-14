@@ -123,22 +123,44 @@ final class LayoutHelperManager {
         panel.onVisiblePreviewsChanged = { [weak self] in self?.refreshPreviews() }
         panel.onDismiss = { [weak self] in self?.cancel() }
         panel.onSelect = { [weak self] id in self?.select(id) }
-        panel.onPermission = { [weak self] in self?.cancel(); LayoutHelperCapturePermission.requestHelperPreviews() }
+        panel.onPermission = { [weak self] in
+            self?.cancel()
+            LayoutHelperCapturePermission.requestHelperPreviews()
+        }
 
-        observe(distributed, Notification.Name("com.apple.screenIsLocked")) { [weak self] _ in self?.cancel(); self?.previews.suspend("lock") }
+        observe(distributed, Notification.Name("com.apple.screenIsLocked")) { [weak self] _ in
+            self?.cancel()
+            self?.previews.suspend("lock")
+        }
         observe(distributed, Notification.Name("com.apple.screenIsUnlocked")) { [weak self] _ in self?.previews.resume("lock") }
-        observe(workspace, NSWorkspace.activeSpaceDidChangeNotification) { [weak self] _ in self?.cancel(); self?.catalog.clear() }
-        observe(workspace, NSWorkspace.sessionDidResignActiveNotification) { [weak self] _ in self?.cancel(); self?.catalog.clear(); self?.previews.suspend("session") }
+        observe(workspace, NSWorkspace.activeSpaceDidChangeNotification) { [weak self] _ in
+            self?.cancel()
+            self?.catalog.clear()
+        }
+        observe(workspace, NSWorkspace.sessionDidResignActiveNotification) { [weak self] _ in
+            self?.cancel()
+            self?.catalog.clear()
+            self?.previews.suspend("session")
+        }
         observe(workspace, NSWorkspace.sessionDidBecomeActiveNotification) { [weak self] _ in self?.previews.resume("session") }
-        observe(workspace, NSWorkspace.screensDidSleepNotification) { [weak self] _ in self?.cancel(); self?.previews.suspend("screen") }
+        observe(workspace, NSWorkspace.screensDidSleepNotification) { [weak self] _ in
+            self?.cancel()
+            self?.previews.suspend("screen")
+        }
         observe(workspace, NSWorkspace.screensDidWakeNotification) { [weak self] _ in self?.previews.resume("screen") }
         observe(workspace, NSWorkspace.didTerminateApplicationNotification) { [weak self] _ in
             self?.previews.removeClosedWindows(live: Set(WindowUtil.getWindowList(all: true, forceRefresh: true).map(\.id)))
         }
-        observe(center, NSApplication.didChangeScreenParametersNotification) { [weak self] _ in self?.cancel(); self?.catalog.clear() }
+        observe(center, NSApplication.didChangeScreenParametersNotification) { [weak self] _ in
+            self?.cancel()
+            self?.catalog.clear()
+        }
         observe(center, LayoutHelperCapturePermission.changed) { [weak self] _ in
             guard let self else { return }
-            if !LayoutHelperCapturePermission.previewsAllowed { self.cancelImageDelivery(); self.previews.clear() }
+            if !LayoutHelperCapturePermission.previewsAllowed {
+                self.cancelImageDelivery()
+                self.previews.clear()
+            }
             if self.layout != nil, !self.selecting { self.showNext() }
         }
     }
@@ -162,7 +184,10 @@ final class LayoutHelperManager {
 
     private func handleWindowActionWillExecute(_ parameters: ExecutionParameters?) {
         guard let parameters, Self.enabled, !Self.bypassesPlacement(parameters.action),
-              Self.allows(parameters.source) else { cancel(); return }
+              Self.allows(parameters.source) else {
+            cancel()
+            return
+        }
         if panel.hasActiveSession { cancel() }
         let element = parameters.windowElement ?? AccessibilityElement.getFrontWindowElement()
         let windowID = parameters.windowId ?? element?.getWindowId()
@@ -201,11 +226,17 @@ final class LayoutHelperManager {
               let record = AppDelegate.windowHistory.lastRectangleActions[windowID],
               record.action != pending.previousAction?.action
                   || record.count != pending.previousAction?.count
-                  || record.rect != pending.previousAction?.rect else { cancel(); return }
+                  || record.rect != pending.previousAction?.rect else {
+            cancel()
+            return
+        }
         let achievedFrame = record.rect
         guard let targetScreen = pending.screen
             ?? ScreenDetection().screenContaining(achievedFrame.screenFlipped, screens: NSScreen.screens)
-            ?? NSScreen.main else { cancel(); return }
+            ?? NSScreen.main else {
+            cancel()
+            return
+        }
         let workArea = Self.workArea(on: targetScreen, anchor: windowID)
         let isFixedSize = (!window.isResizable() && record.action.resizes) || window.isSystemDialog == true
         didSnap(action: record.action, subAction: record.subAction, window: window, windowID: windowID,
@@ -227,22 +258,30 @@ final class LayoutHelperManager {
             WindowAnimator.shared.cancel(for: placingWindow)
         }
         placingWindow = nil
-        pending?.cancel(); pending = nil
+        pending?.cancel()
+        pending = nil
         cancelImageDelivery()
         cancelInitialReveal()
         initialRevealCompleted = false
         if !Self.enabled { previews.clear() }
-        previewKeys.removeAll(); icons.removeAll()
+        previewKeys.removeAll()
+        icons.removeAll()
         appOrder = LayoutHelperWindowOrder()
-        refreshTimer?.invalidate(); refreshTimer = nil
+        refreshTimer?.invalidate()
+        refreshTimer = nil
         if let globalMonitor { NSEvent.removeMonitor(globalMonitor) }
         if let localMonitor { NSEvent.removeMonitor(localMonitor) }
-        globalMonitor = nil; localMonitor = nil
+        globalMonitor = nil
+        localMonitor = nil
         panel.dismiss()
-        layout = nil; screen = nil; currentCell = nil
-        selecting = false; statusMessage = nil
+        layout = nil
+        screen = nil
+        currentCell = nil
+        selecting = false
+        statusMessage = nil
         retained.removeAll()
-        candidates.removeAll(); completedCells.removeAll()
+        candidates.removeAll()
+        completedCells.removeAll()
         return token
     }
 
@@ -257,7 +296,10 @@ final class LayoutHelperManager {
                                                  achievedFrame: achievedFrame, visibleFrameOfScreen: workArea,
                                                  gap: Defaults.gapSize.value, skipTopGap: Defaults.skipGapTopEdge.enabled,
                                                  includeDenseGrids: Defaults.layoutHelperDenseGrids.enabled)
-        else { cancel(); return }
+        else {
+            cancel()
+            return
+        }
         installInputMonitors()
         if !keepPrefetch { catalog.refresh() }
         let owner = window.pid
@@ -267,11 +309,15 @@ final class LayoutHelperManager {
                   Self.workAreaMatches(plan.screen, on: screen, for: windowID),
                   let actual = WindowUtil.getWindowList(ids: [windowID], forceRefresh: true)
                     .first(where: { $0.id == windowID && $0.pid == owner }), actual.isOnScreen,
-                  LayoutHelperLayout.matches(actual.frame, achievedFrame) else { self.cancel(); return }
+                  LayoutHelperLayout.matches(actual.frame, achievedFrame) else {
+                self.cancel()
+                return
+            }
             self.prefetchTarget = nil
             self.anchorWindowID = windowID
             self.keyboardTriggered = source == .keyboardShortcut
-            self.layout = plan; self.screen = screen
+            self.layout = plan
+            self.screen = screen
             self.retained = [window: RetainedWindow(id: windowID, pid: owner, frame: achievedFrame)]
             self.catalog.didUpdate = { [weak self] in
                 guard let self, self.token == requestToken, !self.selecting else { return }
@@ -297,7 +343,10 @@ final class LayoutHelperManager {
         }
         localMonitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .keyDown]) { [weak self] event in
             guard let self else { return event }
-            if event.type == .keyDown, Int(event.keyCode) == kVK_Escape { self.cancel(); return nil }
+            if event.type == .keyDown, Int(event.keyCode) == kVK_Escape {
+                self.cancel()
+                return nil
+            }
             if event.type == .keyDown, self.placingWindow != nil { self.cancel() }
             if event.type != .keyDown, !self.panel.owns(event.window) { self.cancel() }
             return event
@@ -372,9 +421,15 @@ final class LayoutHelperManager {
     }
 
     private func showNext(message: String? = nil) {
-        guard Self.enabled else { cancel(); return }
+        guard Self.enabled else {
+            cancel()
+            return
+        }
         guard let layout, let screen else { return }
-        guard Self.workAreaMatches(layout.screen, on: screen, for: anchorWindowID) else { cancel(); return }
+        guard Self.workAreaMatches(layout.screen, on: screen, for: anchorWindowID) else {
+            cancel()
+            return
+        }
         if let message { statusMessage = message }
 
         let windows = catalog.windows(on: screen)
@@ -384,7 +439,10 @@ final class LayoutHelperManager {
                                                excludingOccupants: retainedIDs) else { return }
         for window in occupants { occupied.formUnion(layout.occupiedCells(by: window.frame)) }
         let openCells = layout.remaining(excluding: occupied)
-        guard let next = openCells.first else { cancel(); return }
+        guard let next = openCells.first else {
+            cancel()
+            return
+        }
 
         let occupiedIDs = retainedIDs.union(occupants.map(\.id))
         candidates = Dictionary(uniqueKeysWithValues: windows.filter { !occupiedIDs.contains($0.id) }.map { ($0.id, $0) })
@@ -437,12 +495,20 @@ final class LayoutHelperManager {
     }
 
     private func select(_ id: CGWindowID) {
-        guard Self.enabled else { cancel(); return }
+        guard Self.enabled else {
+            cancel()
+            return
+        }
         guard !selecting, let layout, let screen, let selectedCell = currentCell,
               candidates[id] != nil else { return }
-        guard selectionTargetIsAvailable(selectedCell, excluding: id) else { catalog.refresh(); showNext(); return }
+        guard selectionTargetIsAvailable(selectedCell, excluding: id) else {
+            catalog.refresh()
+            showNext()
+            return
+        }
 
-        selecting = true; statusMessage = nil
+        selecting = true
+        statusMessage = nil
         panel.showSelection(inProgress: id)
         let selectionToken = token
         let target = layout.target(for: layout.cells[selectedCell])
@@ -451,7 +517,8 @@ final class LayoutHelperManager {
             guard let self, self.token == selectionToken else { return }
             guard let snapshot, let window = snapshot.accessibilityElement(),
                   self.retainedIsValid(), self.selectionTargetIsAvailable(selectedCell, excluding: id) else {
-                self.selecting = false; self.catalog.refresh()
+                self.selecting = false
+                self.catalog.refresh()
                 self.showNext(message: snapshot == nil
                     ? String(localized: "That window is not responding. Try again.")
                     : String(localized: "That window could not be placed. Try again."))
@@ -494,7 +561,8 @@ final class LayoutHelperManager {
         LayoutHelperPlacement.shared.place(result, placement: placement, animated: animated,
                                            minimized: snapshot.isMinimized, isCurrent: isCurrent) { [weak self] outcome in
             guard let self, self.token == selectionToken else { return }
-            self.placingWindow = nil; self.selecting = false
+            self.placingWindow = nil
+            self.selecting = false
             switch outcome {
             case .placed(let frame):
                 if AppDelegate.windowHistory.restoreRects[snapshot.id] == nil
@@ -523,10 +591,16 @@ final class LayoutHelperManager {
     }
 
     private func validateSession() {
-        guard Self.enabled else { cancel(); return }
+        guard Self.enabled else {
+            cancel()
+            return
+        }
         guard !selecting else { return }
         guard let layout, let screen,
-              Self.workAreaMatches(layout.screen, on: screen, for: anchorWindowID), retainedIsValid() else { cancel(); return }
+              Self.workAreaMatches(layout.screen, on: screen, for: anchorWindowID), retainedIsValid() else {
+            cancel()
+            return
+        }
         if !LayoutHelperCapturePermission.previewsAllowed { previews.clear() }
         previews.removeClosedWindows(live: Set(WindowUtil.getWindowList(all: true, forceRefresh: true).map(\.id)))
         catalog.refresh()
@@ -567,12 +641,16 @@ final class LayoutHelperManager {
     }
 
     private func cancelInitialReveal() {
-        initialReveal?.cancel(); initialReveal = nil
+        initialReveal?.cancel()
+        initialReveal = nil
         failedInitialKeys.removeAll()
     }
 
     private func refreshPreviews() {
-        guard Self.enabled else { cancel(); return }
+        guard Self.enabled else {
+            cancel()
+            return
+        }
         guard panel.isVisible else { return }
         let captureToken = token, cell = currentCell
         previews.request(panel.previewRequestIDs.compactMap { previewKeys[$0] }, onFailure: { [weak self] key in
@@ -599,8 +677,10 @@ final class LayoutHelperManager {
     }
 
     private func flushPendingImages(token captureToken: UUID, cell: Int?) {
-        imageDelivery?.cancel(); imageDelivery = nil
-        let images = pendingImages; pendingImages.removeAll()
+        imageDelivery?.cancel()
+        imageDelivery = nil
+        let images = pendingImages
+        pendingImages.removeAll()
         guard self.token == captureToken, self.currentCell == cell, panel.isVisible else { return }
         panel.updateImages(Dictionary(uniqueKeysWithValues: images.compactMap { k, img in
             previewKeys[k.id] == k ? (k.id, img) : nil
@@ -608,7 +688,8 @@ final class LayoutHelperManager {
     }
 
     private func cancelImageDelivery() {
-        imageDelivery?.cancel(); imageDelivery = nil
+        imageDelivery?.cancel()
+        imageDelivery = nil
         pendingImages.removeAll()
     }
 

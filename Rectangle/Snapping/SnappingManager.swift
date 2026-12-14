@@ -698,7 +698,10 @@ class SnappingManager {
 
     private func dragSnapCompletion(wrapping completion: (() -> Void)?) -> (() -> Void)? {
         guard LayoutHelperManager.enabled else { return completion }
-        return { completion?(); LayoutHelperManager.shared.handleDragSnapCompleted() }
+        return {
+            completion?()
+            LayoutHelperManager.shared.handleDragSnapCompleted()
+        }
     }
 
     private func snapPreviewCompletion() -> (() -> Void)? {

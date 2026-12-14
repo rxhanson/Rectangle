@@ -4,7 +4,10 @@ import Cocoa
 enum LayoutHelperPreviewLayout {
     static let titleHeight: CGFloat = 40
     static let fallbackCardSize = CGSize(width: 200, height: 150)
-    struct Result { let frames: [CGRect]; let height: CGFloat }
+    struct Result {
+        let frames: [CGRect]
+        let height: CGFloat
+    }
 
     static func inset(for size: CGSize) -> CGFloat {
         min(min(size.width, size.height) / 8, min(size.width, size.height) < 320 ? 8 : 12)
@@ -50,8 +53,13 @@ enum LayoutHelperPreviewLayout {
                 let cardWidth = max(floors[index].width, base.width * scale)
                 let imageHeight = compact ? max(floors[index].height, base.height * scale) : cardWidth * base.height / base.width
                 let size = CGSize(width: cardWidth, height: imageHeight + titleHeight)
-                if !row.isEmpty && used + gap + size.width > width { rows.append(row); row = []; used = 0 }
-                used += (row.isEmpty ? 0 : gap) + size.width; row.append(size)
+                if !row.isEmpty && used + gap + size.width > width {
+                    rows.append(row)
+                    row = []
+                    used = 0
+                }
+                used += (row.isEmpty ? 0 : gap) + size.width
+                row.append(size)
             }
             if !row.isEmpty { rows.append(row) }
             let rowHeights = rows.map { $0.map(\.height).max() ?? 0 }

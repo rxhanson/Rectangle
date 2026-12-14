@@ -60,8 +60,16 @@ final class LayoutHelperWindowCatalog {
     private final class Cancellation {
         private let lock = NSLock()
         private var cancelled = false
-        var isCancelled: Bool { lock.lock(); defer { lock.unlock() }; return cancelled }
-        func cancel() { lock.lock(); cancelled = true; lock.unlock() }
+        var isCancelled: Bool {
+            lock.lock()
+            defer { lock.unlock() }
+            return cancelled
+        }
+        func cancel() {
+            lock.lock()
+            cancelled = true
+            lock.unlock()
+        }
     }
 
     private(set) var snapshots: [CGWindowID: LayoutHelperWindowSnapshot] = [:]
@@ -87,7 +95,11 @@ final class LayoutHelperWindowCatalog {
         self.windowList = windowList
     }
 
-    func stop() { isSuspended = false; discardPendingWork(); didUpdate = nil }
+    func stop() {
+        isSuspended = false
+        discardPendingWork()
+        didUpdate = nil
+    }
     func clear() {
         stop()
         hasCurrentInventory = false
@@ -96,15 +108,30 @@ final class LayoutHelperWindowCatalog {
         order.removeAll()
         rejected.removeAll()
     }
-    func suspendForPlacement() { guard !isSuspended else { return }; isSuspended = true; discardPendingWork() }
-    func resumeAfterPlacement() { guard isSuspended else { return }; isSuspended = false; refresh() }
+    func suspendForPlacement() {
+        guard !isSuspended else { return }
+        isSuspended = true
+        discardPendingWork()
+    }
+    func resumeAfterPlacement() {
+        guard isSuspended else { return }
+        isSuspended = false
+        refresh()
+    }
 
     private func discardPendingWork() {
-        generation += 1; refreshID += 1; isEnumerating = false; refreshAgain = false
-        cancellation.cancel(); cancellation = Cancellation()
-        updateDelivery?.cancel(); updateDelivery = nil
-        invalidation?.cancel(); invalidation = nil
-        waiting.removeAll(); demands.removeAll()
+        generation += 1
+        refreshID += 1
+        isEnumerating = false
+        refreshAgain = false
+        cancellation.cancel()
+        cancellation = Cancellation()
+        updateDelivery?.cancel()
+        updateDelivery = nil
+        invalidation?.cancel()
+        invalidation = nil
+        waiting.removeAll()
+        demands.removeAll()
         for observer in observers.values {
             CFRunLoopRemoveSource(CFRunLoopGetMain(), AXObserverGetRunLoopSource(observer), .commonModes)
         }
@@ -135,8 +162,13 @@ final class LayoutHelperWindowCatalog {
 
     func refresh() {
         guard !isSuspended else { return }
-        guard !enumerationRunning else { refreshAgain = true; isEnumerating = true; return }
-        enumerationRunning = true; isEnumerating = true
+        guard !enumerationRunning else {
+            refreshAgain = true
+            isEnumerating = true
+            return
+        }
+        enumerationRunning = true
+        isEnumerating = true
         let excludedTodo = Defaults.todo.userEnabled ? TodoManager.cachedWindowID : nil
         let appInfo = NSWorkspace.shared.runningApplications.reduce(into: [pid_t: (String, String)]()) { result, app in
             guard !app.isTerminated, !app.isHidden, app.activationPolicy == .regular else { return }
@@ -156,8 +188,10 @@ final class LayoutHelperWindowCatalog {
             }
             DispatchQueue.main.async { [weak self] in
                 guard let self else { return }
-                self.enumerationRunning = false; self.isEnumerating = false
-                let again = self.refreshAgain; self.refreshAgain = false
+                self.enumerationRunning = false
+                self.isEnumerating = false
+                let again = self.refreshAgain
+                self.refreshAgain = false
                 if self.generation == epoch, self.refreshID == request, !self.isSuspended {
                     self.apply(infos: infos, applications: apps)
                 }
@@ -212,7 +246,8 @@ final class LayoutHelperWindowCatalog {
 
     func resolve(_ id: CGWindowID, completion: @escaping (LayoutHelperWindowSnapshot?) -> Void) {
         guard !isSuspended, let snapshot = snapshots[id], applications[snapshot.pid] != nil else {
-            completion(nil); return
+            completion(nil)
+            return
         }
         demands[id, default: []].append(completion)
         if !running.contains(snapshot.pid) {
@@ -235,19 +270,26 @@ final class LayoutHelperWindowCatalog {
                 DispatchQueue.main.async { [weak self] in
                     guard let self else { return }
                     self.running.remove(pid)
-                    guard self.applications[pid] != nil else { self.failMissingDemands(); self.pump(); return }
+                    guard self.applications[pid] != nil else {
+                        self.failMissingDemands()
+                        self.pump()
+                        return
+                    }
                     guard epoch == self.generation else {
                         if !self.isSuspended, self.didUpdate != nil, !self.waiting.contains(pid) { self.waiting.append(pid) }
-                        self.pump(); return
+                        self.pump()
+                        return
                     }
                     let live = Set(self.order), found = Set(batch.windows.map(\.id))
                     if !batch.timedOut {
                         for id in batch.checked where !found.contains(id) {
-                            self.snapshots.removeValue(forKey: id); self.rejected.insert(id)
+                            self.snapshots.removeValue(forKey: id)
+                            self.rejected.insert(id)
                         }
                     }
                     for window in batch.windows where live.contains(window.id) {
-                        self.snapshots[window.id] = window; self.rejected.remove(window.id)
+                        self.snapshots[window.id] = window
+                        self.rejected.remove(window.id)
                     }
                     if let observer = batch.observer, self.observers[pid] == nil {
                         self.observers[pid] = observer

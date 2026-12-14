@@ -20,10 +20,16 @@ class LayoutHelperSurface: NSPanel {
     init(notifications: NotificationCenter = .default) {
         self.notifications = notifications
         super.init(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-        isReleasedWhenClosed = false; isOpaque = false; backgroundColor = .clear; hasShadow = false
-        animationBehavior = .none; level = .floating; hidesOnDeactivate = false
+        isReleasedWhenClosed = false
+        isOpaque = false
+        backgroundColor = .clear
+        hasShadow = false
+        animationBehavior = .none
+        level = .floating
+        hidesOnDeactivate = false
         collectionBehavior = [.transient, .moveToActiveSpace]
-        title = String(localized: "Layout Helper"); setAccessibilityLabel(title)
+        title = String(localized: "Layout Helper")
+        setAccessibilityLabel(title)
         updateAppearance()
         for name in [Notification.Name.blurStyleChanged, .blurAppearanceChanged, .configImported, UserDefaults.didChangeNotification] {
             appearanceObservers.append(notifications.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
@@ -69,7 +75,8 @@ class LayoutHelperSurface: NSPanel {
             backgroundBlur = blur
             foreground.frame = blur.content.bounds
             blur.content.addSubview(foreground)
-            root.addSubview(shadow); root.addSubview(blur)
+            root.addSubview(shadow)
+            root.addSubview(blur)
         } else {
             backgroundShadow = nil
             backgroundBlur = nil
@@ -90,9 +97,13 @@ class LayoutHelperSurface: NSPanel {
     }
 
     override func sendEvent(_ event: NSEvent) {
-        if event.type == .keyDown, Int(event.keyCode) == kVK_Escape { onDismiss?(); return }
+        if event.type == .keyDown, Int(event.keyCode) == kVK_Escape {
+            onDismiss?()
+            return
+        }
         if (event.type == .leftMouseDown || event.type == .rightMouseDown), isBackground(at: event.locationInWindow) {
-            onDismiss?(); return
+            onDismiss?()
+            return
         }
         super.sendEvent(event)
     }

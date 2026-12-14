@@ -19,13 +19,17 @@ final class LayoutHelperPlacement {
         }
 
         var isCurrent: Bool {
-            lock.lock(); defer { lock.unlock() }
+            lock.lock()
+            defer { lock.unlock() }
             return active
         }
 
         func finish(_ outcome: Outcome) {
             lock.lock()
-            guard active else { lock.unlock(); return }
+            guard active else {
+                lock.unlock()
+                return
+            }
             active = false
             let callback = completion
             completion = nil
@@ -108,25 +112,43 @@ final class LayoutHelperPlacement {
         }
         active[window] = operation
 
-        guard isCurrent() else { operation.cancel(); return operation }
-        guard LayoutHelperGeometry.valid(target) else { operation.finish(.failed); return operation }
+        guard isCurrent() else {
+            operation.cancel()
+            return operation
+        }
+        guard LayoutHelperGeometry.valid(target) else {
+            operation.finish(.failed)
+            return operation
+        }
 
         func applyDirect() {
-            guard operation.isCurrent, isCurrent() else { operation.cancel(); return }
+            guard operation.isCurrent, isCurrent() else {
+                operation.cancel()
+                return
+            }
             let applyNow = {
-                guard operation.isCurrent, isCurrent() else { operation.cancel(); return }
+                guard operation.isCurrent, isCurrent() else {
+                    operation.cancel()
+                    return
+                }
                 activate(window)
                 moveWindow(result)
                 let achieved = window.frame
                 operation.finish(LayoutHelperGeometry.valid(achieved) ? .placed(achieved) : .failed)
             }
-            guard animator.destination(for: window) != nil else { applyNow(); return }
+            guard animator.destination(for: window) != nil else {
+                applyNow()
+                return
+            }
             animator.cancel(for: window)
             animator.afterPendingWrites(cancellation: { operation.cancel() }, applyNow)
         }
 
         func placeNow(allowAnimation: Bool) {
-            guard operation.isCurrent, isCurrent() else { operation.cancel(); return }
+            guard operation.isCurrent, isCurrent() else {
+                operation.cancel()
+                return
+            }
             if allowAnimation, animated, window.canAnimate, !result.isFixedSize, animator.isIdle {
                 activate(window)
                 let animation = WindowMoveAnimation(
@@ -144,7 +166,10 @@ final class LayoutHelperPlacement {
                     operation.cancel()
                 }) { frame in
                     animating = false
-                    guard operation.isCurrent, isCurrent() else { operation.cancel(); return }
+                    guard operation.isCurrent, isCurrent() else {
+                        operation.cancel()
+                        return
+                    }
                     if let frame, LayoutHelperGeometry.valid(frame) {
                         operation.finish(.placed(frame))
                     } else {
@@ -165,7 +190,10 @@ final class LayoutHelperPlacement {
         Self.workerQueue.async {
             let restored = Self.unminimize(window, isCurrent: { operation.isCurrent })
             DispatchQueue.main.async {
-                guard operation.isCurrent, isCurrent() else { operation.cancel(); return }
+                guard operation.isCurrent, isCurrent() else {
+                    operation.cancel()
+                    return
+                }
                 if restored { placeNow(allowAnimation: false) }
                 else { operation.finish(.failed) }
             }

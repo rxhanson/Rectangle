@@ -37,11 +37,21 @@ enum LayoutHelperCapturePermission {
     }
 
     static func requestHelperPreviews(completion: @escaping () -> Void = {}) {
-        guard #available(macOS 14, *), !requesting else { completion(); return }
-        requesting = true; revision += 1
+        guard #available(macOS 14, *), !requesting else {
+            completion()
+            return
+        }
+        requesting = true
+        revision += 1
         Task { @MainActor in
-            defer { requesting = false; completion() }
-            if CGPreflightScreenCaptureAccess() { setAllowed(true); return }
+            defer {
+                requesting = false
+                completion()
+            }
+            if CGPreflightScreenCaptureAccess() {
+                setAllowed(true)
+                return
+            }
             NSApp.activate(ignoringOtherApps: true)
             let alert = NSAlert()
             alert.alertStyle = .informational
@@ -49,7 +59,10 @@ enum LayoutHelperCapturePermission {
             alert.informativeText = String(localized: "Screen Recording access lets Layout Helper show window thumbnails. Otherwise, it uses icons and titles. No images are saved or audio captured.")
             alert.addButton(withTitle: String(localized: "Enable Previews"))
             alert.addButton(withTitle: String(localized: "Use Icons and Titles"))
-            guard alert.runModal() == .alertFirstButtonReturn else { setAllowed(false); return }
+            guard alert.runModal() == .alertFirstButtonReturn else {
+                setAllowed(false)
+                return
+            }
             let granted = (try? await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)) != nil
                 || CGPreflightScreenCaptureAccess()
             setAllowed(granted)
@@ -137,14 +150,17 @@ final class LayoutHelperCaptureQueue<Key: Hashable, Value> {
     private func pump() {
         while activeCount < maxConcurrent, let index = waiting.firstIndex(where: { !running.contains($0) }) {
             let key = waiting.remove(at: index)
-            running.insert(key); activeCount += 1
+            running.insert(key)
+            activeCount += 1
             let epoch = generation
             runningGeneration[key] = epoch
             tasks[key] = Task { @MainActor [weak self] in
                 guard let self else { return }
                 let value = Task.isCancelled ? nil : await self.load(key)
-                self.tasks[key] = nil; self.running.remove(key)
-                self.runningGeneration[key] = nil; self.activeCount -= 1
+                self.tasks[key] = nil
+                self.running.remove(key)
+                self.runningGeneration[key] = nil
+                self.activeCount -= 1
                 if !Task.isCancelled, self.generation == epoch {
                     if let value { self.completed(key, value) } else { self.failed(key) }
                 }
@@ -155,7 +171,12 @@ final class LayoutHelperCaptureQueue<Key: Hashable, Value> {
 }
 
 final class LayoutHelperImageCache<Key: Hashable> {
-    private struct Entry { let image: CGImage; let captured: TimeInterval; let cost: Int; var access: UInt64 }
+    private struct Entry {
+        let image: CGImage
+        let captured: TimeInterval
+        let cost: Int
+        var access: UInt64
+    }
     private var entries: [Key: Entry] = [:]
     private var access: UInt64 = 0
     private(set) var byteCount = 0
@@ -165,8 +186,13 @@ final class LayoutHelperImageCache<Key: Hashable> {
 
     func image(for key: Key, now: TimeInterval, maximumAge: TimeInterval = 120) -> CGImage? {
         guard var entry = entries[key] else { return nil }
-        guard now - entry.captured <= maximumAge else { remove(key); return nil }
-        access += 1; entry.access = access; entries[key] = entry
+        guard now - entry.captured <= maximumAge else {
+            remove(key)
+            return nil
+        }
+        access += 1
+        entry.access = access
+        entries[key] = entry
         return entry.image
     }
 
@@ -197,7 +223,10 @@ final class LayoutHelperImageCache<Key: Hashable> {
         for key in Array(entries.keys) where !keeping(key) || now - entries[key]!.captured > 120 { remove(key) }
     }
 
-    func removeAll() { entries.removeAll(); byteCount = 0 }
+    func removeAll() {
+        entries.removeAll()
+        byteCount = 0
+    }
 }
 
 final class LayoutHelperPreviewStore {
@@ -241,7 +270,10 @@ final class LayoutHelperPreviewStore {
         pressure = source
     }
 
-    deinit { pressure?.cancel(); expiry?.cancel() }
+    deinit {
+        pressure?.cancel()
+        expiry?.cancel()
+    }
 
     func cached(_ key: LayoutHelperPreviewKey) -> NSImage? {
         let now = Date.timeIntervalSinceReferenceDate
@@ -254,24 +286,44 @@ final class LayoutHelperPreviewStore {
     func request(_ keys: [LayoutHelperPreviewKey], waitForFootprint: Bool = true,
                  onFailure: ((LayoutHelperPreviewKey) -> Void)? = nil,
                  deliver: ((LayoutHelperPreviewKey, NSImage) -> Void)? = nil) {
-        guard #available(macOS 14, *), canCapture else { clear(); return }
+        guard #available(macOS 14, *), canCapture else {
+            clear()
+            return
+        }
         let now = Date.timeIntervalSinceReferenceDate
         waitsForFootprint = waitForFootprint
-        wanted = Set(keys); self.deliver = deliver; failureDelivery = onFailure
+        wanted = Set(keys)
+        self.deliver = deliver
+        failureDelivery = onFailure
         cache.prune(now: now)
         failures = failures.filter { now - $0.value < 5 }
         for key in keys where failures[key] != nil && !cache.isFresh(key, now: now) { onFailure?(key) }
         queue.replace(with: keys.filter { !cache.isFresh($0, now: now) && failures[$0] == nil })
     }
 
-    func stop() { wanted.removeAll(); deliver = nil; failureDelivery = nil; queue.stop(); scheduleExpiry() }
-
-    func clear() {
-        wanted.removeAll(); deliver = nil; failureDelivery = nil; queue.stop()
-        cache.removeAll(); failures.removeAll(); contentTask = nil; expiry?.cancel()
+    func stop() {
+        wanted.removeAll()
+        deliver = nil
+        failureDelivery = nil
+        queue.stop()
+        scheduleExpiry()
     }
 
-    func suspend(_ reason: String) { suspensionReasons.insert(reason); clear() }
+    func clear() {
+        wanted.removeAll()
+        deliver = nil
+        failureDelivery = nil
+        queue.stop()
+        cache.removeAll()
+        failures.removeAll()
+        contentTask = nil
+        expiry?.cancel()
+    }
+
+    func suspend(_ reason: String) {
+        suspensionReasons.insert(reason)
+        clear()
+    }
     func resume(_ reason: String) { suspensionReasons.remove(reason) }
     func removeClosedWindows(live: Set<CGWindowID>) { cache.prune(now: Date.timeIntervalSinceReferenceDate) { live.contains($0.id) } }
 
@@ -327,7 +379,8 @@ final class LayoutHelperPreviewStore {
                                         sourceScale: CGFloat = 1) -> SCStreamConfiguration {
         let pixels = pixelSize(for: size, limit: limit, sourceScale: sourceScale)
         let config = SCStreamConfiguration()
-        config.width = Int(pixels.width); config.height = Int(pixels.height)
+        config.width = Int(pixels.width)
+        config.height = Int(pixels.height)
         config.showsCursor = false
         config.ignoreShadowsSingleWindow = true
         config.ignoreGlobalClipSingleWindow = true
