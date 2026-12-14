@@ -86,13 +86,17 @@ final class LayoutHelperWindowCatalog {
     private var invalidation: DispatchWorkItem?, updateDelivery: DispatchWorkItem?
     private var cancellation = Cancellation()
     private let windowList: () -> [WindowInfo]
+    private let excludedWindowID: () -> CGWindowID?
+    private var excludedID: CGWindowID?
     private(set) var isSuspended = false
     private(set) var hasCurrentInventory = false
     var didUpdate: (() -> Void)?
     var isRefreshing: Bool { isEnumerating || !running.isEmpty || !waiting.isEmpty }
 
-    init(windowList: @escaping () -> [WindowInfo] = { WindowUtil.getWindowList(all: true, forceRefresh: true) }) {
+    init(windowList: @escaping () -> [WindowInfo] = { WindowUtil.getWindowList(all: true, forceRefresh: true) },
+         excludedWindowID: @escaping () -> CGWindowID? = { Defaults.todo.userEnabled ? TodoManager.cachedWindowID : nil }) {
         self.windowList = windowList
+        self.excludedWindowID = excludedWindowID
     }
 
     func stop() {
@@ -107,6 +111,7 @@ final class LayoutHelperWindowCatalog {
         applications.removeAll()
         order.removeAll()
         rejected.removeAll()
+        excludedID = nil
     }
     func suspendForPlacement() {
         guard !isSuspended else { return }
@@ -139,7 +144,7 @@ final class LayoutHelperWindowCatalog {
     }
 
     func layoutWindowQualification(for id: CGWindowID) -> Bool? {
-        rejected.contains(id) ? false : snapshots[id]?.isLayoutWindow
+        id == excludedID || rejected.contains(id) ? false : snapshots[id]?.isLayoutWindow
     }
 
     func windows(on screen: NSScreen) -> [LayoutHelperWindowSnapshot] {
@@ -169,7 +174,8 @@ final class LayoutHelperWindowCatalog {
         }
         enumerationRunning = true
         isEnumerating = true
-        let excludedTodo = Defaults.todo.userEnabled ? TodoManager.cachedWindowID : nil
+        let excludedTodo = excludedWindowID()
+        excludedID = excludedTodo
         let appInfo = NSWorkspace.shared.runningApplications.reduce(into: [pid_t: (String, String)]()) { result, app in
             guard !app.isTerminated, !app.isHidden, app.activationPolicy == .regular else { return }
             result[app.processIdentifier] = (app.bundleIdentifier ?? "", app.localizedName ?? String(localized: "Window"))

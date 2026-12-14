@@ -155,6 +155,17 @@ final class LayoutHelperTests: XCTestCase {
         XCTAssertEqual(helper.token, token)
     }
 
+    func testCatalogReportsExcludedTodoWindowAsNotALayoutWindow() {
+        // The Todo window is never scanned. Reporting it as unknown made every selection beside it wait forever.
+        let catalog = LayoutHelperWindowCatalog(windowList: { [] }, excludedWindowID: { 42 })
+        XCTAssertNil(catalog.layoutWindowQualification(for: 42))
+        catalog.refresh()
+        XCTAssertEqual(catalog.layoutWindowQualification(for: 42), false)
+        XCTAssertNil(catalog.layoutWindowQualification(for: 43))
+        catalog.clear()
+        XCTAssertNil(catalog.layoutWindowQualification(for: 42))
+    }
+
     func testLayoutOccupancyAndOcclusionDetermineRemainingCells() throws {
         let bounds = CGRect(x: -178, y: -1050, width: 1920, height: 1025)
         let plan = try XCTUnwrap(LayoutHelperLayout.make(
