@@ -111,6 +111,9 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         return isVisible && (owns(event.window) || frame.contains(point) || backdrops.contains { $0.frame.contains(point) })
     }
 
+    /// Shows `items` as cards in `frame`, reusing as much of the current panel as possible:
+    /// the same candidates in the same region are refreshed in place, different candidates in the same
+    /// region replace the cards while keeping the scroll position, and anything else rebuilds the panel.
     func show(in frame: CGRect, items: [Item], offerPermission: Bool, message: String? = nil,
               remainingRegions: [CGRect] = [], keyboardTriggered: Bool = false,
               images: [CGWindowID: NSImage] = [:], waitForPreviews: Bool = false) {
@@ -118,83 +121,111 @@ final class LayoutHelperPanel: LayoutHelperSurface {
             ? (self.frame != frame ? Self.regionSlideOffset(from: self.frame, to: frame) : (!isVisible ? .zero : regionEntranceOffset))
             : nil
         reconcileBackdrops(for: [frame] + remainingRegions)
-        var images = offerPermission ? [:] : images
-        for card in cards where !offerPermission && images[card.item.id] == nil {
-            if let item = items.first(where: { $0.id == card.item.id }),
-               item.previewKey == card.item.previewKey, item.sourceSize == card.item.sourceSize,
-               let image = card.preview { images[item.id] = image }
-        }
+        let images = offerPermission ? [:] : keepingCurrentPreviews(images, for: items)
         let sameSurface = isVisible && self.frame == frame && showingPermission == offerPermission && shownMessage == message
         if sameSurface, candidateIDs == items.map(\.id) {
-            let itemsByID = Dictionary(uniqueKeysWithValues: items.map { ($0.id, $0) })
-            var geometryChanged = false
-            for card in cards {
-                guard let item = itemsByID[card.item.id] else { continue }
-                geometryChanged = geometryChanged || card.item.sourceSize != item.sourceSize || card.item.isMinimized != item.isMinimized
-                if offerPermission || (images[item.id] == nil && (card.item.previewKey != item.previewKey || card.item.sourceSize != item.sourceSize)) {
-                    card.preview = nil
-                }
-                card.state = .off
-                card.item = item
-            }
-            applyImages(images, rearranging: geometryChanged)
-            updateKeyViews()
+            refreshCards(with: items, images: images, offerPermission: offerPermission)
             return
         }
         let focusedID = (firstResponder as? LayoutHelperCard)?.item.id
-
         if sameSurface, let scroll = scrollView, let document = scroll.documentView {
-            let oldCards = cards
-            let visibleExistingIDs = Set(oldCards.filter { !$0.isHidden }.map { $0.item.id })
-            let scrollPosition = scroll.contentView.bounds.origin
-            let scrollAnchor = oldCards.first { !$0.isHidden && $0.frame.maxY > scrollPosition.y }
-            let anchorOffset = scrollAnchor.map { $0.frame.minY - scrollPosition.y }
-            let settledFrames = Dictionary(uniqueKeysWithValues: oldCards.compactMap { card -> (CGWindowID, CGRect)? in
-                guard let parent = card.superview, !card.isHidden,
-                      card.layer?.animation(forKey: AnimationKey.entrance) == nil else { return nil }
-                let currentFrame = card.layer?.presentation()?.frame ?? card.frame
-                return (card.item.id, convertToScreen(parent.convert(currentFrame, to: nil)))
-            })
-            waitsForPreviews = waitForPreviews && !offerPermission
-            let displayItems = orderedItems(from: items, images: images, waitForPreviews: waitsForPreviews, preservingVisible: true)
-            let existingByID = Dictionary(uniqueKeysWithValues: oldCards.map { ($0.item.id, $0) })
-            let nextIDs = Set(displayItems.map(\.id))
-            for card in oldCards where !nextIDs.contains(card.item.id) { card.removeFromSuperview() }
-            candidateIDs = items.map(\.id)
-            cards = displayItems.map {
-                bind(existingByID[$0.id] ?? LayoutHelperCard(item: $0), to: $0, images: images, in: document)
-            }
-            updatingPreviewLayout = true
-            layoutCards(in: scroll, document: document, preserveScroll: false, initialImages: images)
-            var origin = scrollPosition
-            if let anchor = scrollAnchor, let offset = anchorOffset,
-               let card = cards.first(where: { $0.item.id == anchor.item.id }) { origin.y = card.frame.minY - offset }
-            scroll.contentView.scroll(to: scroll.contentView.constrainBoundsRect(CGRect(origin: origin, size: scroll.contentView.bounds.size)).origin)
-            scroll.reflectScrolledClipView(scroll.contentView)
-            document.layoutSubtreeIfNeeded()
-            updatingPreviewLayout = false
-            updateKeyViews()
-            let fallback: NSView? = footerControls.last ?? contentView
-            initialFirstResponder = keyboardSelection ? firstSelectableCard ?? fallback : contentView
-            makeFirstResponder(keyboardSelection
-                ? selectableCards.first(where: { $0.item.id == focusedID }) ?? initialFirstResponder
-                : contentView)
-            visibleIDs = visiblePreviewIDs
-            animatePresentation(excluding: visibleExistingIDs, preserveExisting: true)
-            animateInPlaceSettle(from: settledFrames, existingIDs: visibleExistingIDs)
+            replaceCards(with: items, images: images, waitForPreviews: waitForPreviews && !offerPermission,
+                         focusedID: focusedID, scroll: scroll, document: document)
             return
         }
-
         configure(in: frame, items: items, offerPermission: offerPermission, message: message,
                   keyboardTriggered: keyboardTriggered, images: images, waitForPreviews: waitForPreviews,
                   separateBackground: true)
-        makeFirstResponder(keyboardSelection
-            ? selectableCards.first(where: { $0.item.id == focusedID }) ?? initialFirstResponder
-            : contentView)
+        restoreFocus(to: focusedID)
         contentView?.layoutSubtreeIfNeeded()
         displayIfNeeded()
         animatePresentation()
         if !isVisible { makeKeyAndOrderFront(nil) }
+    }
+
+    /// Adds each card's current preview to `images` while its item's source is unchanged.
+    private func keepingCurrentPreviews(_ images: [CGWindowID: NSImage], for items: [Item]) -> [CGWindowID: NSImage] {
+        var images = images
+        for card in cards where images[card.item.id] == nil {
+            if let item = items.first(where: { $0.id == card.item.id }),
+               item.previewKey == card.item.previewKey, item.sourceSize == card.item.sourceSize,
+               let image = card.preview { images[item.id] = image }
+        }
+        return images
+    }
+
+    /// Same candidates in the same order: update each card's item and preview without rebuilding.
+    private func refreshCards(with items: [Item], images: [CGWindowID: NSImage], offerPermission: Bool) {
+        let itemsByID = Dictionary(uniqueKeysWithValues: items.map { ($0.id, $0) })
+        var geometryChanged = false
+        for card in cards {
+            guard let item = itemsByID[card.item.id] else { continue }
+            geometryChanged = geometryChanged || card.item.sourceSize != item.sourceSize || card.item.isMinimized != item.isMinimized
+            if offerPermission || (images[item.id] == nil && (card.item.previewKey != item.previewKey || card.item.sourceSize != item.sourceSize)) {
+                card.preview = nil
+            }
+            card.state = .off
+            card.item = item
+        }
+        applyImages(images, rearranging: geometryChanged)
+        updateKeyViews()
+    }
+
+    /// Different candidates in the same region: reuse matching cards, keep the card at the top of the
+    /// scroll view in place, and animate surviving cards from where they were.
+    private func replaceCards(with items: [Item], images: [CGWindowID: NSImage], waitForPreviews: Bool,
+                              focusedID: CGWindowID?, scroll: NSScrollView, document: NSView) {
+        let oldCards = cards
+        let visibleExistingIDs = Set(oldCards.filter { !$0.isHidden }.map { $0.item.id })
+        let scrollPosition = scroll.contentView.bounds.origin
+        let scrollAnchor = oldCards.first { !$0.isHidden && $0.frame.maxY > scrollPosition.y }
+        let anchorOffset = scrollAnchor.map { $0.frame.minY - scrollPosition.y }
+        let settledFrames = settledScreenFrames(of: oldCards)
+
+        waitsForPreviews = waitForPreviews
+        let displayItems = orderedItems(from: items, images: images, waitForPreviews: waitsForPreviews, preservingVisible: true)
+        let existingByID = Dictionary(uniqueKeysWithValues: oldCards.map { ($0.item.id, $0) })
+        let nextIDs = Set(displayItems.map(\.id))
+        for card in oldCards where !nextIDs.contains(card.item.id) { card.removeFromSuperview() }
+        candidateIDs = items.map(\.id)
+        cards = displayItems.map {
+            bind(existingByID[$0.id] ?? LayoutHelperCard(item: $0), to: $0, images: images, in: document)
+        }
+
+        updatingPreviewLayout = true
+        layoutCards(in: scroll, document: document, preserveScroll: false, initialImages: images)
+        var origin = scrollPosition
+        if let anchor = scrollAnchor, let offset = anchorOffset,
+           let card = cards.first(where: { $0.item.id == anchor.item.id }) { origin.y = card.frame.minY - offset }
+        scroll.contentView.scroll(to: scroll.contentView.constrainBoundsRect(CGRect(origin: origin, size: scroll.contentView.bounds.size)).origin)
+        scroll.reflectScrolledClipView(scroll.contentView)
+        document.layoutSubtreeIfNeeded()
+        updatingPreviewLayout = false
+
+        updateKeyViews()
+        let fallback: NSView? = footerControls.last ?? contentView
+        initialFirstResponder = keyboardSelection ? firstSelectableCard ?? fallback : contentView
+        restoreFocus(to: focusedID)
+        visibleIDs = visiblePreviewIDs
+        animatePresentation(excluding: visibleExistingIDs, preserveExisting: true)
+        animateInPlaceSettle(from: settledFrames, existingIDs: visibleExistingIDs)
+    }
+
+    /// Screen frames of visible cards that have finished entering, as currently drawn.
+    private func settledScreenFrames(of cards: [LayoutHelperCard]) -> [CGWindowID: CGRect] {
+        Dictionary(uniqueKeysWithValues: cards.compactMap { card -> (CGWindowID, CGRect)? in
+            guard let parent = card.superview, !card.isHidden,
+                  card.layer?.animation(forKey: AnimationKey.entrance) == nil else { return nil }
+            let currentFrame = card.layer?.presentation()?.frame ?? card.frame
+            return (card.item.id, convertToScreen(parent.convert(currentFrame, to: nil)))
+        })
+    }
+
+    /// In keyboard mode, keeps focus on the same window when it is still shown.
+    private func restoreFocus(to focusedID: CGWindowID?) {
+        makeFirstResponder(keyboardSelection
+            ? selectableCards.first(where: { $0.item.id == focusedID }) ?? initialFirstResponder
+            : contentView)
     }
 
     /// Points a new or reused card at `item`. A reused card keeps its preview only while the item's source is unchanged.
