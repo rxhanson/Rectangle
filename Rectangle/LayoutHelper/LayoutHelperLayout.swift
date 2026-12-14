@@ -166,7 +166,7 @@ struct LayoutHelperLayout {
 }
 
 /// Normal windows occupy matching cell unions while exposed; floating overlap only occludes.
-struct LayoutHelperOccupancy {
+enum LayoutHelperOccupancy {
     static func relevantWindowIDs(in layout: LayoutHelperLayout, windows: [WindowInfo],
                                   ignoring: Set<CGWindowID>,
                                   excludingOccupants: Set<CGWindowID> = []) -> Set<CGWindowID> {

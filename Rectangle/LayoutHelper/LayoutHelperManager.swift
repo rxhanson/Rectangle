@@ -1,13 +1,19 @@
+import Carbon.HIToolbox
 import Cocoa
 
 final class LayoutHelperManager {
     private static var instance: LayoutHelperManager?
+    /// Created on first use; monitoring then follows the setting through `refreshMonitoring()`.
     static var shared: LayoutHelperManager {
-        let manager = instance ?? LayoutHelperManager()
+        if let instance { return instance }
+        let manager = LayoutHelperManager()
         instance = manager
         manager.updateMonitoring()
         return manager
     }
+
+    /// Ends any open session without creating the manager when the feature has never run.
+    static func cancelSession() { instance?.cancel() }
 
     static var enabled: Bool {
         Defaults.layoutHelper.userEnabled && !(StageUtil.stageCapable && StageUtil.stageEnabled)
@@ -77,7 +83,7 @@ final class LayoutHelperManager {
     func containsPointerEvent(_ event: NSEvent) -> Bool { panel.containsPointerEvent(event) }
 
     static func refreshMonitoring() {
-        if Defaults.layoutHelper.userEnabled { _ = shared } else { instance?.updateMonitoring() }
+        (Defaults.layoutHelper.userEnabled ? shared : instance)?.updateMonitoring()
     }
 
     private func updateMonitoring() {
@@ -287,11 +293,11 @@ final class LayoutHelperManager {
         guard globalMonitor == nil else { return }
         globalMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .keyDown]) { [weak self] event in
             guard let self else { return }
-            if event.type != .keyDown || event.keyCode == 53 || self.placingWindow != nil { self.cancel() }
+            if event.type != .keyDown || Int(event.keyCode) == kVK_Escape || self.placingWindow != nil { self.cancel() }
         }
         localMonitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .keyDown]) { [weak self] event in
             guard let self else { return event }
-            if event.type == .keyDown, event.keyCode == 53 { self.cancel(); return nil }
+            if event.type == .keyDown, Int(event.keyCode) == kVK_Escape { self.cancel(); return nil }
             if event.type == .keyDown, self.placingWindow != nil { self.cancel() }
             if event.type != .keyDown, !self.panel.owns(event.window) { self.cancel() }
             return event

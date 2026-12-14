@@ -1,9 +1,5 @@
+import Carbon.HIToolbox
 import Cocoa
-
-final class LayoutHelperDocument: NSView {
-    override var isFlipped: Bool { true }
-    override var acceptsFirstResponder: Bool { window?.contentView === self }
-}
 
 final class LayoutHelperCloseButton: NSButton {
     override func draw(_ dirtyRect: NSRect) {
@@ -37,100 +33,6 @@ final class LayoutHelperPermissionButton: NSButton {
         NSColor.separatorColor.setStroke(); shape.lineWidth = 1; shape.stroke()
         super.draw(dirtyRect)
     }
-}
-
-/// Full-region input surface with an inset blur backdrop so dismissal clicks never fall through.
-class LayoutHelperSurface: NSPanel {
-    var onDismiss: (() -> Void)?
-    let notifications: NotificationCenter
-    private var appearanceObservers: [NSObjectProtocol] = []
-    private weak var backgroundShadow: LayoutHelperShadow?
-    private weak var backgroundBlur: BlurSurfaceView?
-
-    override var canBecomeMain: Bool { false }
-    override var canBecomeKey: Bool { false }
-
-    init(notifications: NotificationCenter = .default) {
-        self.notifications = notifications
-        super.init(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-        isReleasedWhenClosed = false; isOpaque = false; backgroundColor = .clear; hasShadow = false
-        animationBehavior = .none; level = .floating; hidesOnDeactivate = false
-        collectionBehavior = [.transient, .moveToActiveSpace]
-        title = String(localized: "Layout Helper"); setAccessibilityLabel(title)
-        updateAppearance()
-        for name in [Notification.Name.blurStyleChanged, .blurAppearanceChanged, .configImported, UserDefaults.didChangeNotification] {
-            appearanceObservers.append(notifications.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
-                self?.updateAppearance()
-            })
-        }
-    }
-
-    deinit { appearanceObservers.forEach { notifications.removeObserver($0) } }
-
-    private func updateAppearance() {
-        let requested = Defaults.blurAppearance.value.appearance
-        if appearance?.name != requested?.name { appearance = requested }
-        backgroundShadow?.isHidden = backgroundBlur?.usesLiquidGlass == true
-    }
-
-    static func blurPresentation() -> BlurSurfaceView.Presentation {
-        BlurSurfaceView.Presentation(
-            usesLiquidGlass: Defaults.footprintBlur.enabled && Defaults.blurMaterial.value == .liquidGlass,
-            appearance: Defaults.blurAppearance.value.appearance
-        )
-    }
-
-    @discardableResult func prepare(in frame: CGRect, drawsBackground: Bool = true) -> NSView {
-        setFrame(frame, display: false)
-        let root = LayoutHelperDocument(frame: CGRect(origin: .zero, size: frame.size))
-        let inset = LayoutHelperPreviewLayout.inset(for: frame.size)
-        let blurFrame = root.bounds.insetBy(dx: inset, dy: inset)
-        let foreground = LayoutHelperDocument(frame: CGRect(origin: .zero, size: blurFrame.size))
-        foreground.autoresizingMask = [.width, .height]
-        if drawsBackground {
-            let shadow = LayoutHelperShadow(frame: blurFrame, radius: min(12, inset))
-            shadow.autoresizingMask = [.width, .height]
-            let blur = BlurSurfaceView(frame: blurFrame, material: .fullScreenUI,
-                                       cornerRadius: LayoutHelperAppearance.cornerRadius,
-                                       notifications: notifications, presentation: Self.blurPresentation)
-            blur.autoresizingMask = [.width, .height]
-            shadow.isHidden = blur.usesLiquidGlass
-            blur.onStyleChange = { [weak shadow, weak blur] in
-                shadow?.isHidden = blur?.usesLiquidGlass == true
-            }
-            backgroundShadow = shadow
-            backgroundBlur = blur
-            foreground.frame = blur.content.bounds
-            blur.content.addSubview(foreground)
-            root.addSubview(shadow); root.addSubview(blur)
-        } else {
-            backgroundShadow = nil
-            backgroundBlur = nil
-            foreground.frame = blurFrame
-            root.addSubview(foreground)
-        }
-        contentView = root
-        return foreground
-    }
-
-    func isBackground(at point: NSPoint) -> Bool {
-        var hit = contentView?.hitTest(point)
-        while let view = hit {
-            if view is NSControl { return false }
-            hit = view.superview
-        }
-        return true
-    }
-
-    override func sendEvent(_ event: NSEvent) {
-        if event.type == .keyDown, event.keyCode == 53 { onDismiss?(); return }
-        if (event.type == .leftMouseDown || event.type == .rightMouseDown), isBackground(at: event.locationInWindow) {
-            onDismiss?(); return
-        }
-        super.sendEvent(event)
-    }
-
-    override func cancelOperation(_ sender: Any?) { onDismiss?() }
 }
 
 final class LayoutHelperPanel: LayoutHelperSurface {
@@ -369,9 +271,8 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         let surface = prepare(in: frame, drawsBackground: !separateBackground)
         let width = surface.bounds.width, height = surface.bounds.height
 
-        let close = LayoutHelperCloseButton(title: "×", target: self, action: #selector(dismissPicker))
+        let close = LayoutHelperCloseButton(title: "", target: self, action: #selector(dismissPicker))
         close.isBordered = false; close.wantsLayer = true
-        close.font = .systemFont(ofSize: 22, weight: .regular)
         close.setAccessibilityLabel(String(localized: "Dismiss Layout Helper"))
         close.toolTip = String(localized: "Dismiss (Escape)")
         let showClose = Defaults.layoutHelperCloseButton.enabled
@@ -578,15 +479,20 @@ final class LayoutHelperPanel: LayoutHelperSurface {
     override func sendEvent(_ event: NSEvent) {
         if [.leftMouseDown, .rightMouseDown, .keyDown, .scrollWheel].contains(event.type) { finishPresentation() }
         if event.type == .leftMouseDown { setKeyboardSelection(false) }
-        if event.type == .keyDown, [48, 123, 124, 125, 126, 36, 76, 49].contains(event.keyCode) {
+        // keyCode is only valid on key events; reading it from any other event raises.
+        let keyCode = event.type == .keyDown ? Int(event.keyCode) : nil
+        let isArrow = keyCode.map(Self.arrowKeys.contains) ?? false
+        let isActivation = keyCode.map(Self.activationKeys.contains) ?? false
+        if let keyCode, isArrow || isActivation || keyCode == kVK_Tab {
             let entering = !keyboardSelection
             setKeyboardSelection(true)
             if entering, let first = firstSelectableCard {
                 makeFirstResponder(first); first.scrollToVisible(first.bounds)
-                if [48, 123, 124, 125, 126].contains(event.keyCode) { return }
+                // The first arrow or Tab press only reveals the keyboard focus.
+                if !isActivation { return }
             }
-            if [123, 124, 125, 126].contains(event.keyCode) { moveSelection(keyCode: event.keyCode); return }
-            if [36, 76, 49].contains(event.keyCode), let card = firstResponder as? LayoutHelperCard {
+            if isArrow { moveSelection(keyCode: keyCode); return }
+            if isActivation, let card = firstResponder as? LayoutHelperCard {
                 card.performClick(nil); return
             }
         }
@@ -599,16 +505,19 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         cards.forEach { $0.needsDisplay = true }
     }
 
-    private func moveSelection(keyCode: UInt16) {
+    private static let arrowKeys: Set<Int> = [kVK_LeftArrow, kVK_RightArrow, kVK_DownArrow, kVK_UpArrow]
+    private static let activationKeys: Set<Int> = [kVK_Return, kVK_ANSI_KeypadEnter, kVK_Space]
+
+    private func moveSelection(keyCode: Int) {
         let eligible = selectableCards
         guard !eligible.isEmpty else { return }
         let current = firstResponder as? LayoutHelperCard
         var destination: LayoutHelperCard?
         if let current, let index = eligible.firstIndex(of: current) {
-            if keyCode == 123 || keyCode == 124 {
-                destination = eligible[(index + (keyCode == 123 ? -1 : 1) + eligible.count) % eligible.count]
+            if keyCode == kVK_LeftArrow || keyCode == kVK_RightArrow {
+                destination = eligible[(index + (keyCode == kVK_LeftArrow ? -1 : 1) + eligible.count) % eligible.count]
             } else {
-                let down = keyCode == 125
+                let down = keyCode == kVK_DownArrow
                 destination = eligible.filter { down ? $0.frame.midY > current.frame.midY + 1 : $0.frame.midY < current.frame.midY - 1 }
                     .min { abs($0.frame.midY - current.frame.midY) * 2 + abs($0.frame.midX - current.frame.midX)
                          < abs($1.frame.midY - current.frame.midY) * 2 + abs($1.frame.midX - current.frame.midX) }

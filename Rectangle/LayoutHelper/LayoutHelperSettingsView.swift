@@ -12,7 +12,6 @@ final class LayoutHelperSettingsModel {
             guard !reloading, oldValue != layoutHelper else { return }
             Defaults.layoutHelper.enabled = layoutHelper
             LayoutHelperManager.refreshMonitoring()
-            LayoutHelperManager.shared.cancel()
             if layoutHelper {
                 LayoutHelperCapturePermission.requestHelperPreviews { [weak self] in self?.refreshPreviewPermission() }
             }
@@ -23,7 +22,7 @@ final class LayoutHelperSettingsModel {
         didSet {
             guard !reloading, oldValue != layoutHelperKeyboard else { return }
             Defaults.layoutHelperKeyboard.enabled = layoutHelperKeyboard
-            LayoutHelperManager.shared.cancel()
+            LayoutHelperManager.cancelSession()
         }
     }
 
@@ -31,7 +30,7 @@ final class LayoutHelperSettingsModel {
         didSet {
             guard !reloading, oldValue != layoutHelperCloseButton else { return }
             Defaults.layoutHelperCloseButton.enabled = layoutHelperCloseButton
-            LayoutHelperManager.shared.cancel()
+            LayoutHelperManager.cancelSession()
         }
     }
 
@@ -39,7 +38,7 @@ final class LayoutHelperSettingsModel {
         didSet {
             guard !reloading, oldValue != layoutHelperDenseGrids else { return }
             Defaults.layoutHelperDenseGrids.enabled = layoutHelperDenseGrids
-            LayoutHelperManager.shared.cancel()
+            LayoutHelperManager.cancelSession()
         }
     }
 
@@ -77,7 +76,7 @@ final class LayoutHelperSettingsModel {
     func refreshPreviewPermission() { previewPermissionAllowed = LayoutHelperCapturePermission.previewsAllowed }
 
     func enablePreviews() {
-        LayoutHelperManager.shared.cancel()
+        LayoutHelperManager.cancelSession()
         LayoutHelperCapturePermission.requestHelperPreviews { [weak self] in self?.refreshPreviewPermission() }
     }
 }
