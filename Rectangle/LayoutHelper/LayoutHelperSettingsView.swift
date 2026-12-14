@@ -22,10 +22,6 @@ final class LayoutHelperSettingsModel {
         didSet { store(layoutHelperKeyboard, changedFrom: oldValue, in: Defaults.layoutHelperKeyboard) }
     }
 
-    var layoutHelperCloseButton = true {
-        didSet { store(layoutHelperCloseButton, changedFrom: oldValue, in: Defaults.layoutHelperCloseButton) }
-    }
-
     var layoutHelperDenseGrids = false {
         didSet { store(layoutHelperDenseGrids, changedFrom: oldValue, in: Defaults.layoutHelperDenseGrids) }
     }
@@ -69,7 +65,6 @@ final class LayoutHelperSettingsModel {
         defer { reloading = false }
         layoutHelper = Defaults.layoutHelper.userEnabled
         layoutHelperKeyboard = Defaults.layoutHelperKeyboard.enabled
-        layoutHelperCloseButton = Defaults.layoutHelperCloseButton.enabled
         layoutHelperDenseGrids = Defaults.layoutHelperDenseGrids.enabled
     }
 
@@ -100,9 +95,6 @@ struct LayoutHelperSettingsSection: View {
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                     }
-                    Toggle("Show close button", isOn: $model.layoutHelperCloseButton)
-                        .disabled(model.optionsDisabled)
-                        .accessibilityIdentifier("layoutHelperCloseButton")
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Show Layout Helper for")
                             .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
