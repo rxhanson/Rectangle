@@ -29,10 +29,9 @@ enum SnappedWindowFitAxis {
     }
 }
 
-/// Target and neighbor frames are in AX (top-left) coordinates.
+/// The target frame is in AX (top-left) coordinates.
 struct SnappedWindowFit: Equatable {
     let target: CGRect
-    let neighbor: SnappedWindowFitOpportunity
 
     enum Resolution: Equatable {
         case unchanged
@@ -41,7 +40,7 @@ struct SnappedWindowFit: Equatable {
     }
 
     static func resolve(action: WindowAction, window: Window, initialTarget: CGRect, target: CGRect,
-                        screenFrame: CGRect, opportunity: SnappedWindowFitOpportunity?,
+                        screenFrame: CGRect, opportunity: SnappedWindowFitOpportunity?, session: SnappedWindowFitSession,
                         windowList: () -> [WindowInfo] = { WindowUtil.getWindowList(forceRefresh: true) }) -> Resolution {
         guard Defaults.fitBesideSnappedWindows.enabled, let id = window.id, let opportunity,
               let calculation = WindowCalculationFactory.calculationsByAction[action] else { return .unchanged }
@@ -55,14 +54,14 @@ struct SnappedWindowFit: Equatable {
         guard SnappedWindowFitGeometry.matches(initialTarget, ordinary, tolerance: 1) else { return .unchanged }
         let windows = windowList()
         guard let index = windows.firstIndex(where: { $0.id == opportunity.id }) else {
-            SnappedWindowFitSession.shared.invalidate(opportunity)
+            session.invalidate(opportunity)
             return .unchanged
         }
         let windowInfo = windows[index]
         guard isExposed(windowInfo, inFront: windows[..<index], ignoring: id,
                         ignoredPID: ProcessInfo.processInfo.processIdentifier),
               windowInfo.pid == opportunity.pid else {
-            SnappedWindowFitSession.shared.invalidate(opportunity)
+            session.invalidate(opportunity)
             return .unchanged
         }
         // Fit beside where the anchor is now, so resizing it after the snap still counts.
@@ -98,8 +97,7 @@ struct SnappedWindowFit: Equatable {
         let end = incomingTrails ? bounds.maxX : anchorRect.minX - gap
         // Compare signed edges before constructing CGRect, which standardizes negative widths.
         guard end > start else { return .noRoom }
-        return .fit(Self(target: axis.rect(CGRect(x: start, y: bounds.minY, width: end - start, height: bounds.height)),
-                         neighbor: anchor))
+        return .fit(Self(target: axis.rect(CGRect(x: start, y: bounds.minY, width: end - start, height: bounds.height))))
     }
 
     static func isExposed(_ anchor: WindowInfo, inFront windows: ArraySlice<WindowInfo>,

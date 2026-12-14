@@ -189,11 +189,8 @@ class WindowManager {
             return nil
         }
 
-        _ = reconcileHistory(windowId: windowId, currentWindowRect: currentWindowRect,
-                             updateRestoreRect: parameters.updateRestoreRect)
-        if screens.forgetsLastAction, let windowId {
-            windowHistory.lastRectangleActions.removeValue(forKey: windowId)
-        }
+        reconcileHistory(windowId: windowId, currentWindowRect: currentWindowRect,
+                         updateRestoreRect: parameters.updateRestoreRect, forgetLastAction: screens.forgetsLastAction)
 
         if let delegate {
             calcResult = delegate.calcResult
@@ -224,29 +221,20 @@ class WindowManager {
                            result: result)
     }
 
-    /// Forgets history for a window moved since Rectangle last placed it, and saves its restore rect.
-    /// - Returns: The last action, if it still describes the window
+    /// Drops a last action the window has moved away from (or that the screens forget) and saves the Restore frame.
+    /// Runs only once a move is accepted, so a declined move leaves history untouched.
     private func reconcileHistory(windowId: CGWindowID?, currentWindowRect: CGRect,
-                                  updateRestoreRect: Bool) -> RectangleAction? {
-        var lastRectangleAction = windowId.flatMap { windowHistory.lastRectangleActions[$0] }
+                                  updateRestoreRect: Bool, forgetLastAction: Bool) {
+        guard let windowId else { return }
+        let windowMovedExternally = currentWindowRect != windowHistory.lastRectangleActions[windowId]?.rect
 
-        let windowMovedExternally = currentWindowRect != lastRectangleAction?.rect
-
-        if windowMovedExternally {
-            lastRectangleAction = nil
-            if let windowId {
-                windowHistory.lastRectangleActions.removeValue(forKey: windowId)
-            }
+        if windowMovedExternally || forgetLastAction {
+            windowHistory.lastRectangleActions.removeValue(forKey: windowId)
         }
 
-        if updateRestoreRect, let windowId {
-            if windowHistory.restoreRects[windowId] == nil
-                || windowMovedExternally {
-                windowHistory.restoreRects[windowId] = currentWindowRect
-            }
+        if updateRestoreRect, windowHistory.restoreRects[windowId] == nil || windowMovedExternally {
+            windowHistory.restoreRects[windowId] = currentWindowRect
         }
-
-        return lastRectangleAction
     }
 
     /// Returns true when the window is already where the move would put it, recording that as the action.

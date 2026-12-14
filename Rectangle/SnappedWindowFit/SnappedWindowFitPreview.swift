@@ -4,11 +4,11 @@ extension SnappedWindowFit {
     /// How the drag-to-snap preview for `hotSpot` changes to fit beside the last snapped window.
     /// Resolved when the cursor enters an area; the move itself resolves again on release.
     static func preview(hotSpot: SnapArea, currentWindow: Window, windowElement: AccessibilityElement?,
-                        opportunity: SnappedWindowFitOpportunity? = SnappedWindowFitSession.shared.current,
+                        session: SnappedWindowFitSession = .shared,
                         windowList: () -> [WindowInfo] = { WindowUtil.getWindowList(forceRefresh: true) }) -> Resolution {
         let action = hotSpot.action
         guard Defaults.fitBesideSnappedWindows.enabled, SnappedWindowFitAxis(action: action) != nil,
-              let opportunity, let id = currentWindow.id,
+              let opportunity = session.current, let id = currentWindow.id,
               windowElement?.isResizable() == true, windowElement?.isSystemDialog != true,
               let calculation = WindowCalculationFactory.calculationsByAction[action] else { return .unchanged }
         let screenFrame = hotSpot.screen.adjustedVisibleFrame(TodoManager.isTodoWindow(id))
@@ -24,6 +24,6 @@ extension SnappedWindowFit {
         let initialTarget = target.initialRect
         OverlapOffsetTargetAdjuster().adjust(&target, action: action, windowId: id)
         return resolve(action: action, window: currentWindow, initialTarget: initialTarget, target: target.rect,
-                       screenFrame: screenFrame, opportunity: opportunity, windowList: windowList)
+                       screenFrame: screenFrame, opportunity: opportunity, session: session, windowList: windowList)
     }
 }

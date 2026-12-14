@@ -29,14 +29,12 @@ final class SnappedWindowFitTests: XCTestCase {
 
         Defaults.gapSize.value = 8
         Defaults.skipGapTopEdge.enabled = true
-        let anchor = SnappedWindowFitOpportunity(id: 1, pid: 123, action: .leftHalf,
-            frame: CGRect(x: 0, y: 0, width: 720, height: 800), bounds: bounds)
         var result = WindowCalculationResult(rect: CGRect(x: 600, y: 0, width: 600, height: 800),
                                            screen: screen, resultingAction: .rightHalf)
         GapTargetAdjuster().adjust(&result, action: .rightHalf, windowId: 2)
         let achieved = GapCalculation.applyGaps(CGRect(x: 720, y: 0, width: 480, height: 800),
                                                 sharedEdges: .left, gapSize: 8, skipTopGap: true)
-        let fit = SnappedWindowFit(target: achieved.screenFlipped, neighbor: anchor)
+        let fit = SnappedWindowFit(target: achieved.screenFlipped)
         XCTAssertEqual(fit.unpaddedTarget(for: result), CGRect(x: 720, y: 0, width: 480, height: 800))
     }
 
@@ -81,7 +79,7 @@ final class SnappedWindowFitTests: XCTestCase {
         let notifications = NotificationCenter()
         let session = SnappedWindowFitSession(observeWorkspace: false)
         let provider = SnappedWindowFitProvider(enabled: { true }, session: { session },
-            resolve: { req, opp in .fit(SnappedWindowFit(target: req.calcResult.rect.screenFlipped, neighbor: opp)) },
+            resolve: { req, _, _ in .fit(SnappedWindowFit(target: req.calcResult.rect.screenFlipped)) },
             notifications: notifications)
         let screen = try XCTUnwrap(NSScreen.screens.first)
         let element = AccessibilityElement(getpid())
@@ -151,9 +149,15 @@ final class SnappedWindowFitTests: XCTestCase {
                     [WindowInfo(id: 620_021, level: 0, frame: frame, pid: 123, processName: nil)])
         }
 
+        func session(_ opportunity: SnappedWindowFitOpportunity?) -> SnappedWindowFitSession {
+            let session = SnappedWindowFitSession(observeWorkspace: false)
+            if let opportunity { session.record(opportunity) }
+            return session
+        }
+
         let (narrow, narrowList) = anchor(width: 720)
         guard case .fit(let plan) = SnappedWindowFit.preview(hotSpot: rightArea, currentWindow: window, windowElement: element,
-                                                             opportunity: narrow, windowList: { narrowList }) else {
+                                                             session: session(narrow), windowList: { narrowList }) else {
             return XCTFail("Expected a fitted preview")
         }
         XCTAssertEqual(plan.target, CGRect(x: fitBounds.minX + 720, y: fitBounds.minY, width: 480, height: fitBounds.height))
@@ -162,7 +166,7 @@ final class SnappedWindowFitTests: XCTestCase {
         let resizedFrame = CGRect(x: fitBounds.minX, y: fitBounds.minY, width: 800, height: fitBounds.height)
         let resizedList = [WindowInfo(id: 620_021, level: 0, frame: resizedFrame, pid: 123, processName: nil)]
         guard case .fit(let resizedPlan) = SnappedWindowFit.preview(hotSpot: rightArea, currentWindow: window, windowElement: element,
-                                                                    opportunity: narrow, windowList: { resizedList }) else {
+                                                                    session: session(narrow), windowList: { resizedList }) else {
             return XCTFail("Expected a fitted preview beside the resized anchor")
         }
         XCTAssertEqual(resizedPlan.target, CGRect(x: fitBounds.minX + 800, y: fitBounds.minY, width: 400, height: fitBounds.height))
@@ -170,9 +174,17 @@ final class SnappedWindowFitTests: XCTestCase {
         // Dragged away from its edge, the anchor no longer qualifies.
         let movedList = [WindowInfo(id: 620_021, level: 0, frame: resizedFrame.offsetBy(dx: 100, dy: 0), pid: 123, processName: nil)]
         guard case .unchanged = SnappedWindowFit.preview(hotSpot: rightArea, currentWindow: window, windowElement: element,
-                                                         opportunity: narrow, windowList: { movedList }) else {
+                                                         session: session(narrow), windowList: { movedList }) else {
             return XCTFail("Expected the ordinary preview once the anchor leaves its edge")
         }
+
+        // A closed anchor window is cleared from the session the preview was given.
+        let closed = session(narrow)
+        guard case .unchanged = SnappedWindowFit.preview(hotSpot: rightArea, currentWindow: window, windowElement: element,
+                                                         session: closed, windowList: { [] }) else {
+            return XCTFail("Expected the ordinary preview once the anchor window is gone")
+        }
+        XCTAssertNil(closed.current)
 
         Defaults.gapSize.value = 8
         let gappedBounds = SnappedWindowFit.effectiveBounds(bounds)
@@ -180,13 +192,13 @@ final class SnappedWindowFitTests: XCTestCase {
         let wide = SnappedWindowFitOpportunity(id: 620_021, pid: 123, action: .leftHalf, frame: wideFrame, bounds: gappedBounds)
         let wideList = [WindowInfo(id: 620_021, level: 0, frame: wideFrame, pid: 123, processName: nil)]
         guard case .noRoom = SnappedWindowFit.preview(hotSpot: rightArea, currentWindow: window, windowElement: element,
-                                                      opportunity: wide, windowList: { wideList }) else {
+                                                      session: session(wide), windowList: { wideList }) else {
             return XCTFail("Expected no room beside a near-full-width anchor")
         }
 
         Defaults.gapSize.value = 0
         guard case .unchanged = SnappedWindowFit.preview(hotSpot: rightArea, currentWindow: window, windowElement: element,
-                                                         opportunity: nil, windowList: { narrowList }) else {
+                                                         session: session(nil), windowList: { narrowList }) else {
             return XCTFail("Expected the ordinary preview without an anchor")
         }
     }
@@ -216,7 +228,7 @@ final class SnappedWindowFitTests: XCTestCase {
         let session = SnappedWindowFitSession(observeWorkspace: false)
         session.record(SnappedWindowFitOpportunity(id: 620_011, pid: 500, action: .leftHalf,
             frame: CGRect(x: 0, y: 0, width: 1_195, height: 800), bounds: bounds))
-        let fit = SnappedWindowFitProvider(enabled: { true }, session: { session }, resolve: { _, _ in .noRoom })
+        let fit = SnappedWindowFitProvider(enabled: { true }, session: { session }, resolve: { _, _, _ in .noRoom })
         let manager = WindowManager(screenDetection: FixedScreenDetection(screen: screen), delegateProviders: [fit])
 
         manager.execute(ExecutionParameters(.rightHalf, windowElement: window))

@@ -3,7 +3,7 @@ import Cocoa
 final class SnappedWindowFitProvider: WindowManagerDelegateProvider {
     private let enabled: () -> Bool
     private let session: () -> SnappedWindowFitSession
-    private let resolve: (WindowMoveRequest, SnappedWindowFitOpportunity) -> SnappedWindowFit.Resolution
+    private let resolve: (WindowMoveRequest, SnappedWindowFitOpportunity, SnappedWindowFitSession) -> SnappedWindowFit.Resolution
     private let notifications: NotificationCenter
     private var observers: [NSObjectProtocol] = []
 
@@ -21,11 +21,11 @@ final class SnappedWindowFitProvider: WindowManagerDelegateProvider {
 
     init(enabled: @escaping () -> Bool = { Defaults.fitBesideSnappedWindows.enabled },
          session: @escaping () -> SnappedWindowFitSession = { .shared },
-         resolve: @escaping (WindowMoveRequest, SnappedWindowFitOpportunity) -> SnappedWindowFit.Resolution = { request, anchor in
+         resolve: @escaping (WindowMoveRequest, SnappedWindowFitOpportunity, SnappedWindowFitSession) -> SnappedWindowFit.Resolution = { request, anchor, session in
              SnappedWindowFit.resolve(action: request.calcResult.resultingAction,
                                       window: Window(id: request.windowId, rect: request.currentFrame),
                                       initialTarget: request.calcResult.initialRect, target: request.calcResult.rect,
-                                      screenFrame: request.screenFrame, opportunity: anchor)
+                                      screenFrame: request.screenFrame, opportunity: anchor, session: session)
          },
          notifications: NotificationCenter = .default) {
         self.enabled = enabled
@@ -92,7 +92,7 @@ final class SnappedWindowFitProvider: WindowManagerDelegateProvider {
             return nil
         }
 
-        switch resolve(request, anchor) {
+        switch resolve(request, anchor, session()) {
         case .unchanged:
             inFlight[key] = MoveState(element: request.windowElement, order: order, fitted: false)
             return nil
