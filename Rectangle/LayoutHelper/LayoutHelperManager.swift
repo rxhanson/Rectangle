@@ -177,18 +177,11 @@ final class LayoutHelperManager {
         }
     }
 
-    private static func bypassesPlacement(_ action: WindowAction) -> Bool {
-        switch action {
-        case .reverseAll, .tileAll, .tileRows, .tileColumns, .cascadeAll, .cascadeActiveApp,
-             .tileActiveApp, .cycleStackedWindows, .cycleStackedWindowsBackward, .leftTodo, .rightTodo, .restore:
-            return true
-        default: return false
-        }
-    }
-
     private func handleWindowActionWillExecute(_ parameters: ExecutionParameters?) {
-        guard let parameters, Self.enabled, !Self.bypassesPlacement(parameters.action),
-              Self.allows(parameters.source) else {
+        // Only actions with a grid in LayoutHelperLayout start a session; any other action closes the chooser.
+        guard let parameters, Self.enabled, Self.allows(parameters.source),
+              LayoutHelperLayout.supports(action: parameters.action,
+                                          includeDenseGrids: Defaults.layoutHelperDenseGrids.enabled) else {
             cancel()
             return
         }
