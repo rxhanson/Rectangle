@@ -186,6 +186,7 @@ final class LayoutHelperManager {
         switch source {
         case .dragToSnap: return true
         case .keyboardShortcut, .menuItem: return Defaults.layoutHelperKeyboard.enabled
+        case .url: return Defaults.layoutHelperUrl.enabled
         default: return false
         }
     }

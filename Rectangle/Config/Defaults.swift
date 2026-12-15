@@ -15,6 +15,7 @@ class Defaults {
     static let cornerCycleExpansionAxis = IntEnumDefault<CornerCycleExpansionMode>(key: "cornerCycleExpansionAxis", defaultValue: .horizontal)
     static let layoutHelper = OptionalBoolDefault(key: "layoutHelper")
     static let layoutHelperKeyboard = BoolDefault(key: "layoutHelperKeyboard")
+    static let layoutHelperUrl = BoolDefault(key: "layoutHelperUrl")
     static let layoutHelperCloseButton = BoolDefault(key: "layoutHelperCloseButton", defaultValue: true)
     static let layoutHelperDenseGrids = BoolDefault(key: "layoutHelperDenseGrids")
     static let cooperativeCornerResize = BoolDefault(key: "cooperativeCornerResize")
@@ -160,6 +161,7 @@ class Defaults {
         fitBesideSnappedWindows,
         layoutHelper,
         layoutHelperKeyboard,
+        layoutHelperUrl,
         layoutHelperCloseButton,
         layoutHelperDenseGrids,
         experimentalWindowAnimations,

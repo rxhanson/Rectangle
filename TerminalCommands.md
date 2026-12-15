@@ -821,3 +821,17 @@ Restart Rectangle after changing this preference. To restore the default:
 ```bash
 defaults delete com.knollsoft.Rectangle layoutHelperCloseButton
 ```
+
+## Show Layout Helper for URL scheme actions
+
+By default, Layout Helper ignores `rectangle://execute-action` URL triggers so scripted workflows do not unexpectedly open the window chooser. When Layout Helper is enabled, you can opt in to showing it for URL scheme actions:
+
+```bash
+defaults write com.knollsoft.Rectangle layoutHelperUrl -bool true
+```
+
+Restart Rectangle after changing this preference. To restore the default:
+
+```bash
+defaults delete com.knollsoft.Rectangle layoutHelperUrl
+```
