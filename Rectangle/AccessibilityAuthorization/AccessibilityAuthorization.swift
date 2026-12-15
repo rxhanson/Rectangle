@@ -23,11 +23,13 @@ class AccessibilityAuthorization: ObservableObject {
         if windowController == nil {
             let rootView = AccessibilityView(manager: self)
             let hostingController = NSHostingController(rootView: rootView)
+            hostingController.sizingOptions = [.minSize, .maxSize]
             
             let window = CustomAccessibilityWindow(
                 contentViewController: hostingController
             )
-            
+            window.setContentSize(rootView.openingSize)
+
             let wc = NSWindowController(window: window)
             self.windowController = wc
         }
@@ -72,8 +74,8 @@ private class CustomAccessibilityWindow: NSWindow {
     
     init(contentViewController: NSViewController) {
         super.init(
-            contentRect: NSRect(x: 0, y: 0, width: 320, height: 380),
-            styleMask: [.titled, .closable, .fullSizeContentView],
+            contentRect: NSRect(x: 0, y: 0, width: 420, height: 380),
+            styleMask: [.titled, .closable, .resizable],
             backing: .buffered,
             defer: false
         )
