@@ -21,14 +21,22 @@ class AccessibilityAuthorization: ObservableObject {
     
     private func showWindow(completion: @escaping () -> Void) {
         if windowController == nil {
-            let rootView = AccessibilityView(manager: self)
-            let hostingController = NSHostingController(rootView: rootView)
-            hostingController.sizingOptions = [.minSize, .maxSize]
-            
-            let window = CustomAccessibilityWindow(
-                contentViewController: hostingController
-            )
-            window.setContentSize(rootView.openingSize)
+            let window: NSWindow
+            if #available(macOS 27.3, *) {
+                let rootView = ProtectionOverrideView(manager: self)
+                let hostingController = NSHostingController(rootView: rootView)
+                hostingController.sizingOptions = [.minSize, .maxSize]
+                window = CustomAccessibilityWindow(
+                    contentViewController: hostingController,
+                    styleMask: [.titled, .closable, .resizable]
+                )
+                window.setContentSize(rootView.openingSize)
+            } else {
+                window = CustomAccessibilityWindow(
+                    contentViewController: NSHostingController(rootView: AccessibilityView(manager: self)),
+                    styleMask: [.titled, .closable, .fullSizeContentView]
+                )
+            }
 
             let wc = NSWindowController(window: window)
             self.windowController = wc
@@ -72,10 +80,10 @@ class AccessibilityAuthorization: ObservableObject {
 
 private class CustomAccessibilityWindow: NSWindow {
     
-    init(contentViewController: NSViewController) {
+    init(contentViewController: NSViewController, styleMask: NSWindow.StyleMask) {
         super.init(
-            contentRect: NSRect(x: 0, y: 0, width: 420, height: 380),
-            styleMask: [.titled, .closable, .resizable],
+            contentRect: NSRect(x: 0, y: 0, width: 320, height: 380),
+            styleMask: styleMask,
             backing: .buffered,
             defer: false
         )
