@@ -8,12 +8,10 @@ import AppKit
 struct AccessibilityView: View {
     @ObservedObject var manager: AccessibilityAuthorization
 
-    /// Natural heights of the scrolling content and the pinned footer. They're measured
-    /// before the window is shown, so it opens at its final size and centers correctly.
+    // Measured up front so the window opens at its final size and centers correctly.
     private let contentHeight: CGFloat
     private let footerHeight: CGFloat
     
-    /// How tall the scrolling area currently is, which changes as the window is resized.
     @State private var visibleScrollHeight: CGFloat
     
     init(manager: AccessibilityAuthorization) {
@@ -31,15 +29,12 @@ struct AccessibilityView: View {
                 Self.paddedContent
             }
             .scrollBounceBehavior(.basedOnSize)
-            // The window opens at the ideal height and can be resized between the
-            // minimum and the full content height.
             .frame(minHeight: min(Self.minScrollHeight, contentHeight),
                    idealHeight: Self.openingScrollHeight(contentHeight: contentHeight, footerHeight: footerHeight),
                    maxHeight: contentHeight)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { visibleScrollHeight = $0 }
             
-            // The footer is the same height whether or not the content scrolls, so
-            // showing the divider never changes the layout.
+            // Keep the footer's height fixed; changing it with scrolling makes the window settle short.
             Self.paddedFooter
                 .overlay(alignment: .top) {
                     if isScrolling {
@@ -124,20 +119,15 @@ struct AccessibilityView: View {
         }
     }
     
-    /// The tallest the content can be and still fit on the screen it opens on,
-    /// leaving room for the hidden title bar and a margin.
     private static var maxWindowHeight: CGFloat {
         let screen = NSScreen.main ?? NSScreen.screens.first
         return (screen?.visibleFrame.height ?? 800) - 80
     }
     
-    /// The full content height, unless that would push the window past the screen.
     private static func openingScrollHeight(contentHeight: CGFloat, footerHeight: CGFloat) -> CGFloat {
         min(contentHeight, max(maxWindowHeight - footerHeight, minScrollHeight))
     }
     
-    /// The size the window's content should open at: everything if it fits on screen,
-    /// otherwise as tall as the screen allows.
     var openingSize: NSSize {
         let scrollHeight = Self.openingScrollHeight(contentHeight: contentHeight, footerHeight: footerHeight)
         return NSSize(width: Self.width, height: scrollHeight + footerHeight)
@@ -147,8 +137,6 @@ struct AccessibilityView: View {
         contentHeight > visibleScrollHeight + 0.5
     }
     
-    /// macOS 27.3 moved this permission to System & App Protection Override and
-    /// put several warning screens in front of it.
     private static var showsProtectionOverrideSteps: Bool {
         if #available(macOS 27.3, *) {
             return true
@@ -171,7 +159,6 @@ struct AccessibilityView: View {
     }
 }
 
-/// Says plainly what Rectangle does with the permission, and what it doesn't.
 private struct AccessibilityUsageView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -206,7 +193,6 @@ private struct AccessibilityUsageView: View {
     }
 }
 
-/// Walks through the System & App Protection Override screens on macOS 27.3 and later.
 private struct ProtectionOverrideStepsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
