@@ -335,6 +335,12 @@
             "value" : "Nedre"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alçalt"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -489,6 +495,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anpassa verktygsfältet…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Araç Çubuğunu Özelleştir…"
           }
         },
         "uk" : {
@@ -857,6 +869,12 @@
             "value" : "Om du upprepar drag eller halva åtgärder, kommer fönstret att flyttas till nästa skärm i stället för 1/2-, 2/3- och 1/3-storlek."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taşıma veya yan işlemlerini tekrarlarsanız pencere 1/2, 2/3 ve 1/3 boyutları yerine sonraki ekrana taşınır."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1011,6 +1029,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Höja"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yükselt"
           }
         },
         "uk" : {
@@ -1169,6 +1193,12 @@
             "value" : "Transformationer"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dönüştürmeler"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1323,6 +1353,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stavning"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazım"
           }
         },
         "uk" : {
@@ -1481,6 +1517,12 @@
             "value" : "Använd standard"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varsayılanı Kullan"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1635,6 +1677,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tal"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konuşma"
           }
         },
         "uk" : {
@@ -2783,6 +2831,12 @@
             "value" : "Kopiera stil"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stili Kopyala"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3137,6 +3191,12 @@
             "value" : "Skrivriktning"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazma Yönü"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3291,6 +3351,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Substitutioner"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değiştirmeler"
           }
         },
         "uk" : {
@@ -3449,6 +3515,12 @@
             "value" : "Smart kopiera/klistra in"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akıllı Kopyala/Yapıştır"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3605,6 +3677,12 @@
             "value" : "Dra åt"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sıkılaştır"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3759,6 +3837,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Automatiskt rättstavning"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazımı Otomatik Olarak Düzelt"
           }
         },
         "uk" : {
@@ -4115,6 +4199,12 @@
             "value" : "Använd standard"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varsayılanı Kullan"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4184,6 +4274,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estilo de animação"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canlandırma stili"
           }
         },
         "uk" : {
@@ -4340,6 +4436,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skriv ut…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazdır…"
           }
         },
         "uk" : {
@@ -4696,6 +4798,12 @@
             "value" : "Typsnitt"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5050,6 +5158,12 @@
             "value" : "\tVänster till höger"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\tSoldan Sağa"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5204,6 +5318,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Visa färger"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renkleri Göster"
           }
         },
         "uk" : {
@@ -5389,7 +5509,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "File"
+            "value" : "Dosya"
           }
         },
         "uk" : {
@@ -5475,6 +5595,12 @@
             "value" : "Aparência do desfoque"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulanıklık görünümü"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5544,6 +5670,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desfocar pré-visualização"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulanıklık önizlemesi"
           }
         },
         "uk" : {
@@ -5927,7 +6059,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use Selection for Find"
+            "value" : "Bul İçin Seçimi Kullan"
           }
         },
         "uk" : {
@@ -6098,6 +6230,12 @@
             "value" : "Spara som…"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Farklı Kaydet…"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6252,6 +6390,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Transformationer"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dönüştürmeler"
           }
         },
         "uk" : {
@@ -6614,6 +6758,12 @@
             "value" : "Använd ingen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiçbirini Kullanma"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6695,6 +6845,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konflikt s umiestnením dlaždíc v macOS"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS döşeme özelliğiyle çakışma"
           }
         },
         "uk" : {
@@ -7037,6 +7193,12 @@
             "value" : "Markerade"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçim"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7191,6 +7353,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Smarta länkar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akıllı Bağlantılar"
           }
         },
         "uk" : {
@@ -7349,6 +7517,12 @@
             "value" : "Text"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metin"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7503,6 +7677,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ändra till gemener"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Küçük Harf Yap"
           }
         },
         "uk" : {
@@ -7774,6 +7954,12 @@
             "value" : "Escuro"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koyu"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7843,6 +8029,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Redimensionamento direto"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doğrudan yeniden boyutlandırma"
           }
         },
         "uk" : {
@@ -7928,6 +8120,12 @@
             "value" : "Vypnúť v macOS"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS'ta kapat"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8011,6 +8209,12 @@
             "value" : "Vypnúť v Rectangle"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle'da kapat"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8092,6 +8296,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zatvoriť"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapat"
           }
         },
         "uk" : {
@@ -8559,6 +8769,12 @@
             "value" : "Potiahnutie na okraj obrazovky je zapnuté v Rectangle aj macOS."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekran kenarına sürükleyerek döşeme hem Rectangle'da hem macOS'ta açık."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8913,6 +9129,12 @@
             "value" : "Stavning och grammatik"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazım ve Dilbilgisi"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9181,6 +9403,12 @@
             "value" : "Oitavos"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sekizde bir"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9262,6 +9490,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Дополнительные горячие клавиши"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ek Kısayollar"
           }
         },
         "uk" : {
@@ -9618,6 +9852,12 @@
             "value" : "Text"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metin"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9772,6 +10012,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Substitutioner"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değiştirmeler"
           }
         },
         "uk" : {
@@ -10041,6 +10287,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seguir o sistema"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistemi Takip Et"
           }
         },
         "uk" : {
@@ -10389,6 +10641,12 @@
             "value" : "Fetstil"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalın"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10543,6 +10801,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Format"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biçim"
           }
         },
         "uk" : {
@@ -10899,6 +11163,12 @@
             "value" : "Typsnitt"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11053,6 +11323,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Använd standard"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varsayılanı Kullan"
           }
         },
         "uk" : {
@@ -11409,6 +11685,12 @@
             "value" : "Skrivriktning"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazma Yönü"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11763,6 +12045,12 @@
             "value" : "Visa stavning och grammatik"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazım ve Dilbilgisini Göster"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11917,6 +12205,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Textbyte"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metin Değiştirme"
           }
         },
         "uk" : {
@@ -12273,6 +12567,12 @@
             "value" : "Smarta citat"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akıllı Tırnak İşaretleri"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12625,6 +12925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kontrollera dokument nu"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belgeyi Şimdi Denetle"
           }
         },
         "uk" : {
@@ -12981,6 +13287,12 @@
             "value" : "Index"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alt Simge"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13135,6 +13447,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mindre"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha Küçük"
           }
         },
         "uk" : {
@@ -13491,6 +13809,12 @@
             "value" : "Baslinje"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taban Çizgisi"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13645,6 +13969,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Justera"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İki Yana Yasla"
           }
         },
         "uk" : {
@@ -13803,6 +14133,12 @@
             "value" : "Använd ingen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiçbirini Kullanma"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13959,6 +14295,12 @@
             "value" : "Kerning"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Harf Aralığı"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14113,6 +14455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "\tHöger till vänster"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\tSağdan Sola"
           }
         },
         "uk" : {
@@ -14469,6 +14817,12 @@
             "value" : "Format"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biçim"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14623,6 +14977,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Återgå till sparad"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydedilmiş Olana Döndür"
           }
         },
         "uk" : {
@@ -14979,6 +15339,12 @@
             "value" : "Visa sidofältet"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kenar Çubuğunu Göster"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15060,6 +15426,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Увеличить ширину"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha Geniş"
           }
         },
         "uk" : {
@@ -15218,6 +15590,12 @@
             "value" : "\tVänster till höger"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\tSoldan Sağa"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15374,6 +15752,12 @@
             "value" : "Ta fram allt"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tümünü Öne Getir"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15443,6 +15827,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Claro"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açık"
           }
         },
         "uk" : {
@@ -15599,6 +15989,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Klistra in linjal"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cetveli Yapıştır"
           }
         },
         "uk" : {
@@ -15953,6 +16349,12 @@
             "value" : "Kontrollera grammatik med stavning"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dilbilgisini Yazımla Birlikte Denetle"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16107,6 +16509,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kopiera linjal"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cetveli Kopyala"
           }
         },
         "uk" : {
@@ -16361,6 +16769,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nonos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokuzda bir"
           }
         },
         "uk" : {
@@ -16717,6 +17131,12 @@
             "value" : "\tStandard"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\tVarsayılan"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16871,6 +17291,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ligaturer"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitişik Harfler"
           }
         },
         "uk" : {
@@ -17056,7 +17482,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "View Logging…"
+            "value" : "Günlüğü Görüntüle…"
           }
         },
         "uk" : {
@@ -17227,6 +17653,12 @@
             "value" : "Baslinje"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taban Çizgisi"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17383,6 +17815,12 @@
             "value" : "Öppna senaste"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son Kullanılanı Aç"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17537,6 +17975,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lossa"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gevşet"
           }
         },
         "uk" : {
@@ -18479,6 +18923,12 @@
             "value" : "Sluta prata"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konuşmayı Durdur"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18831,6 +19281,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Större"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha Büyük"
           }
         },
         "uk" : {
@@ -19187,6 +19643,12 @@
             "value" : "Visa typsnitt"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fontları Göster"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19541,6 +20003,12 @@
             "value" : "Sidinställningar…"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sayfa Düzeni…"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19695,6 +20163,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zoom"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Büyüt/Küçült"
           }
         },
         "uk" : {
@@ -19853,6 +20327,12 @@
             "value" : "\tHöger till vänster"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\tSağdan Sola"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20007,6 +20487,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kontrollera stavningen medan du skriver"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazarken Yazımı Denetle"
           }
         },
         "uk" : {
@@ -20165,6 +20651,12 @@
             "value" : "Smarta bindestreck"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akıllı Tireler"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20319,6 +20811,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Upphöjd"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üst Simge"
           }
         },
         "uk" : {
@@ -20504,7 +21002,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select All"
+            "value" : "Tümünü Seç"
           }
         },
         "uk" : {
@@ -20702,7 +21200,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jump to Selection"
+            "value" : "Seçime Git"
           }
         },
         "uk" : {
@@ -20969,6 +21467,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dezesseis avos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On altıda bir"
           }
         },
         "uk" : {
@@ -21422,6 +21926,12 @@
             "value" : "Уменьшить ширину"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha Dar"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21578,6 +22088,12 @@
             "value" : "Visa verktygsfältet"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Araç Çubuğunu Göster"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21732,6 +22248,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bläddra mellan skärmarna med upprepade vänster- eller högerkommandon"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sol veya sağ komutları tekrarlandığında ekranlar arasında geçiş yap"
           }
         },
         "uk" : {
@@ -22199,6 +22721,12 @@
             "value" : "Organizar em colunas"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sütunlara Döşe"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22276,6 +22804,12 @@
             "value" : "Organizar em linhas"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satırlara Döşe"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22339,6 +22873,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lado a lado"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Döşeme"
           }
         },
         "uk" : {
@@ -22418,6 +22958,12 @@
             "value" : "Umiestnenie dlaždíc v macOS bolo vypnuté"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS'ta döşeme kapatıldı"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22487,6 +23033,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A organização lado a lado do Rectangle foi desativada"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle'da döşeme kapatıldı"
           }
         },
         "uk" : {
@@ -22645,6 +23197,12 @@
             "value" : "Kerning"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Harf Aralığı"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22714,6 +23272,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Para ajustar a organização lado a lado do macOS, acesse Ajustes do Sistema → Mesa e Dock → Janelas"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS döşemesini ayarlamak için Sistem Ayarları → Masaüstü ve Dock → Pencereler bölümüne gidin"
           }
         },
         "uk" : {
@@ -22799,6 +23363,12 @@
             "value" : "Pre opätovné povolenie, prejdi do Systémové nastavenia → Plocha a Dock → Okná"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden açmak için Sistem Ayarları → Masaüstü ve Dock → Pencereler bölümüne gidin"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22868,6 +23438,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A organização lado a lado na borda superior da tela foi desativada no macOS"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS'ta üst ekran kenarına döşeme artık kapalı"
           }
         },
         "uk" : {
@@ -22945,6 +23521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lados superior/inferior"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üst/alt kenarlar"
           }
         },
         "uk" : {
@@ -23103,6 +23685,12 @@
             "value" : "Datadetektorer"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veri Algılayıcılar"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23171,6 +23759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Duodécimos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On ikide bir"
           }
         },
         "uk" : {
@@ -23329,6 +23923,12 @@
             "value" : "Öppna senaste"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son Kullanılanı Aç"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23485,6 +24085,12 @@
             "value" : "Kapitalisera"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baş Harfleri Büyüt"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23554,6 +24160,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atualização disponível…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncelleme Var…"
           }
         },
         "uk" : {
@@ -23937,7 +24549,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cut"
+            "value" : "Kes"
           }
         },
         "uk" : {
@@ -24135,7 +24747,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hide Others"
+            "value" : "Diğerlerini Gizle"
           }
         },
         "uk" : {
@@ -24516,6 +25128,12 @@
             "value" : "Mitten"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ortala"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24670,6 +25288,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kursiv"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İtalik"
           }
         },
         "uk" : {
@@ -24828,6 +25452,12 @@
             "value" : "Klistra in stil"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stili Yapıştır"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24982,6 +25612,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Visa linjal"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cetveli Göster"
           }
         },
         "uk" : {
@@ -25140,6 +25776,12 @@
             "value" : "Ändra till versaler"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Büyük Harf Yap"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25296,6 +25938,12 @@
             "value" : "Rensa menyn"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menüyü Temizle"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25450,6 +26098,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ligaturer"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitişik Harfler"
           }
         },
         "uk" : {
@@ -25635,7 +26289,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Edit"
+            "value" : "Düzen"
           }
         },
         "uk" : {
@@ -25833,7 +26487,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New"
+            "value" : "Yeni"
           }
         },
         "uk" : {
@@ -26002,6 +26656,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anpassa höger"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağa Hizala"
           }
         },
         "uk" : {
@@ -26187,7 +26847,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paste and Match Style"
+            "value" : "Yapıştır ve Stili Eşleştir"
           }
         },
         "uk" : {
@@ -26285,6 +26945,12 @@
             "value" : "Шаг ширины (px)"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genişlik Adımı (px)"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26357,6 +27023,12 @@
             "value" : "Não é possível reduzir mais a janela.\nAs janelas podem se sobrepor."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pencere daha fazla küçültülemiyor.\nPencereler çakışabilir."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26421,6 +27093,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tamanho mínimo da janela atingido"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En küçük pencere boyutuna ulaşıldı"
           }
         },
         "uk" : {
@@ -26771,6 +27449,12 @@
             "value" : "Understrykning"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altı Çizili"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26954,7 +27638,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copy"
+            "value" : "Kopyala"
           }
         },
         "uk" : {
@@ -27125,6 +27809,12 @@
             "value" : "Använd alla"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tümünü Kullan"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27273,6 +27963,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tal"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konuşma"
           }
         },
         "uk" : {
@@ -27458,7 +28154,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Find…"
+            "value" : "Bul…"
           }
         },
         "uk" : {
@@ -27656,7 +28352,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Find and Replace…"
+            "value" : "Bul ve Değiştir…"
           }
         },
         "uk" : {
@@ -27821,6 +28517,12 @@
             "value" : "\tStandard"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\tVarsayılan"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27975,6 +28677,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Börja tala"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konuşmaya Başla"
           }
         },
         "uk" : {
@@ -28159,8 +28867,8 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tercihler…"
+            "state" : "translated",
+            "value" : "Ayarlar…"
           }
         },
         "uk" : {
@@ -28517,6 +29225,12 @@
             "value" : "Visa substitutioner"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değiştirmeleri Göster"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28673,6 +29387,12 @@
             "value" : "Justera vänster"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sola Hizala"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28824,6 +29544,12 @@
           }
         },
         "sv-SE" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paragraf"
+          }
+        },
+        "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragraf"
