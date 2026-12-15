@@ -353,7 +353,12 @@ class WindowManager {
             ?? move.delegate?.place(result: move.result) { moveWindow(toRect: $0, result: $1) }
             ?? apply(result: move.result)
 
-        if move.isMovedAcrossDisplays {
+        // macOS can still clamp a straddling window to the display holding most of its area.
+        let needsRetry = !move.isFixedSize && move.delegate == nil
+            && move.calcResult.rect.size != resultingRect.size
+            && screenDetection.screenWithLargestOverlap(of: move.currentNormalizedRect, in: move.sourceScreens.screensOrdered)
+                .map { $0 != move.calcResult.screen } == true
+        if move.isMovedAcrossDisplays || needsRetry {
             settleAcrossDisplays(placement, resultingRect: resultingRect, retries: Self.crossDisplayRetries[...])
         } else {
             settleOnSourceScreen(placement, resultingRect: resultingRect, animatedFrame: animatedFrame)
@@ -365,9 +370,11 @@ class WindowManager {
                                       retries: ArraySlice<(delay: DispatchTimeInterval?, message: String)>) {
         let move = placement.move
         guard move.calcResult.rect.size != resultingRect.size, let retry = retries.first else {
-            windowMovedAcrossDisplays(windowElement: move.windowElement, windowId: move.windowId,
-                                      resultingRect: resultingRect, destination: move.calcResult.screen,
-                                      preservesFocus: move.parameters.preservesFocus)
+            if move.isMovedAcrossDisplays {
+                windowMovedAcrossDisplays(windowElement: move.windowElement, windowId: move.windowId,
+                                          resultingRect: resultingRect, destination: move.calcResult.screen,
+                                          preservesFocus: move.parameters.preservesFocus)
+            }
             return finish(placement, resultingRect: resultingRect)
         }
 
