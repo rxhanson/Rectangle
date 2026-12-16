@@ -3913,6 +3913,12 @@
             "value" : "según la orientación de la pantalla"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "conforme a orientação da tela"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9411,6 +9417,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ウインドウのあるディスプレイではなく、カーソルがあるディスプレイを使用します。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os comandos usam a tela onde está o cursor, e não a tela da janela."
           }
         },
         "ru" : {
@@ -23788,6 +23800,12 @@
             "value" : "Liquid Glass para la huella de ventana desenfocada"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar Liquid Glass na pré-visualização desfocada"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28151,6 +28169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "カーソルがあるディスプレイにウインドウを移動"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover a janela para a tela onde está o cursor"
           }
         },
         "ru" : {
