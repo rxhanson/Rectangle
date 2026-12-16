@@ -50,6 +50,7 @@ The preferences window is purposefully slim, but there's a lot that can be modif
 - [Offset cycling position when overlapping another window](#offset-cycling-position-when-overlapping-another-window)
 - [Move windows that can't fill the snap area to the edge](#move-windows-that-cant-fill-the-snap-area-to-the-edge)
 - [Apps using native resize during window animations](#apps-using-native-resize-during-window-animations)
+- [Hide the Layout Helper close button](#hide-the-layout-helper-close-button)
 
 ## Keyboard Shortcuts
 
@@ -805,4 +806,18 @@ The default list contains IINA (`com.colliderli.iina`). You can configure this l
 
 ```bash
 defaults write com.knollsoft.Rectangle directAnimationNativeResizeApps -string "[\"com.colliderli.iina\", \"org.videolan.vlc\"]"
+```
+
+## Hide the Layout Helper close button
+
+When Layout Helper is enabled, its window chooser shows a close button in the corner. The chooser can always be dismissed with Escape or by clicking outside it, so the button can be hidden:
+
+```bash
+defaults write com.knollsoft.Rectangle layoutHelperCloseButton -bool false
+```
+
+Restart Rectangle after changing this preference. To restore the default:
+
+```bash
+defaults delete com.knollsoft.Rectangle layoutHelperCloseButton
 ```
