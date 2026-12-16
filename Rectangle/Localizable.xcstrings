@@ -244,6 +244,12 @@
             "value" : "%"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -303,6 +309,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld px"
+          }
+        },
+        "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld px"
@@ -885,7 +897,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1. Разместите выбранное в качестве Todo приложение на переднем плане"
+            "value" : "1. Перейдите в приложение, где ведете список дел"
           }
         },
         "sk" : {
@@ -909,7 +921,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1. Виведіть обраний застосунок завдань на передній план"
+            "value" : "1. Перейдіть у програму, де ведете список справ"
           }
         },
         "vi" : {
@@ -1082,7 +1094,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "2. В меню Rectangle выберите \"Использовать [Приложение] в качестве приложения Todo\""
+            "value" : "2. В меню Rectangle выберите\n«Использовать [Приложение] как список дел»"
           }
         },
         "sk" : {
@@ -1106,7 +1118,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "2. У меню Rectangle виберіть\n\"Використовувати [Застосунок] як застосунок Завдань\""
+            "value" : "2. У меню Rectangle виберіть\n«Використовувати [Програма] як список справ»"
           }
         },
         "vi" : {
@@ -1279,7 +1291,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "3.  В меню Rectangle включите Todo режим."
+            "value" : "3. В меню Rectangle выберите «Включить режим списка дел»."
           }
         },
         "sk" : {
@@ -1303,7 +1315,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "3. В меню Rectangle увімкніть режим Завдань."
+            "value" : "3. У меню Rectangle виберіть «Увімкнути режим списку справ»."
           }
         },
         "vi" : {
@@ -1709,6 +1721,18 @@
             "state" : "translated",
             "value" : "½"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "½"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "½"
+          }
         }
       }
     },
@@ -1733,6 +1757,18 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⅓"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⅓"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "⅓"
@@ -1765,6 +1801,18 @@
             "state" : "translated",
             "value" : "¼"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¼"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¼"
+          }
         }
       }
     },
@@ -1793,6 +1841,18 @@
             "state" : "translated",
             "value" : "⅔"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⅔"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⅔"
+          }
         }
       }
     },
@@ -1817,6 +1877,18 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¾"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¾"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "¾"
@@ -1968,7 +2040,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "О Rectangle"
+            "value" : "О приложении"
           }
         },
         "sk" : {
@@ -2165,7 +2237,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "О Rectangle"
+            "value" : "О приложении «Rectangle»"
           }
         },
         "sk" : {
@@ -2189,7 +2261,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Про Rectangle"
+            "value" : "Про програму «Rectangle»"
           }
         },
         "vi" : {
@@ -2361,7 +2433,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "О Todo режиме"
+            "value" : "О режиме списка дел"
           }
         },
         "sk" : {
@@ -2385,7 +2457,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Про режим Завдань"
+            "value" : "Про режим списку справ"
           }
         },
         "vi" : {
@@ -2458,6 +2530,12 @@
             "value" : "Entre telas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Несколько дисплеев"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2467,7 +2545,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Налаштування для кількох екранів"
+            "value" : "Кілька дисплеїв"
           }
         },
         "zh-Hans" : {
@@ -2535,6 +2613,12 @@
             "value" : "Depois que o Rectangle maximiza ou quase maximiza uma janela, executar a mesma ação novamente devolve a janela ao tamanho e à posição anteriores."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если окно уже развернуто, та же команда еще раз вернет ему предыдущий размер и место."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2544,7 +2628,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Після того як Rectangle максимізує або майже максимізує вікно, повторне виконання тієї самої дії повертає вікну попередній розмір і положення."
+            "value" : "Якщо вікно вже розгорнуто, та сама команда ще раз поверне йому попередній розмір і місце."
           }
         },
         "zh-Hans" : {
@@ -2605,6 +2689,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permitir"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить"
           }
         },
         "tr" : {
@@ -2677,6 +2767,12 @@
             "value" : "Permitir ação de URL do Rectangle?"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить команду из другого приложения?"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2686,7 +2782,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дозволити дію Rectangle через URL?"
+            "value" : "Дозволити команду з іншої програми?"
           }
         },
         "zh-Hans" : {
@@ -2852,7 +2948,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Почти максимизировать"
+            "value" : "Развернуть не полностью"
           }
         },
         "sk" : {
@@ -2876,7 +2972,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Майже максимізувати"
+            "value" : "Розгорнути не повністю"
           }
         },
         "vi" : {
@@ -2941,6 +3037,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Restaurar também janelas redimensionadas com Aumentar ou Diminuir"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "То же самое, если размер меняли командами «Увеличить» и «Уменьшить»"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Те саме, якщо розмір змінювали командами «Збільшити» та «Зменшити»"
           }
         },
         "tr" : {
@@ -3033,6 +3141,12 @@
             "value" : "Uma fonte externa pediu ao Rectangle para executar \"%1$@\" no app com bundle ID \"%2$@\". Permitir?"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По ссылке пришла команда «%1$@» для приложения «%2$@»."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3042,7 +3156,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Зовнішнє джерело просить Rectangle виконати «%1$@» для застосунку з ідентифікатором «%2$@». Дозволити?"
+            "value" : "За посиланням надійшла команда «%1$@» для програми «%2$@»."
           }
         },
         "zh-Hans" : {
@@ -3202,7 +3316,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Анимировать след"
+            "value" : "Плавно показывать, куда встанет окно"
           }
         },
         "sk" : {
@@ -3226,7 +3340,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Анімувати відбиток"
+            "value" : "Плавно показувати, куди стане вікно"
           }
         },
         "vi" : {
@@ -3299,6 +3413,12 @@
             "value" : "Animar janelas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Плавно перемещать окна"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3308,7 +3428,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Анімувати вікна"
+            "value" : "Плавно переміщати вікна"
           }
         },
         "zh-Hans" : {
@@ -3374,6 +3494,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estilo de animação"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стиль анимации"
           }
         },
         "tr" : {
@@ -3446,6 +3572,12 @@
             "value" : "Ajustes do app"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки приложения"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3455,7 +3587,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Налаштування застосунку"
+            "value" : "Параметри програми"
           }
         },
         "zh-Hans" : {
@@ -3621,7 +3753,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дать Rectangle доступ"
+            "value" : "Разрешите доступ для Rectangle"
           }
         },
         "sk" : {
@@ -3645,7 +3777,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Авторизувати Rectangle"
+            "value" : "Надайте Rectangle доступ"
           }
         },
         "vi" : {
@@ -3824,7 +3956,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Авторизовать…"
+            "value" : "Разрешить доступ…"
           }
         },
         "sk" : {
@@ -3848,7 +3980,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Авторизувати…"
+            "value" : "Надати доступ…"
           }
         },
         "vi" : {
@@ -3889,6 +4021,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "según la orientación de la pantalla"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "conforme a orientação da tela"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "то, что длиннее у экрана"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "те, що довше в екрана"
           }
         },
         "tr" : {
@@ -3947,6 +4097,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comportamento"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поведение"
           }
         },
         "tr" : {
@@ -4025,6 +4181,12 @@
             "value" : "Aparência do desfoque"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оформление размытия"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4101,6 +4263,12 @@
             "value" : "Desfocar pré-visualização"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Размывать фон там, куда встанет окно"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4110,7 +4278,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розмивати відбиток"
+            "value" : "Розмивати тло там, куди стане вікно"
           }
         },
         "zh-Hans" : {
@@ -4176,6 +4344,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desfocar pré-visualização"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Размытый предпросмотр"
           }
         },
         "tr" : {
@@ -4450,6 +4624,12 @@
             "value" : "1/8 inferior centro-esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/8 внизу левее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4459,7 +4639,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня центрально-ліва 1/8"
+            "value" : "1/8 внизу лівіше центру"
           }
         },
         "zh-Hans" : {
@@ -4533,6 +4713,12 @@
             "value" : "1/8 inferior centro-esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/8 внизу левее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4542,7 +4728,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня центрально-ліва восьма частина"
+            "value" : "1/8 внизу лівіше центру"
           }
         },
         "vi" : {
@@ -4615,6 +4801,12 @@
             "value" : "1/16 inferior centro-esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 внизу левее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4624,7 +4816,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня центрально-ліва шістнадцята частина"
+            "value" : "1/16 внизу лівіше центру"
           }
         },
         "zh-Hans" : {
@@ -4691,6 +4883,12 @@
             "value" : "1/12 inferior centro-esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/12 внизу левее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4700,7 +4898,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня центрально-ліва дванадцята частина"
+            "value" : "1/12 внизу лівіше центру"
           }
         },
         "zh-Hans" : {
@@ -4767,6 +4965,12 @@
             "value" : "1/9 inferior central"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/9 внизу по центру"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4776,7 +4980,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня центральна дев'ята частина"
+            "value" : "1/9 внизу по центру"
           }
         },
         "zh-Hans" : {
@@ -4843,6 +5047,12 @@
             "value" : "1/8 inferior centro-direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/8 внизу правее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4852,7 +5062,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня центрально-права 1/8"
+            "value" : "1/8 внизу правіше центру"
           }
         },
         "zh-Hans" : {
@@ -4926,6 +5136,12 @@
             "value" : "1/8 inferior centro-direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/8 внизу правее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4935,7 +5151,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня центрально-права восьма частина"
+            "value" : "1/8 внизу правіше центру"
           }
         },
         "vi" : {
@@ -5008,6 +5224,12 @@
             "value" : "1/16 inferior centro-direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 внизу правее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5017,7 +5239,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня центрально-права шістнадцята частина"
+            "value" : "1/16 внизу правіше центру"
           }
         },
         "zh-Hans" : {
@@ -5084,6 +5306,12 @@
             "value" : "1/12 inferior centro-direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/12 внизу правее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5093,7 +5321,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня центрально-права дванадцята частина"
+            "value" : "1/12 внизу правіше центру"
           }
         },
         "zh-Hans" : {
@@ -5259,7 +5487,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижняя шестая по центру"
+            "value" : "1/6 внизу по центру"
           }
         },
         "sk" : {
@@ -5283,7 +5511,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня центральна шоста частина"
+            "value" : "1/6 внизу по центру"
           }
         },
         "vi" : {
@@ -5368,6 +5596,12 @@
             "value" : "Oitavos inferiores a partir dos cantos; terços"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/3 или 1/8"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5377,7 +5611,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижні восьмі від кутів; третини"
+            "value" : "1/3 або 1/8"
           }
         },
         "vi" : {
@@ -5567,7 +5801,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижній лівий кут"
+            "value" : "Внизу зліва"
           }
         },
         "vi" : {
@@ -5646,6 +5880,12 @@
             "value" : "1/8 inferior esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/8 внизу слева"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5655,7 +5895,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня ліва 1/8"
+            "value" : "1/8 внизу зліва"
           }
         },
         "zh-Hans" : {
@@ -5729,6 +5969,12 @@
             "value" : "1/8 inferior esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/8 внизу слева"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5738,7 +5984,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня ліва восьма частина"
+            "value" : "1/8 внизу зліва"
           }
         },
         "vi" : {
@@ -5811,6 +6057,12 @@
             "value" : "1/9 inferior esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/9 внизу слева"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5820,7 +6072,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня ліва дев'ята частина"
+            "value" : "1/9 внизу зліва"
           }
         },
         "zh-Hans" : {
@@ -5887,6 +6139,12 @@
             "value" : "1/16 inferior esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 внизу слева"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5896,7 +6154,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня ліва шістнадцята частина"
+            "value" : "1/16 внизу зліва"
           }
         },
         "zh-Hans" : {
@@ -6056,7 +6314,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижняя шестая слева"
+            "value" : "1/6 внизу слева"
           }
         },
         "sk" : {
@@ -6080,7 +6338,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня ліва шоста частина"
+            "value" : "1/6 внизу зліва"
           }
         },
         "vi" : {
@@ -6159,6 +6417,12 @@
             "value" : "1/12 inferior esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/12 внизу слева"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6168,7 +6432,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня ліва дванадцята частина"
+            "value" : "1/12 внизу зліва"
           }
         },
         "zh-Hans" : {
@@ -6352,7 +6616,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижній правий кут"
+            "value" : "Внизу справа"
           }
         },
         "vi" : {
@@ -6431,6 +6695,12 @@
             "value" : "1/8 inferior direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/8 внизу справа"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6440,7 +6710,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня права 1/8"
+            "value" : "1/8 внизу справа"
           }
         },
         "zh-Hans" : {
@@ -6514,6 +6784,12 @@
             "value" : "1/8 inferior direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/8 внизу справа"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6523,7 +6799,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня права восьма частина"
+            "value" : "1/8 внизу справа"
           }
         },
         "vi" : {
@@ -6596,6 +6872,12 @@
             "value" : "1/9 inferior direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/9 внизу справа"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6605,7 +6887,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня права дев'ята частина"
+            "value" : "1/9 внизу справа"
           }
         },
         "zh-Hans" : {
@@ -6672,6 +6954,12 @@
             "value" : "1/16 inferior direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 внизу справа"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6681,7 +6969,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня права шістнадцята частина"
+            "value" : "1/16 внизу справа"
           }
         },
         "zh-Hans" : {
@@ -6841,7 +7129,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижняя шестая справа"
+            "value" : "1/6 внизу справа"
           }
         },
         "sk" : {
@@ -6865,7 +7153,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня права шоста частина"
+            "value" : "1/6 внизу справа"
           }
         },
         "vi" : {
@@ -6944,6 +7232,12 @@
             "value" : "1/12 inferior direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/12 внизу справа"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6953,7 +7247,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня права дванадцята частина"
+            "value" : "1/12 внизу справа"
           }
         },
         "zh-Hans" : {
@@ -7113,7 +7407,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижние шестые от углов; трети"
+            "value" : "1/3 или 1/6"
           }
         },
         "sk" : {
@@ -7137,7 +7431,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижні шості від кутів; третини"
+            "value" : "1/3 або 1/6"
           }
         },
         "vi" : {
@@ -7220,6 +7514,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terço inferior"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нижняя треть"
           }
         },
         "tr" : {
@@ -7310,6 +7610,12 @@
             "value" : "Dois terços inferiores"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нижние две трети"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7386,6 +7692,12 @@
             "value" : "Traz para a frente, uma por vez, as janelas encaixadas na mesma área da janela em foco"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По очереди показывает окна, которые лежат на том же месте, что и активное"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7395,7 +7707,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "По черзі виводити на передній план вікна, прив'язані до тієї ж зони, що й активне вікно"
+            "value" : "По черзі показує вікна, що лежать на тому самому місці, що й активне"
           }
         },
         "zh-Hans" : {
@@ -7462,6 +7774,12 @@
             "value" : "Traga para a frente o app de tarefas escolhido"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейдите в приложение, где ведете список дел"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7471,7 +7789,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виведіть обраний застосунок завдань на передній план"
+            "value" : "Перейдіть у програму, де ведете список справ"
           }
         },
         "zh-Hans" : {
@@ -7527,6 +7845,12 @@
             "value" : "Botão %lld"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кнопка мыши %lld"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7536,7 +7860,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Кнопка %lld"
+            "value" : "Кнопка мишки %lld"
           }
         },
         "zh-Hans" : {
@@ -7684,7 +8008,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отмена"
+            "value" : "Отменить"
           }
         },
         "sk" : {
@@ -8565,6 +8889,12 @@
             "value" : "Centralizar janelas ao mover entre telas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Помещать окно в центре при перемещении на другой дисплей"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8574,7 +8904,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Центрувати вікна при переміщенні між екранами"
+            "value" : "Розміщувати вікно по центру після переміщення на інший дисплей"
           }
         },
         "zh-Hans" : {
@@ -8734,7 +9064,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Проверять обновления автоматически"
+            "value" : "Автоматически проверять наличие обновлений"
           }
         },
         "sk" : {
@@ -8758,7 +9088,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перевіряти оновлення автоматично"
+            "value" : "Автоматично перевіряти наявність оновлень"
           }
         },
         "vi" : {
@@ -8930,7 +9260,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Проверить обновления…"
+            "value" : "Проверить наличие обновлений…"
           }
         },
         "sk" : {
@@ -8954,7 +9284,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перевірити оновлення…"
+            "value" : "Перевірити наявність оновлень…"
           }
         },
         "vi" : {
@@ -9126,7 +9456,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выбор горячих клавиш Spectacle также зациклит 1/2, 2/3 и 1/3 ширины окна при повторяющихся горячих клавиш"
+            "value" : "В наборе Spectacle повторное нажатие меняет ширину окна: 1/2, 2/3 и 1/3 экрана"
           }
         },
         "sk" : {
@@ -9150,7 +9480,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вибір Spectacle також циклічно переключає 1/2, 2/3 і 1/3 ширини вікна при повторному використанні комбінації клавіш"
+            "value" : "У наборі Spectacle повторне натискання змінює ширину вікна: 1/2, 2/3 і 1/3 екрана"
           }
         },
         "vi" : {
@@ -9413,6 +9743,24 @@
             "value" : "ウインドウのあるディスプレイではなく、カーソルがあるディスプレイを使用します。"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os comandos usam a tela onde está o cursor, e não a tela da janela."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Команды срабатывают на дисплее с курсором, даже если окно сейчас на другом."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Команди спрацьовують на дисплеї з курсором, навіть якщо вікно зараз на іншому."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9477,6 +9825,12 @@
             "value" : "Define a divisão entre as ações laterais e as de canto"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Половины могут быть неравными, например ⅔ и ⅓. Углы делятся так же."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9486,7 +9840,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Налаштувати межу між діями для половин і кутів"
+            "value" : "Половини можуть бути нерівними, наприклад ⅔ і ⅓. Кути діляться так само."
           }
         },
         "zh-Hans" : {
@@ -9566,6 +9920,12 @@
             "value" : "Conflito com a organização lado a lado do macOS"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS и Rectangle мешают друг другу"
+          }
+        },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9581,7 +9941,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Конфлікт із розкладанням вікон macOS"
+            "value" : "macOS і Rectangle заважають одне одному"
           }
         },
         "vi" : {
@@ -9747,7 +10107,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Конфликт с системными настройками"
+            "value" : "Двойное нажатие уже используется в macOS"
           }
         },
         "sk" : {
@@ -9771,7 +10131,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Конфлікт із системним налаштуванням"
+            "value" : "Подвійне клацання вже використовується в macOS"
           }
         },
         "vi" : {
@@ -9944,7 +10304,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Копировать"
+            "value" : "Скопировать"
           }
         },
         "sk" : {
@@ -9968,7 +10328,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Копіювати"
+            "value" : "Скопіювати"
           }
         },
         "vi" : {
@@ -10046,6 +10406,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copyright © 2019-2026 Ryan Hanson. Todos os direitos reservados."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2019-2026 Ryan Hanson. Все права защищены."
           }
         },
         "tr" : {
@@ -10512,6 +10878,12 @@
             "value" : "Usando atualmente: "
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас выбран набор: "
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10521,7 +10893,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Використовується: "
+            "value" : "Зараз вибрано набір: "
           }
         },
         "zh-Hans" : {
@@ -10792,6 +11164,12 @@
             "value" : "Alternar posições nos quadrantes e tamanhos nas laterais"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Менять угол или размер"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10801,7 +11179,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "перемикати положення для чвертей, розміри для половин"
+            "value" : "Змінювати кут або розмір"
           }
         },
         "vi" : {
@@ -10943,8 +11321,8 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "переключаться между ½, ⅔ и ⅓ для половин"
+            "state" : "translated",
+            "value" : "Менять размер окна"
           }
         },
         "sk" : {
@@ -10968,7 +11346,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "перемикати ½, ⅔ і ⅓ при діях з половинами"
+            "value" : "Змінювати розмір вікна"
           }
         },
         "vi" : {
@@ -11041,6 +11419,12 @@
             "value" : "Alternar janelas empilhadas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следующее окно в стопке"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11050,7 +11434,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перемикати вікна в стосі"
+            "value" : "Наступне вікно в стосі"
           }
         },
         "zh-Hans" : {
@@ -11111,6 +11495,12 @@
             "value" : "Alternar janelas empilhadas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следующее окно в стопке"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11120,7 +11510,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перемикати вікна в стосі"
+            "value" : "Наступне вікно в стосі"
           }
         },
         "zh-Hans" : {
@@ -11181,6 +11571,12 @@
             "value" : "Alternar janelas empilhadas (ordem inversa)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Предыдущее окно в стопке"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11190,7 +11586,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перемикати вікна в стосі у зворотному порядку"
+            "value" : "Попереднє вікно в стосі"
           }
         },
         "zh-Hans" : {
@@ -11251,6 +11647,12 @@
             "value" : "Alternar janelas empilhadas (ordem inversa)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Предыдущее окно в стопке"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11260,7 +11662,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перемикати вікна в стосі у зворотному порядку"
+            "value" : "Попереднє вікно в стосі"
           }
         },
         "zh-Hans" : {
@@ -11420,8 +11822,8 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "переключаться между дисплеями"
+            "state" : "translated",
+            "value" : "То же место на другом дисплее"
           }
         },
         "sk" : {
@@ -11444,8 +11846,8 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "циклічно перебирати екрани"
+            "state" : "translated",
+            "value" : "Те саме місце на іншому дисплеї"
           }
         },
         "vi" : {
@@ -11518,6 +11920,12 @@
             "value" : "Atalhos cíclicos de canto expandem"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если окно в углу, менять"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11527,7 +11935,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Повторні дії для кутів розширюють вікно"
+            "value" : "Якщо вікно в куті, змінювати"
           }
         },
         "zh-Hans" : {
@@ -11592,6 +12000,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escuro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Темное"
           }
         },
         "tr" : {
@@ -11751,7 +12165,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Горячие клавиши по-умолчанию"
+            "value" : "Какой набор сочетаний клавиш вернуть?"
           }
         },
         "sk" : {
@@ -11775,7 +12189,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Типові комбінації клавіш"
+            "value" : "Який набір клавіатурних скорочень повернути?"
           }
         },
         "vi" : {
@@ -12052,6 +12466,12 @@
             "value" : "Redimensionamento direto"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прямое изменение размера"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12222,7 +12642,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отключить быстрое перетаскивание в Mission Control"
+            "value" : "Выключить быстрое перетягивание в Mission Control"
           }
         },
         "sk" : {
@@ -12338,6 +12758,12 @@
             "value" : "Desativar no macOS"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключить в macOS"
+          }
+        },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12439,6 +12865,12 @@
             "value" : "Desativar no Rectangle"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключить в Rectangle"
+          }
+        },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12538,6 +12970,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ignorar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрыть"
           }
         },
         "sk" : {
@@ -12944,8 +13382,8 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ничего не делать"
+            "state" : "translated",
+            "value" : "Ничего не делать"
           }
         },
         "sk" : {
@@ -12968,8 +13406,8 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "не робити нічого"
+            "state" : "translated",
+            "value" : "Нічого не робити"
           }
         },
         "vi" : {
@@ -13147,7 +13585,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дважды щелкните по заголовку окна, чтобы увеличить/уменьшить его размер"
+            "value" : "Двойное нажатие на строку заголовка разворачивает окно, а повторное возвращает предыдущий размер"
           }
         },
         "sk" : {
@@ -13171,7 +13609,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подвійне клацання по заголовку вікна максимізує/відновлює"
+            "value" : "Подвійне клацання на заголовку розгортає вікно, а повторне повертає попередній розмір"
           }
         },
         "vi" : {
@@ -13281,6 +13719,12 @@
             "value" : "A organização lado a lado ao arrastar para a borda da tela está ativada no Rectangle e no macOS."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оба раскладывают окна, когда Вы перетягиваете их к краю экрана. Оставьте что-то одно."
+          }
+        },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13296,7 +13740,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкладання вікон перетягуванням до краю екрана увімкнено і в Rectangle, і в macOS."
+            "value" : "Обидва розкладають вікна, коли ви перетягуєте їх до краю екрана. Залиште щось одне."
           }
         },
         "vi" : {
@@ -13463,7 +13907,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Редактировать"
+            "value" : "Правка"
           }
         },
         "sk" : {
@@ -13487,7 +13931,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Редагувати"
+            "value" : "Редагування"
           }
         },
         "vi" : {
@@ -13573,6 +14017,12 @@
             "value" : "Oitavos"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/8 экрана"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13582,7 +14032,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Восьмі"
+            "value" : "1/8 екрана"
           }
         },
         "vi" : {
@@ -13766,7 +14216,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Проверьте файл Rectangle.app."
+            "value" : "Включите Rectangle.app в списке"
           }
         },
         "sk" : {
@@ -13790,7 +14240,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Увімкнути Rectangle.app"
+            "value" : "Увімкніть Rectangle.app у списку"
           }
         },
         "vi" : {
@@ -13968,7 +14418,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Включить режим Todo приложения"
+            "value" : "Включить режим списка дел"
           }
         },
         "sk" : {
@@ -13992,7 +14442,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Увімкнути режим Завдань"
+            "value" : "Увімкнути режим списку справ"
           }
         },
         "vi" : {
@@ -14237,7 +14687,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перейти до повноекранного режиму"
+            "value" : "Увійти до повноекранного режиму"
           }
         },
         "vi" : {
@@ -14397,8 +14847,8 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Экспорт"
+            "state" : "translated",
+            "value" : "Экспортировать настройки"
           }
         },
         "sk" : {
@@ -14421,8 +14871,8 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Експортувати"
+            "state" : "translated",
+            "value" : "Експортувати параметри"
           }
         },
         "vi" : {
@@ -14487,6 +14937,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atalhos extras"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дополнительные"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додаткові"
           }
         },
         "tr" : {
@@ -14569,7 +15031,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дополнительные горячие клавиши"
+            "value" : "Дополнительные сочетания клавиш"
           }
         },
         "tr" : {
@@ -14581,7 +15043,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Додаткові комбінації клавіш"
+            "value" : "Додаткові клавіатурні скорочення"
           }
         },
         "vi" : {
@@ -14664,7 +15126,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "⋯"
+            "value" : "Дополнительно"
           }
         },
         "tr" : {
@@ -14749,6 +15211,12 @@
             "value" : "Quinto oitavo vertical"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Столбец 5 из 8"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14758,7 +15226,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "П'ята вертикальна восьма"
+            "value" : "Стовпець 5 з 8"
           }
         },
         "zh-Hans" : {
@@ -14819,6 +15287,12 @@
             "value" : "Quinto sexto vertical"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Столбец 5 из 6"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14828,7 +15302,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "П'ята вертикальна шоста"
+            "value" : "Стовпець 5 з 6"
           }
         },
         "zh-Hans" : {
@@ -15574,7 +16048,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Найти дальше"
+            "value" : "Найти далее"
           }
         },
         "sk" : {
@@ -15771,7 +16245,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Найти предыдущий"
+            "value" : "Найти ранее"
           }
         },
         "sk" : {
@@ -16862,6 +17336,12 @@
             "value" : "Primeiro oitavo vertical"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Столбец 1 из 8"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16871,7 +17351,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перша вертикальна восьма"
+            "value" : "Стовпець 1 з 8"
           }
         },
         "zh-Hans" : {
@@ -16932,6 +17412,12 @@
             "value" : "Primeiro sexto vertical"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Столбец 1 из 6"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16941,7 +17427,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перша вертикальна шоста"
+            "value" : "Стовпець 1 з 6"
           }
         },
         "zh-Hans" : {
@@ -17024,6 +17510,12 @@
             "value" : "Seguir o sistema"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как в системе"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17094,6 +17586,12 @@
             "value" : "Vale para a lista de janelas e para os atalhos de alternância. Quando desativado, janelas empilhadas na mesma posição superior esquerda contam independentemente do tamanho"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Касается списка окон и переключения клавишами. Если выключено, в стопку попадут окна любого размера, у которых совпадает левый верхний угол."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17103,7 +17601,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для списку вікон і комбінацій перемикання. Якщо вимкнено, у стос потрапляють усі вікна з тим самим верхнім лівим кутом, незалежно від розміру"
+            "value" : "Стосується списку вікон і перемикання клавішами. Якщо вимкнено, у стос потраплять вікна будь-якого розміру з тим самим верхнім лівим кутом."
           }
         },
         "zh-Hans" : {
@@ -17170,6 +17668,12 @@
             "value" : "Quarto oitavo vertical"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Столбец 4 из 8"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17179,7 +17683,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Четверта вертикальна восьма"
+            "value" : "Стовпець 4 з 8"
           }
         },
         "zh-Hans" : {
@@ -17240,6 +17744,12 @@
             "value" : "Quarto sexto vertical"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Столбец 4 из 6"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17249,7 +17759,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Четверта вертикальна шоста"
+            "value" : "Стовпець 4 з 6"
           }
         },
         "zh-Hans" : {
@@ -17612,7 +18122,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Четверти-колонны"
+            "value" : "Столбцы по 1/4"
           }
         },
         "sk" : {
@@ -17636,7 +18146,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Четвертини стовпців"
+            "value" : "Стовпці по 1/4"
           }
         },
         "vi" : {
@@ -17808,7 +18318,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Промежутки между окнами"
+            "value" : "Поля вокруг окон"
           }
         },
         "sk" : {
@@ -17832,7 +18342,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відступи між вікнами"
+            "value" : "Поля навколо вікон"
           }
         },
         "vi" : {
@@ -18005,7 +18515,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Настройки"
+            "value" : "Основные"
           }
         },
         "sk" : {
@@ -18202,7 +18712,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перейдите в Системные настройки → Защита и безопасность → Конфиденциальность → Универсальный доступ"
+            "value" : "Откройте Системные настройки → Защита и безопасность → Конфиденциальность → Универсальный доступ"
           }
         },
         "sk" : {
@@ -18226,7 +18736,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перейдіть до Налаштування системи → Безпека та конфіденційність → Конфіденційність → Доступність"
+            "value" : "Відкрийте Системні параметри → Безпека та приватність → Приватність → Доступність"
           }
         },
         "vi" : {
@@ -18398,7 +18908,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перейдите в Системные настройки → Конфиденциальность и безопасность → Конфиденциальность → Универсальный доступ"
+            "value" : "Откройте Системные настройки → Конфиденциальность и безопасность → Универсальный доступ"
           }
         },
         "sk" : {
@@ -18422,7 +18932,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перейти до Налаштування системи → Конфіденційність та безпека → Доступність"
+            "value" : "Відкрийте Системні параметри → Приватність і безпека → Доступність"
           }
         },
         "vi" : {
@@ -18501,6 +19011,12 @@
             "value" : "Acesse Ajustes do Sistema → Privacidade e Segurança → Controle de Dispositivos e Acesso a Dados"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Откройте Системные настройки → Конфиденциальность и безопасность → Управление устройством и доступ к данным"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18510,7 +19026,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перейдіть до Системні параметри → Конфіденційність і безпека → Керування пристроями й доступ до даних"
+            "value" : "Відкрийте Системні параметри → Приватність і безпека → Керування пристроями й доступ до даних"
           }
         },
         "zh-Hans" : {
@@ -18577,6 +19093,12 @@
             "value" : "Botão verde da janela maximiza em vez de entrar em tela cheia"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зеленая кнопка разворачивает окно, а не включает полноэкранный режим"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18586,7 +19108,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Зелена кнопка вікна максимізує замість повноекранного режиму"
+            "value" : "Зелена кнопка розгортає вікно, а не вмикає повноекранний режим"
           }
         },
         "zh-Hans" : {
@@ -18658,6 +19180,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Posições da grade"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Позиции в сетке"
           }
         },
         "tr" : {
@@ -18741,6 +19269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ações de metade preservam o tamanho da janela no outro eixo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Действия с половинами сохраняют размер окна по другой оси"
           }
         },
         "tr" : {
@@ -18834,7 +19368,7 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Тактильный отклик"
           }
         },
@@ -18853,7 +19387,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Тактильний відгук"
+            "value" : "Вібровідгук"
           }
         },
         "vi" : {
@@ -19020,7 +19554,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Помощь"
+            "value" : "Справка"
           }
         },
         "sk" : {
@@ -19216,7 +19750,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скрыть значок из строки меню"
+            "value" : "Не показывать в строке меню"
           }
         },
         "sk" : {
@@ -19240,7 +19774,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Приховати піктограму у рядку меню"
+            "value" : "Не показувати на смузі меню"
           }
         },
         "vi" : {
@@ -19413,7 +19947,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скрыть другое"
+            "value" : "Скрыть остальные"
           }
         },
         "sk" : {
@@ -19437,7 +19971,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сховати інші"
+            "value" : "Сховати решту"
           }
         },
         "vi" : {
@@ -19713,6 +20247,12 @@
             "value" : "Mantenha qualquer tecla modificadora pressionada ou use o menu Janela para ter o comportamento padrão do macOS"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы кнопка работала как обычно в macOS, удерживайте ⌘, ⌥, ⌃ или ⇧. Или выберите нужную команду в меню «Окно»."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19722,7 +20262,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Утримуйте будь-яку клавішу-модифікатор або скористайтеся меню «Вікно» для стандартної поведінки macOS"
+            "value" : "Щоб кнопка працювала як звичайно в macOS, утримуйте ⌘, ⌥, ⌃ або ⇧. Або виберіть потрібну команду в меню «Вікно»."
           }
         },
         "zh-Hans" : {
@@ -19795,6 +20335,12 @@
             "value" : "Horizontal (E/D, %)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Левая половина (%)"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19804,7 +20350,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "По горизонталі (Л/П, %)"
+            "value" : "Ліва половина (%)"
           }
         },
         "vi" : {
@@ -19877,6 +20423,12 @@
             "value" : "horizontalmente"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ширину"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19886,7 +20438,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "по горизонталі"
+            "value" : "ширину"
           }
         },
         "zh-Hans" : {
@@ -19947,6 +20499,12 @@
             "value" : "Horizontalmente"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Горизонтально"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19956,7 +20514,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "По горизонталі"
+            "value" : "Горизонтально"
           }
         },
         "zh-Hans" : {
@@ -20023,6 +20581,12 @@
             "value" : "Posicione o cursor perto do canto superior esquerdo de uma janela para mostrar a lista"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наведите курсор на левый верхний угол окна, чтобы увидеть список"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20032,7 +20596,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Наведіть курсор біля верхнього лівого кута вікна, щоб показати список"
+            "value" : "Наведіть курсор на верхній лівий кут вікна, щоб побачити список"
           }
         },
         "zh-Hans" : {
@@ -20365,7 +20929,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Если область слишком мала, последние приложения будут скрыты"
+            "value" : "Если места мало, недавние приложения не будут видны"
           }
         },
         "sk" : {
@@ -20389,7 +20953,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Якщо область занадто мала, останні застосунки будуть приховані"
+            "value" : "Якщо місця мало, недавніх програм не буде видно"
           }
         },
         "vi" : {
@@ -20747,7 +21311,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "При повторе перемещения или изменения размеров до трети или половины окна оно будет перемещено на следующий экран вместо изменения размеров."
+            "value" : "При повторе перемещения или изменения размеров до трети или половины окна оно будет перемещено на следующий дисплей вместо изменения размеров."
           }
         },
         "sk" : {
@@ -20937,7 +21501,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Игнорировать frontmost.app"
+            "value" : "Выключить для frontmost.app"
           }
         },
         "sk" : {
@@ -20961,7 +21525,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ігнорувати frontmost.app"
+            "value" : "Вимкнути для frontmost.app"
           }
         },
         "vi" : {
@@ -21121,8 +21685,8 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Импорт"
+            "state" : "translated",
+            "value" : "Импортировать настройки"
           }
         },
         "sk" : {
@@ -21145,8 +21709,8 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Імпортувати"
+            "state" : "translated",
+            "value" : "Імпортувати параметри"
           }
         },
         "vi" : {
@@ -21237,6 +21801,12 @@
             "value" : "No menu do Rectangle, ative o Modo Tarefas."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В меню Rectangle выберите «Включить режим списка дел»."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21246,7 +21816,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "У меню Rectangle увімкніть режим Завдань."
+            "value" : "У меню Rectangle виберіть «Увімкнути режим списку справ»."
           }
         },
         "zh-Hans" : {
@@ -21313,6 +21883,12 @@
             "value" : "No menu do Rectangle, selecione\n\"Usar [app] como app de tarefas\""
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В меню Rectangle выберите\n«Использовать [Приложение] как список дел»"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21322,7 +21898,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "У меню Rectangle виберіть\n«Використовувати [Застосунок] як застосунок Завдань»"
+            "value" : "У меню Rectangle виберіть\n«Використовувати [Програма] як список справ»"
           }
         },
         "zh-Hans" : {
@@ -21549,7 +22125,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перейти до виділеного"
+            "value" : "Перейти до вибраного"
           }
         },
         "vi" : {
@@ -21720,8 +22296,8 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Держать выбранное приложение постоянно видимым в правой части основного экрана"
+            "state" : "translated",
+            "value" : "Выбранное приложение всегда на виду сбоку экрана, а остальные окна располагаются рядом"
           }
         },
         "sk" : {
@@ -21744,8 +22320,8 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Залишати обраний застосунок завжди видимим на правому боці головного екрану"
+            "state" : "translated",
+            "value" : "Вибрана програма завжди на видноті збоку екрана, а решта вікон розміщуються поруч"
           }
         },
         "vi" : {
@@ -21812,6 +22388,12 @@
             "value" : "Atalhos de teclado sempre atuam na janela em foco"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сочетания клавиш всегда действуют на активное окно"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21821,7 +22403,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Комбінації клавіш завжди діють на активне вікно"
+            "value" : "Клавіатурні скорочення завжди діють на активне вікно"
           }
         },
         "zh-Hans" : {
@@ -21882,6 +22464,12 @@
             "value" : "Áreas de encaixe (paisagem)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Края и углы горизонтального дисплея"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21891,7 +22479,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Зони прив'язки для горизонтального екрана"
+            "value" : "Краї та кути горизонтального дисплея"
           }
         },
         "zh-Hans" : {
@@ -21979,7 +22567,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Більша ширина"
+            "value" : "Збільшити ширину"
           }
         },
         "vi" : {
@@ -22842,6 +23430,12 @@
             "value" : "Último oitavo vertical"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Столбец 8 из 8"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22851,7 +23445,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Остання вертикальна восьма"
+            "value" : "Стовпець 8 з 8"
           }
         },
         "zh-Hans" : {
@@ -22912,6 +23506,12 @@
             "value" : "Último sexto vertical"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Столбец 6 из 6"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22921,7 +23521,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Остання вертикальна шоста"
+            "value" : "Стовпець 6 з 6"
           }
         },
         "zh-Hans" : {
@@ -23081,7 +23681,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запуск при входе в систему"
+            "value" : "Открывать при входе в систему"
           }
         },
         "sk" : {
@@ -23105,7 +23705,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запускати при вході в систему"
+            "value" : "Відкривати під час входу в систему"
           }
         },
         "vi" : {
@@ -23331,7 +23931,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Слева"
+            "value" : "Левая половина"
           }
         },
         "sk" : {
@@ -23355,7 +23955,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ліворуч"
+            "value" : "Ліва половина"
           }
         },
         "vi" : {
@@ -23433,6 +24033,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Metade esquerda seguida de metade superior move a janela para o quarto superior esquerdo; a ação da borda oposta a expande de volta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Левая половина, а затем верхняя: окно займет левую верхнюю четверть. Команда для противоположного края растянет его обратно."
           }
         },
         "tr" : {
@@ -23604,7 +24210,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Левая или правая половина"
+            "value" : "Слева или справа"
           }
         },
         "sk" : {
@@ -23628,7 +24234,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ліва або права половина"
+            "value" : "Зліва або справа"
           }
         },
         "vi" : {
@@ -23800,8 +24406,8 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Левая половина, верхняя/нижняя половина возле углов"
+            "state" : "translated",
+            "value" : "Половины экрана"
           }
         },
         "sk" : {
@@ -23824,8 +24430,8 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ліва половина, верхня/нижня половина близько кутів"
+            "state" : "translated",
+            "value" : "Половини екрана"
           }
         },
         "vi" : {
@@ -23904,6 +24510,12 @@
             "value" : "Claro"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Светлое"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23942,6 +24554,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Liquid Glass para la huella de ventana desenfocada"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar Liquid Glass na pré-visualização desfocada"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liquid Glass вместо обычного размытия"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liquid Glass замість звичайного розмиття"
           }
         },
         "tr" : {
@@ -24008,6 +24638,12 @@
             "value" : "1/16 meio-inferior centro-esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 в 3-м ряду левее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24017,7 +24653,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня середня центрально-ліва шістнадцята частина"
+            "value" : "1/16 у 3-му ряду лівіше центру"
           }
         },
         "zh-Hans" : {
@@ -24084,6 +24720,12 @@
             "value" : "1/16 meio-inferior centro-direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 в 3-м ряду правее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24093,7 +24735,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня середня центрально-права шістнадцята частина"
+            "value" : "1/16 у 3-му ряду правіше центру"
           }
         },
         "zh-Hans" : {
@@ -24160,6 +24802,12 @@
             "value" : "1/16 meio-inferior esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 в 3-м ряду слева"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24169,7 +24817,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня середня ліва шістнадцята частина"
+            "value" : "1/16 у 3-му ряду зліва"
           }
         },
         "zh-Hans" : {
@@ -24236,6 +24884,12 @@
             "value" : "1/16 meio-inferior direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 в 3-м ряду справа"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24245,7 +24899,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нижня середня права шістнадцята частина"
+            "value" : "1/16 у 3-му ряду справа"
           }
         },
         "zh-Hans" : {
@@ -24614,7 +25268,7 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Увеличить"
           }
         },
@@ -24638,7 +25292,7 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Збільшити"
           }
         },
@@ -24811,7 +25465,7 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Уменьшить"
           }
         },
@@ -24835,7 +25489,7 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Зменшити"
           }
         },
@@ -25014,7 +25668,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Максимизировать"
+            "value" : "Развернуть"
           }
         },
         "sk" : {
@@ -25038,7 +25692,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Максимізувати"
+            "value" : "Розгорнути"
           }
         },
         "vi" : {
@@ -25216,7 +25870,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Максимизировать высоту"
+            "value" : "Развернуть по высоте"
           }
         },
         "sk" : {
@@ -25240,7 +25894,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Максимізувати висоту"
+            "value" : "Розгорнути по висоті"
           }
         },
         "vi" : {
@@ -25319,6 +25973,12 @@
             "value" : "Ajustes de maximização"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Развернутые окна"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25328,7 +25988,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Налаштування максимізації"
+            "value" : "Розгорнуті вікна"
           }
         },
         "zh-Hans" : {
@@ -25395,6 +26055,12 @@
             "value" : "Máximo de janelas por coluna"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Окон в столбце, не больше"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25404,7 +26070,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Максимум вікон у стовпці"
+            "value" : "Вікон у стовпці, не більше"
           }
         },
         "zh-Hans" : {
@@ -25471,6 +26137,12 @@
             "value" : "Máximo de janelas por linha"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Окон в ряду, не больше"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25480,7 +26152,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Максимум вікон у рядку"
+            "value" : "Вікон у ряду, не більше"
           }
         },
         "zh-Hans" : {
@@ -25534,6 +26206,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Botão do meio"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Средняя кнопка"
           }
         },
         "tr" : {
@@ -25612,6 +26290,12 @@
             "value" : "1/12 central centro-esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/12 посередине левее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25621,7 +26305,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Середня центрально-ліва дванадцята частина"
+            "value" : "1/12 посередині лівіше центру"
           }
         },
         "zh-Hans" : {
@@ -25688,6 +26372,12 @@
             "value" : "1/9 central"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/9 в центре"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25697,7 +26387,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Середня центральна дев'ята частина"
+            "value" : "1/9 у центрі"
           }
         },
         "zh-Hans" : {
@@ -25764,6 +26454,12 @@
             "value" : "1/12 central centro-direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/12 посередине правее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25773,7 +26469,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Середня центрально-права дванадцята частина"
+            "value" : "1/12 посередині правіше центру"
           }
         },
         "zh-Hans" : {
@@ -25840,6 +26536,12 @@
             "value" : "1/9 central esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/9 посередине слева"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25849,7 +26551,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Середня ліва дев'ята частина"
+            "value" : "1/9 посередині зліва"
           }
         },
         "zh-Hans" : {
@@ -25916,6 +26618,12 @@
             "value" : "1/12 central esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/12 посередине слева"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25925,7 +26633,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Середня ліва дванадцята частина"
+            "value" : "1/12 посередині зліва"
           }
         },
         "zh-Hans" : {
@@ -25992,6 +26700,12 @@
             "value" : "1/9 central direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/9 посередине справа"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26001,7 +26715,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Середня права дев'ята частина"
+            "value" : "1/9 посередині справа"
           }
         },
         "zh-Hans" : {
@@ -26068,6 +26782,12 @@
             "value" : "1/12 central direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/12 посередине справа"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26077,7 +26797,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Середня права дванадцята частина"
+            "value" : "1/12 посередині справа"
           }
         },
         "zh-Hans" : {
@@ -26148,6 +26868,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terço do meio"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Средняя треть"
           }
         },
         "tr" : {
@@ -26332,7 +27058,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Минимизировать"
+            "value" : "Убрать в Dock"
           }
         },
         "sk" : {
@@ -26452,6 +27178,12 @@
             "value" : "Tamanho mínimo da janela atingido"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это окно нельзя сделать меньше"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26461,7 +27193,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Досягнуто мінімального розміру вікна"
+            "value" : "Це вікно не можна зробити меншим"
           }
         },
         "zh-Hans" : {
@@ -26516,6 +27248,12 @@
             "value" : "Atalhos de botão do mouse atuam na janela sob o ponteiro"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кнопки мыши действуют на окно под курсором"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26525,7 +27263,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Комбінації з кнопками миші діють на вікно під курсором"
+            "value" : "Кнопки мишки діють на вікно під курсором"
           }
         },
         "zh-Hans" : {
@@ -26685,7 +27423,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перемещать курсор вместе с окном между экранами"
+            "value" : "Если окно ушло на другой дисплей, перемещать туда и курсор"
           }
         },
         "sk" : {
@@ -26709,7 +27447,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Переміщати курсор разом з вікном між екранами"
+            "value" : "Якщо вікно перейшло на інший дисплей, переміщати туди й курсор"
           }
         },
         "vi" : {
@@ -26881,7 +27619,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вниз"
+            "value" : "К нижнему краю"
           }
         },
         "sk" : {
@@ -26905,7 +27643,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перемістити вниз"
+            "value" : "До нижнього краю"
           }
         },
         "vi" : {
@@ -27077,7 +27815,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Налево"
+            "value" : "К левому краю"
           }
         },
         "sk" : {
@@ -27101,7 +27839,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перемістити ліворуч"
+            "value" : "До лівого краю"
           }
         },
         "vi" : {
@@ -27273,7 +28011,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Направо"
+            "value" : "К правому краю"
           }
         },
         "sk" : {
@@ -27297,7 +28035,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перемістити праворуч"
+            "value" : "До правого краю"
           }
         },
         "vi" : {
@@ -27469,8 +28207,8 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "перейти к соседнему дисплею для боковых действий"
+            "state" : "translated",
+            "value" : "Двигать на соседний дисплей"
           }
         },
         "sk" : {
@@ -27493,8 +28231,8 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "перемістити на сусідній екран при діях з половинами"
+            "state" : "translated",
+            "value" : "Рухати на сусідній дисплей"
           }
         },
         "vi" : {
@@ -27666,8 +28404,8 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "перейти к соседнему дисплею для боковых действий и переключать размер у последнего края"
+            "state" : "translated",
+            "value" : "Менять дисплей, потом размер"
           }
         },
         "sk" : {
@@ -27690,8 +28428,8 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "перемістити на сусідній екран при діях з половинами та циклічно змінювати розмір біля останнього краю"
+            "state" : "translated",
+            "value" : "Змінювати дисплей, потім розмір"
           }
         },
         "vi" : {
@@ -27869,7 +28607,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В центр"
+            "value" : "Поместить в центре"
           }
         },
         "sk" : {
@@ -27893,7 +28631,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Центр"
+            "value" : "По центру"
           }
         },
         "vi" : {
@@ -28256,7 +28994,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вверх"
+            "value" : "К верхнему краю"
           }
         },
         "sk" : {
@@ -28280,7 +29018,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перемістити вгору"
+            "value" : "До верхнього краю"
           }
         },
         "vi" : {
@@ -28321,6 +29059,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "カーソルがあるディスプレイにウインドウを移動"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover a janela para a tela onde está o cursor"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перемещать окно на дисплей с курсором"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переміщати вікно на дисплей з курсором"
           }
         },
         "tr" : {
@@ -28689,7 +29445,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Следующий экран"
+            "value" : "Следующий дисплей"
           }
         },
         "sk" : {
@@ -28713,7 +29469,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Наступний екран"
+            "value" : "Наступний дисплей"
           }
         },
         "vi" : {
@@ -28799,6 +29555,12 @@
             "value" : "Nonos"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/9 экрана"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28808,7 +29570,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дев'яті"
+            "value" : "1/9 екрана"
           }
         },
         "vi" : {
@@ -28888,6 +29650,12 @@
             "value" : "Nonos (3×3)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Девятые (3×3)"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28897,7 +29665,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дев'яті (3×3)"
+            "value" : "Девʼяті (3×3)"
           }
         },
         "vi" : {
@@ -28956,6 +29724,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nonos (3x3)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/9 экрана, сетка 3x3"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/9 екрана, сітка 3x3"
           }
         },
         "tr" : {
@@ -29128,7 +29908,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не авторизован для управления компьютером"
+            "value" : "Нет доступа к управлению окнами"
           }
         },
         "sk" : {
@@ -29152,7 +29932,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не авторизовано для керування вашим комп’ютером"
+            "value" : "Немає доступу до керування вікнами"
           }
         },
         "vi" : {
@@ -29249,6 +30029,12 @@
             "value" : "Deslocar a posição da janela quando houver sobreposição"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сдвигать окно, если оно полностью закрывает другое"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29258,7 +30044,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Зміщувати вікно, якщо воно перекриває інше"
+            "value" : "Зсувати вікно, якщо воно повністю закриває інше"
           }
         },
         "zh-Hans" : {
@@ -29319,6 +30105,12 @@
             "value" : "Empilhar apenas janelas do mesmo tamanho"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Объединять в стопку только окна одинакового размера"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29328,7 +30120,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Об'єднувати в стос лише вікна однакового розміру"
+            "value" : "Обʼєднувати в стос лише вікна однакового розміру"
           }
         },
         "zh-Hans" : {
@@ -29489,7 +30281,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Открыть Cистемные настройки"
+            "value" : "Открыть Системные настройки"
           }
         },
         "sk" : {
@@ -29513,7 +30305,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відкрити Налаштування системи"
+            "value" : "Відкрити Системні параметри"
           }
         },
         "vi" : {
@@ -29709,7 +30501,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відкрити Налаштування системи"
+            "value" : "Відкрити Системні параметри"
           }
         },
         "vi" : {
@@ -30269,7 +31061,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вставка"
+            "value" : "Вставить"
           }
         },
         "sk" : {
@@ -30466,7 +31258,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вставить и соотнести стили"
+            "value" : "Вставить и согласовать стиль"
           }
         },
         "sk" : {
@@ -30490,7 +31282,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вставити зі збереженням стилю"
+            "value" : "Вставити і допасувати стиль"
           }
         },
         "vi" : {
@@ -30668,7 +31460,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пожалуйста, выберите горячие клавиши и поведение по умолчанию"
+            "value" : "Выберите набор сочетаний клавиш"
           }
         },
         "sk" : {
@@ -30692,7 +31484,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Будь ласка, виберіть ваші типові комбінації клавіш та поведінку"
+            "value" : "Виберіть набір клавіатурних скорочень"
           }
         },
         "vi" : {
@@ -30771,6 +31563,12 @@
             "value" : "Áreas de encaixe (retrato)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Края и углы вертикального дисплея"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30780,7 +31578,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Зони прив'язки для вертикального екрана"
+            "value" : "Краї та кути вертикального дисплея"
           }
         },
         "zh-Hans" : {
@@ -30965,7 +31763,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Налаштування…"
+            "value" : "Параметри…"
           }
         },
         "vi" : {
@@ -31044,6 +31842,12 @@
             "value" : "Manter a janela maximizada ao mover entre telas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Развернутое окно остается развернутым и на другом дисплее"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31053,7 +31857,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Зберігати максимізацію при переміщенні між екранами"
+            "value" : "Розгорнуте вікно залишається розгорнутим і на іншому дисплеї"
           }
         },
         "zh-Hans" : {
@@ -31120,6 +31924,12 @@
             "value" : "Preservar o tamanho no outro eixo nas ações de metade, como no Windows"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как в Windows: левая половина, а затем верхняя дают четверть экрана"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31129,7 +31939,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Зберігати розмір по іншій осі для дій з половинами, як у Windows"
+            "value" : "Як у Windows: ліва половина, а потім верхня дають чверть екрана"
           }
         },
         "zh-Hans" : {
@@ -31203,6 +32013,12 @@
             "value" : "Pressione o atalho repetidamente para percorrer todas as posições da grade."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажимайте сочетание клавиш повторно, чтобы перебрать все позиции в сетке."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31212,7 +32028,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Натискайте комбінацію клавіш повторно, щоб перебрати всі положення в сітці."
+            "value" : "Натискайте клавіатурне скорочення повторно, щоб перебрати всі положення в сітці."
           }
         },
         "vi" : {
@@ -31281,6 +32097,12 @@
             "value" : "Impedir que o Mission Control seja ativado ao arrastar"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не открывать Mission Control при перетягивании окна вверх"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31290,7 +32112,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не запускати Mission Control під час перетягування"
+            "value" : "Не відкривати Mission Control під час перетягування вікна вгору"
           }
         },
         "zh-Hans" : {
@@ -31450,7 +32272,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Предыдущий экран"
+            "value" : "Предыдущий дисплей"
           }
         },
         "sk" : {
@@ -31474,7 +32296,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Попередній екран"
+            "value" : "Попередній дисплей"
           }
         },
         "vi" : {
@@ -31554,6 +32376,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "px"
+          }
+        },
+        "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "px"
@@ -31735,7 +32563,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выход из Rectangle"
+            "value" : "Завершить Rectangle"
           }
         },
         "sk" : {
@@ -31759,7 +32587,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вийти з Rectangle"
+            "value" : "Завершити Rectangle"
           }
         },
         "vi" : {
@@ -31850,6 +32678,12 @@
             "value" : "Área de apps recentes"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Место для недавних приложений"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31859,7 +32693,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Область недавніх застосунків"
+            "value" : "Місце для недавніх програм"
           }
         },
         "zh-Hans" : {
@@ -32019,7 +32853,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Рекомендуемые"
+            "value" : "Рекомендуемый"
           }
         },
         "sk" : {
@@ -32043,7 +32877,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Рекомендовано"
+            "value" : "Рекомендований"
           }
         },
         "vi" : {
@@ -32413,7 +33247,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rectangle Справка"
+            "value" : "Справка Rectangle"
           }
         },
         "sk" : {
@@ -32437,7 +33271,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Довідка по Rectangle"
+            "value" : "Довідка Rectangle"
           }
         },
         "vi" : {
@@ -32622,7 +33456,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rectangle необходимо ваше разрешение для управления положением окон"
+            "value" : "Rectangle нужно Ваше разрешение, чтобы перемещать окна и менять их размер"
           }
         },
         "sk" : {
@@ -32646,7 +33480,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rectangle потребує вашого дозволу для керування позиціями ваших вікон."
+            "value" : "Rectangle потрібен ваш дозвіл, щоб переміщати вікна та змінювати їхній розмір"
           }
         },
         "vi" : {
@@ -32855,7 +33689,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Налаштування Rectangle"
+            "value" : "Параметри Rectangle"
           }
         },
         "vi" : {
@@ -33224,7 +34058,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Обновить положение Todo окна"
+            "value" : "Освободить место для списка дел"
           }
         },
         "sk" : {
@@ -33248,7 +34082,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Переформатувати вікна Завдань"
+            "value" : "Звільнити місце для списку справ"
           }
         },
         "vi" : {
@@ -33328,6 +34162,12 @@
             "value" : "Remover espaçamento na borda superior da tela"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без поля у верхнего края экрана"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33337,7 +34177,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Прибрати відступ біля верхнього краю екрана"
+            "value" : "Без поля біля верхнього краю екрана"
           }
         },
         "zh-Hans" : {
@@ -33497,7 +34337,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Разрешить любое сочетание клавиш"
+            "value" : "Разрешить любые сочетания клавиш, даже занятые macOS"
           }
         },
         "sk" : {
@@ -33521,7 +34361,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Видалити обмеження комбінацій клавіш"
+            "value" : "Дозволити будь-які клавіатурні скорочення, навіть зайняті macOS"
           }
         },
         "vi" : {
@@ -33600,6 +34440,12 @@
             "value" : "Remover espaçamento superior ao encaixar na borda superior"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без поля у верхнего края экрана"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33609,7 +34455,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Прибирати верхній відступ при прив'язці до верхнього краю"
+            "value" : "Без поля біля верхнього краю екрана"
           }
         },
         "zh-Hans" : {
@@ -33769,7 +34615,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Повторяющиеся команды"
+            "value" : "При повторном нажатии"
           }
         },
         "sk" : {
@@ -33793,7 +34639,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Повторювані команди"
+            "value" : "Повторне натискання"
           }
         },
         "vi" : {
@@ -33872,6 +34718,12 @@
             "value" : "Maximizar novamente restaura o tamanho e a posição anteriores"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторная команда «Развернуть» возвращает окну предыдущий размер и место"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33881,7 +34733,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Повторна максимізація відновлює попередній розмір і положення"
+            "value" : "Повторна команда «Розгорнути» повертає вікну попередній розмір і місце"
           }
         },
         "zh-Hans" : {
@@ -33966,6 +34818,12 @@
             "value" : "Redimensionar janelas adjacentes ao alternar atalhos laterais ou de canto"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вместе с окном менять размер соседних окон"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33975,7 +34833,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Змінювати розмір сусідніх вікон при перемиканні половин або кутів"
+            "value" : "Разом із вікном змінювати розмір сусідніх вікон"
           }
         },
         "zh-Hans" : {
@@ -34135,7 +34993,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Восстановить"
+            "value" : "К предыдущему размеру"
           }
         },
         "sk" : {
@@ -34159,7 +35017,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відновити"
+            "value" : "До попереднього розміру"
           }
         },
         "vi" : {
@@ -34331,7 +35189,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Восстановить горячие клавиши по умолчанию"
+            "value" : "Сбросить сочетания клавиш и действия у краев экрана"
           }
         },
         "sk" : {
@@ -34355,7 +35213,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відновити типові комбінації клавіш і зони прив’язки"
+            "value" : "Скинути скорочення та дії біля країв екрана"
           }
         },
         "vi" : {
@@ -34527,7 +35385,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Восстановить размер окна после снятия привязки"
+            "value" : "Если потом сдвинуть такое окно, оно снова станет прежнего размера"
           }
         },
         "sk" : {
@@ -34551,7 +35409,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відновлювати розмір вікна після відкріплення"
+            "value" : "Якщо потім зсунути таке вікно, воно знову матиме попередній розмір"
           }
         },
         "vi" : {
@@ -34919,8 +35777,8 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Правая половина, верхняя/нижняя половина возле углов"
+            "state" : "translated",
+            "value" : "Половины экрана"
           }
         },
         "sk" : {
@@ -34943,8 +35801,8 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Права половина, верхня/нижня половина близько кутів"
+            "state" : "translated",
+            "value" : "Половини екрана"
           }
         },
         "vi" : {
@@ -35438,6 +36296,12 @@
             "value" : "Segundo oitavo vertical"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Столбец 2 из 8"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35447,7 +36311,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Друга вертикальна восьма"
+            "value" : "Стовпець 2 з 8"
           }
         },
         "zh-Hans" : {
@@ -35508,6 +36372,12 @@
             "value" : "Segundo sexto vertical"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Столбец 2 из 6"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35517,7 +36387,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Друга вертикальна шоста"
+            "value" : "Стовпець 2 з 6"
           }
         },
         "zh-Hans" : {
@@ -35678,7 +36548,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите всё"
+            "value" : "Выбрать все"
           }
         },
         "sk" : {
@@ -35702,7 +36572,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виділити все"
+            "value" : "Вибрати все"
           }
         },
         "vi" : {
@@ -36096,7 +36966,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Налаштування…"
+            "value" : "Параметри…"
           }
         },
         "vi" : {
@@ -36175,6 +37045,12 @@
             "value" : "Sétimo oitavo vertical"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Столбец 7 из 8"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -36184,7 +37060,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сьома вертикальна восьма"
+            "value" : "Стовпець 7 з 8"
           }
         },
         "zh-Hans" : {
@@ -36345,7 +37221,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Горячие клавиши"
+            "value" : "Сочетания клавиш"
           }
         },
         "sk" : {
@@ -36369,7 +37245,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Комбінації клавіш"
+            "value" : "Клавіатурні скорочення"
           }
         },
         "vi" : {
@@ -36442,6 +37318,12 @@
             "value" : "Mostrar atalhos *extras* no menu"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать в меню команды из раздела *Дополнительные*"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -36451,7 +37333,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показувати *додаткові* комбінації клавіш у меню"
+            "value" : "Показувати в меню команди з розділу *Додаткові*"
           }
         },
         "zh-Hans" : {
@@ -36523,6 +37405,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar tamanhos adicionais no menu"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать дополнительные размеры в меню"
           }
         },
         "tr" : {
@@ -36701,7 +37589,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показать всё"
+            "value" : "Показать все"
           }
         },
         "sk" : {
@@ -36725,7 +37613,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показати все"
+            "value" : "Показати всі"
           }
         },
         "vi" : {
@@ -36804,6 +37692,12 @@
             "value" : "Mostrar lista de janelas empilhadas ao passar o cursor"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать список окон стопки при наведении курсора"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -36813,7 +37707,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показувати список вікон у стосі при наведенні"
+            "value" : "Показувати список вікон стосу при наведенні курсора"
           }
         },
         "zh-Hans" : {
@@ -36991,7 +37885,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показывать Todo режим в меню"
+            "value" : "Показывать режим списка дел в меню"
           }
         },
         "sk" : {
@@ -37015,7 +37909,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показувати режим Завдань в меню"
+            "value" : "Показувати режим списку справ у меню"
           }
         },
         "vi" : {
@@ -37086,6 +37980,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar aviso quando não for possível reduzir a janela o suficiente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Предупреждать, если окно нельзя уменьшить до нужного размера"
           }
         },
         "tr" : {
@@ -37170,6 +38070,12 @@
             "value" : "Proporção da divisão lateral"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как делить экран на половины"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37179,7 +38085,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Співвідношення поділу половин"
+            "value" : "Як ділити екран на половини"
           }
         },
         "vi" : {
@@ -37340,7 +38246,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Половинки"
+            "value" : "Половины"
           }
         },
         "sk" : {
@@ -37450,6 +38356,12 @@
             "value" : "Dezesseis avos"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 экрана"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37459,7 +38371,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Шістнадцяті"
+            "value" : "1/16 екрана"
           }
         },
         "vi" : {
@@ -37539,6 +38451,12 @@
             "value" : "Dezesseis avos (4×4)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шестнадцатые (4×4)"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37607,6 +38525,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dezesseis avos (4x4)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 экрана, сетка 4x4"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 екрана, сітка 4x4"
           }
         },
         "tr" : {
@@ -37679,6 +38609,12 @@
             "value" : "Sexto oitavo vertical"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Столбец 6 из 8"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37688,7 +38624,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Шоста вертикальна восьма"
+            "value" : "Стовпець 6 з 8"
           }
         },
         "zh-Hans" : {
@@ -37843,7 +38779,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Шестые"
+            "value" : "1/6 экрана"
           }
         },
         "sk" : {
@@ -37867,7 +38803,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Шості"
+            "value" : "1/6 екрана"
           }
         },
         "vi" : {
@@ -38158,7 +39094,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Менша ширина"
+            "value" : "Зменшити ширину"
           }
         },
         "vi" : {
@@ -38286,6 +39222,12 @@
             "value" : "Encaixar areas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Края экрана"
+          }
+        },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -38301,7 +39243,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Зони прив’язки"
+            "value" : "Краї екрана"
           }
         },
         "vi" : {
@@ -38368,6 +39310,12 @@
             "value" : "Encaixar antes de chegar às bordas da tela"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Срабатывать чуть раньше, чем курсор дойдет до края"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -38377,7 +39325,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Прив'язувати до досягнення країв екрана"
+            "value" : "Спрацьовувати трохи раніше, ніж курсор дійде до краю"
           }
         },
         "zh-Hans" : {
@@ -38537,7 +39485,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Защелкивание окон путем перетаскивания"
+            "value" : "Если перетянуть окно к краю экрана, оно займет половину, угол или весь экран"
           }
         },
         "sk" : {
@@ -38561,7 +39509,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Прив'язувати вікна перетягуванням"
+            "value" : "Якщо перетягнути вікно до краю екрана, воно займе половину, кут або весь екран"
           }
         },
         "vi" : {
@@ -38683,6 +39631,12 @@
           }
         },
         "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spectacle"
+          }
+        },
+        "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Spectacle"
@@ -38875,7 +39829,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Горячие клавиши Spectacle с большой вероятностью будут конфликтовать с другими горячими клавишами"
+            "value" : "Сочетания Spectacle чаще заняты другими приложениями"
           }
         },
         "sk" : {
@@ -38899,7 +39853,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Комбінації клавіш Spectacle більш ймовірно конфліктують з іншими комбінаціями клавіш"
+            "value" : "Скорочення Spectacle частіше зайняті іншими програмами"
           }
         },
         "vi" : {
@@ -38978,6 +39932,12 @@
             "value" : "Janelas empilhadas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стопки окон"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -38987,7 +39947,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вікна в стосі"
+            "value" : "Стоси вікон"
           }
         },
         "zh-Hans" : {
@@ -39054,6 +40014,12 @@
             "value" : "Organizador Visual"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Постановщик"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -39063,7 +40029,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Менеджер сцени"
+            "value" : "Постановник"
           }
         },
         "zh-Hans" : {
@@ -39224,7 +40190,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stage Manager область последних приложений"
+            "value" : "Место для недавних приложений Постановщика"
           }
         },
         "sk" : {
@@ -39248,7 +40214,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Область недавніх застосунків Stage Manager"
+            "value" : "Місце для недавніх програм Постановника"
           }
         },
         "vi" : {
@@ -39313,6 +40279,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mudar para o lado oposto nas ações de metade"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Двигать на другую половину"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рухати на іншу половину"
           }
         },
         "tr" : {
@@ -39653,6 +40631,12 @@
             "value" : "Terceiro oitavo vertical"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Столбец 3 из 8"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -39662,7 +40646,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Третя вертикальна восьма"
+            "value" : "Стовпець 3 з 8"
           }
         },
         "zh-Hans" : {
@@ -39723,6 +40707,12 @@
             "value" : "Terceiro sexto vertical"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Столбец 3 из 6"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -39732,7 +40722,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Третя вертикальна шоста"
+            "value" : "Стовпець 3 з 6"
           }
         },
         "zh-Hans" : {
@@ -40083,7 +41073,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Трети, перетащите к центру на две трети"
+            "value" : "1/3 или 2/3"
           }
         },
         "sk" : {
@@ -40107,7 +41097,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Третини, перетягніть у центр для двох третин"
+            "value" : "1/3 або 2/3"
           }
         },
         "vi" : {
@@ -40279,8 +41269,8 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Трети, верхняя/нижняя половина возле углов"
+            "state" : "translated",
+            "value" : "1/3 или 1/2"
           }
         },
         "sk" : {
@@ -40303,8 +41293,8 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Третини, верхня/нижня половина близько кутів"
+            "state" : "translated",
+            "value" : "1/3 або 1/2"
           }
         },
         "vi" : {
@@ -40383,6 +41373,12 @@
             "value" : "Deixa um pequeno espaço mostrando a janela de baixo; funciona melhor com espaçamento entre janelas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы был виден край нижнего окна. Удобнее с полями вокруг окон."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -40392,7 +41388,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Залишає трохи місця, щоб було видно вікно під ним; найкраще працює з відступами між вікнами"
+            "value" : "Щоб було видно край нижнього вікна. Зручніше з полями навколо вікон."
           }
         },
         "zh-Hans" : {
@@ -40487,6 +41483,12 @@
             "value" : "Organizar em colunas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все окна столбцами"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -40496,7 +41498,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкласти стовпцями"
+            "value" : "Усі вікна стовпцями"
           }
         },
         "zh-Hans" : {
@@ -40575,6 +41577,12 @@
             "value" : "Organizar em linhas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все окна рядами"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -40584,7 +41592,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкласти рядками"
+            "value" : "Усі вікна рядами"
           }
         },
         "zh-Hans" : {
@@ -40651,6 +41659,12 @@
             "value" : "Organizar janelas em linhas/colunas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все окна рядами или столбцами"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -40660,7 +41674,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкладання вікон рядками/стовпцями"
+            "value" : "Усі вікна рядами або стовпцями"
           }
         },
         "zh-Hans" : {
@@ -40728,6 +41742,12 @@
             "value" : "Lado a lado"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разложить все окна"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -40737,7 +41757,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкладання вікон"
+            "value" : "Розкласти всі вікна"
           }
         },
         "zh-Hans" : {
@@ -40817,6 +41837,12 @@
             "value" : "A organização lado a lado do macOS foi desativada"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS больше не раскладывает окна у краев экрана"
+          }
+        },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -40832,7 +41858,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкладання вікон у macOS вимкнено"
+            "value" : "macOS більше не розкладає вікна біля країв екрана"
           }
         },
         "vi" : {
@@ -40912,6 +41938,12 @@
             "value" : "A organização lado a lado do Rectangle foi desativada"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle больше не раскладывает окна у краев экрана"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -40921,7 +41953,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкладання вікон у Rectangle вимкнено"
+            "value" : "Rectangle більше не розкладає вікна біля країв екрана"
           }
         },
         "vi" : {
@@ -41001,6 +42033,12 @@
             "value" : "Para ajustar a organização lado a lado do macOS, acesse Ajustes do Sistema → Mesa e Dock → Janelas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Окна-плитки в macOS можно настроить здесь: Системные настройки → Рабочий стол и Dock → Окна"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -41010,7 +42048,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Щоб налаштувати розкладання вікон macOS, перейдіть до Системні параметри → Робочий стіл і Dock → Вікна"
+            "value" : "Закріплення вікон у macOS можна налаштувати тут: Системні параметри → Робочий стіл і Dock → Вікна"
           }
         },
         "vi" : {
@@ -41176,7 +42214,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Чтобы позволить Rectangle управлять функцией двойного щелчка в заголовке, необходимо отключить соответствующую настройку macOS."
+            "value" : "Чтобы Rectangle реагировал на двойное нажатие на строку заголовка окна, выключите это действие в Системных настройках."
           }
         },
         "sk" : {
@@ -41200,7 +42238,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Щоб Rectangle керував подвійним клацанням по заголовку вікна, потрібно вимкнути відповідне налаштування macOS."
+            "value" : "Щоб Rectangle реагував на подвійне клацання на заголовку вікна, вимкніть цю дію в Системних параметрах."
           }
         },
         "vi" : {
@@ -41292,6 +42330,12 @@
             "value" : "Para reativá-la, acesse Ajustes do Sistema → Mesa e Dock → Janelas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы включить снова, откройте Системные настройки → Рабочий стол и Dock → Окна"
+          }
+        },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -41307,7 +42351,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Щоб увімкнути його знову, перейдіть до Системні параметри → Робочий стіл і Dock → Вікна"
+            "value" : "Щоб увімкнути знову, відкрийте Системні параметри → Робочий стіл і Dock → Вікна"
           }
         },
         "vi" : {
@@ -41473,7 +42517,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ширина окна Todo приложения"
+            "value" : "Ширина списка дел"
           }
         },
         "sk" : {
@@ -41497,7 +42541,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ширина вікна Завдань"
+            "value" : "Ширина списку справ"
           }
         },
         "vi" : {
@@ -41570,6 +42614,12 @@
             "value" : "Modo Tarefas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Режим списка дел"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -41579,7 +42629,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Режим Завдань"
+            "value" : "Режим списку справ"
           }
         },
         "zh-Hans" : {
@@ -41739,7 +42789,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Расположение Todo приложения"
+            "value" : "Где показывать список дел"
           }
         },
         "sk" : {
@@ -41763,7 +42813,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Бічна панель Завдань"
+            "value" : "Де показувати список справ"
           }
         },
         "vi" : {
@@ -41888,7 +42938,7 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Слева"
           }
         },
@@ -41906,8 +42956,8 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ліворуч"
+            "state" : "translated",
+            "value" : "Зліва"
           }
         },
         "vi" : {
@@ -42074,8 +43124,8 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Правая половина"
+            "state" : "translated",
+            "value" : "Справа"
           }
         },
         "sk" : {
@@ -42098,8 +43148,8 @@
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Права половина"
+            "state" : "translated",
+            "value" : "Справа"
           }
         },
         "vi" : {
@@ -42178,6 +43228,12 @@
             "value" : "Alternar indicador de janelas empilhadas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включить или выключить список окон стопки"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -42187,7 +43243,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перемкнути позначку стосу вікон"
+            "value" : "Увімкнути або вимкнути список вікон стосу"
           }
         },
         "zh-Hans" : {
@@ -42347,7 +43403,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Включить режим Todo приложения"
+            "value" : "Включить или выключить список дел"
           }
         },
         "sk" : {
@@ -42371,7 +43427,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перемкнути Завдання"
+            "value" : "Увімкнути або вимкнути список справ"
           }
         },
         "vi" : {
@@ -42450,6 +43506,12 @@
             "value" : "Alternar lista de janelas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включить или выключить этот список"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -42459,7 +43521,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перемкнути список вікон"
+            "value" : "Увімкнути або вимкнути цей список"
           }
         },
         "zh-Hans" : {
@@ -42722,6 +43784,12 @@
             "value" : "1/8 superior centro-esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/8 вверху левее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -42731,7 +43799,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня центрально-ліва 1/8"
+            "value" : "1/8 вгорі лівіше центру"
           }
         },
         "zh-Hans" : {
@@ -42805,6 +43873,12 @@
             "value" : "1/8 superior centro-esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/8 вверху левее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -42814,7 +43888,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня центрально-ліва восьма частина"
+            "value" : "1/8 вгорі лівіше центру"
           }
         },
         "vi" : {
@@ -42887,6 +43961,12 @@
             "value" : "1/16 superior centro-esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 вверху левее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -42896,7 +43976,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня центрально-ліва шістнадцята частина"
+            "value" : "1/16 вгорі лівіше центру"
           }
         },
         "zh-Hans" : {
@@ -42963,6 +44043,12 @@
             "value" : "1/12 superior centro-esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/12 вверху левее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -42972,7 +44058,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня центрально-ліва дванадцята частина"
+            "value" : "1/12 вгорі лівіше центру"
           }
         },
         "zh-Hans" : {
@@ -43039,6 +44125,12 @@
             "value" : "1/9 superior central"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/9 вверху по центру"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -43048,7 +44140,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня центральна дев'ята частина"
+            "value" : "1/9 вгорі по центру"
           }
         },
         "zh-Hans" : {
@@ -43115,6 +44207,12 @@
             "value" : "1/8 superior centro-direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/8 вверху правее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -43124,7 +44222,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня центрально-права 1/8"
+            "value" : "1/8 вгорі правіше центру"
           }
         },
         "zh-Hans" : {
@@ -43198,6 +44296,12 @@
             "value" : "1/8 superior centro-direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/8 вверху правее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -43207,7 +44311,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня центрально-права восьма частина"
+            "value" : "1/8 вгорі правіше центру"
           }
         },
         "vi" : {
@@ -43280,6 +44384,12 @@
             "value" : "1/16 superior centro-direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 вверху правее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -43289,7 +44399,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня центрально-права шістнадцята частина"
+            "value" : "1/16 вгорі правіше центру"
           }
         },
         "zh-Hans" : {
@@ -43356,6 +44466,12 @@
             "value" : "1/12 superior centro-direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/12 вверху правее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -43365,7 +44481,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня центрально-права дванадцята частина"
+            "value" : "1/12 вгорі правіше центру"
           }
         },
         "zh-Hans" : {
@@ -43531,7 +44647,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхняя шестая по центру"
+            "value" : "1/6 вверху по центру"
           }
         },
         "sk" : {
@@ -43555,7 +44671,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня центральна шоста частина"
+            "value" : "1/6 вгорі по центру"
           }
         },
         "vi" : {
@@ -43640,6 +44756,12 @@
             "value" : "Oitavos superiores a partir dos cantos; maximizar"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Развернуть или 1/8"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -43649,7 +44771,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхні восьмі від кутів; максимізувати"
+            "value" : "Розгорнути або 1/8"
           }
         },
         "vi" : {
@@ -43815,7 +44937,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Слева вверху"
+            "value" : "Вверху слева"
           }
         },
         "sk" : {
@@ -43839,7 +44961,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхній лівий кут"
+            "value" : "Вгорі зліва"
           }
         },
         "vi" : {
@@ -43918,6 +45040,12 @@
             "value" : "1/8 superior esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/8 вверху слева"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -43927,7 +45055,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня ліва 1/8"
+            "value" : "1/8 вгорі зліва"
           }
         },
         "zh-Hans" : {
@@ -44001,6 +45129,12 @@
             "value" : "1/8 superior esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/8 вверху слева"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -44010,7 +45144,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня ліва восьма частина"
+            "value" : "1/8 вгорі зліва"
           }
         },
         "vi" : {
@@ -44083,6 +45217,12 @@
             "value" : "1/9 superior esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/9 вверху слева"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -44092,7 +45232,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня ліва дев'ята частина"
+            "value" : "1/9 вгорі зліва"
           }
         },
         "zh-Hans" : {
@@ -44159,6 +45299,12 @@
             "value" : "1/16 superior esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 вверху слева"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -44168,7 +45314,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня ліва шістнадцята частина"
+            "value" : "1/16 вгорі зліва"
           }
         },
         "zh-Hans" : {
@@ -44328,7 +45474,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхняя шестая слева"
+            "value" : "1/6 вверху слева"
           }
         },
         "sk" : {
@@ -44352,7 +45498,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня ліва шоста частина"
+            "value" : "1/6 вгорі зліва"
           }
         },
         "vi" : {
@@ -44431,6 +45577,12 @@
             "value" : "1/12 superior esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/12 вверху слева"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -44440,7 +45592,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня ліва дванадцята частина"
+            "value" : "1/12 вгорі зліва"
           }
         },
         "zh-Hans" : {
@@ -44600,7 +45752,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Справа вверху"
+            "value" : "Вверху справа"
           }
         },
         "sk" : {
@@ -44624,7 +45776,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхній правий кут"
+            "value" : "Вгорі справа"
           }
         },
         "vi" : {
@@ -44703,6 +45855,12 @@
             "value" : "1/8 superior direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/8 вверху справа"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -44712,7 +45870,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня права 1/8"
+            "value" : "1/8 вгорі справа"
           }
         },
         "zh-Hans" : {
@@ -44786,6 +45944,12 @@
             "value" : "1/8 superior direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/8 вверху справа"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -44795,7 +45959,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня права восьма частина"
+            "value" : "1/8 вгорі справа"
           }
         },
         "vi" : {
@@ -44868,6 +46032,12 @@
             "value" : "1/9 superior direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/9 вверху справа"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -44877,7 +46047,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня права дев'ята частина"
+            "value" : "1/9 вгорі справа"
           }
         },
         "zh-Hans" : {
@@ -44944,6 +46114,12 @@
             "value" : "1/16 superior direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 вверху справа"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -44953,7 +46129,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня права шістнадцята частина"
+            "value" : "1/16 вгорі справа"
           }
         },
         "zh-Hans" : {
@@ -45113,7 +46289,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхняя шестая справа"
+            "value" : "1/6 вверху справа"
           }
         },
         "sk" : {
@@ -45137,7 +46313,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня права шоста частина"
+            "value" : "1/6 вгорі справа"
           }
         },
         "vi" : {
@@ -45216,6 +46392,12 @@
             "value" : "1/12 superior direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/12 вверху справа"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -45225,7 +46407,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня права дванадцята частина"
+            "value" : "1/12 вгорі справа"
           }
         },
         "zh-Hans" : {
@@ -45299,6 +46481,12 @@
             "value" : "A organização lado a lado na borda superior da tela foi desativada no macOS"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS больше не раскладывает окна у верхнего края экрана"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -45308,7 +46496,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкладання вікон біля верхнього краю екрана в macOS тепер вимкнено"
+            "value" : "macOS більше не розкладає вікна біля верхнього краю екрана"
           }
         },
         "vi" : {
@@ -45474,7 +46662,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхние шестые от углов; максимизировать"
+            "value" : "Развернуть или 1/6"
           }
         },
         "sk" : {
@@ -45498,7 +46686,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхні шості від кутів; максимізувати"
+            "value" : "Розгорнути або 1/6"
           }
         },
         "vi" : {
@@ -45581,6 +46769,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terço superior"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Верхняя треть"
           }
         },
         "tr" : {
@@ -45669,6 +46863,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dois terços superiores"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Верхние две трети"
           }
         },
         "tr" : {
@@ -45766,6 +46966,12 @@
             "value" : "Lados superior/inferior"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Верхняя/нижняя половины"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -45848,6 +47054,12 @@
             "value" : "Superior/inferior"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вверху или внизу"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -45857,7 +47069,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верх/низ"
+            "value" : "Вгорі або внизу"
           }
         },
         "zh-Hans" : {
@@ -45924,6 +47136,12 @@
             "value" : "Tratar várias telas como uma só"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Считать несколько дисплеев одним"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -45933,7 +47151,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вважати кілька екранів одним"
+            "value" : "Вважати кілька дисплеїв одним"
           }
         },
         "zh-Hans" : {
@@ -46005,6 +47223,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tratar várias telas como uma só"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Считать несколько мониторов одним"
           }
         },
         "tr" : {
@@ -46090,6 +47314,12 @@
             "value" : "Duodécimos"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/12 экрана"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -46099,7 +47329,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дванадцяті"
+            "value" : "1/12 екрана"
           }
         },
         "vi" : {
@@ -46158,6 +47388,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Duodécimos (3x4)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/12 экрана, сетка 3x4"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/12 екрана, сітка 3x4"
           }
         },
         "tr" : {
@@ -46235,6 +47477,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Duodécimos (4×3)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Двенадцатые (4×3)"
           }
         },
         "tr" : {
@@ -46318,6 +47566,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não é possível reduzir mais a janela.\nAs janelas podem se sobrepor."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удается уменьшить окно.\nОкна могут перекрываться."
           }
         },
         "tr" : {
@@ -46599,6 +47853,12 @@
             "value" : "Atualização disponível…"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступно обновление…"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -46681,6 +47941,12 @@
             "value" : "1/16 meio-superior centro-esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 во 2-м ряду левее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -46690,7 +47956,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня середня центрально-ліва шістнадцята частина"
+            "value" : "1/16 у 2-му ряду лівіше центру"
           }
         },
         "zh-Hans" : {
@@ -46757,6 +48023,12 @@
             "value" : "1/16 meio-superior centro-direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 во 2-м ряду правее центра"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -46766,7 +48038,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня середня центрально-права шістнадцята частина"
+            "value" : "1/16 у 2-му ряду правіше центру"
           }
         },
         "zh-Hans" : {
@@ -46833,6 +48105,12 @@
             "value" : "1/16 meio-superior esquerdo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 во 2-м ряду слева"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -46842,7 +48120,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня середня ліва шістнадцята частина"
+            "value" : "1/16 у 2-му ряду зліва"
           }
         },
         "zh-Hans" : {
@@ -46909,6 +48187,12 @@
             "value" : "1/16 meio-superior direito"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 во 2-м ряду справа"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -46918,7 +48202,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Верхня середня права шістнадцята частина"
+            "value" : "1/16 у 2-му ряду справа"
           }
         },
         "zh-Hans" : {
@@ -47078,7 +48362,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use as Todo Window"
+            "value" : "Использовать это окно как список дел"
           }
         },
         "sk" : {
@@ -47102,7 +48386,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Використовувати як вікно Завдань"
+            "value" : "Використовувати це вікно як список справ"
           }
         },
         "vi" : {
@@ -47188,6 +48472,12 @@
             "value" : "Detectar a tela pela posição do cursor"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Определять дисплей по положению курсора"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -47197,7 +48487,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Визначати екран за положенням курсора"
+            "value" : "Визначати дисплей за положенням курсора"
           }
         },
         "vi" : {
@@ -47428,7 +48718,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Использовать окно на переднем плане в качестве Todo приложения"
+            "value" : "Использовать frontmost.app как список дел"
           }
         },
         "sk" : {
@@ -47452,7 +48742,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Використовувати frontmost.app як застосунок Завдань"
+            "value" : "Використовувати frontmost.app як список справ"
           }
         },
         "vi" : {
@@ -47641,7 +48931,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Использовать выбранное для поиска"
+            "value" : "Найти выбранное"
           }
         },
         "sk" : {
@@ -47665,7 +48955,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Використовувати виділення для пошуку"
+            "value" : "Використати вибране для пошуку"
           }
         },
         "vi" : {
@@ -47793,6 +49083,12 @@
             "value" : "Versiune"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версия"
+          }
+        },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -47887,6 +49183,12 @@
             "value" : "Vertical (S/I, %)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Верхняя половина (%)"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -47896,7 +49198,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "По вертикалі (В/Н, %)"
+            "value" : "Верхня половина (%)"
           }
         },
         "vi" : {
@@ -47969,6 +49271,12 @@
             "value" : "verticalmente"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "высоту"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -47978,7 +49286,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "по вертикалі"
+            "value" : "висоту"
           }
         },
         "zh-Hans" : {
@@ -48039,6 +49347,12 @@
             "value" : "Verticalmente"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вертикально"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48048,7 +49362,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "По вертикалі"
+            "value" : "Вертикально"
           }
         },
         "zh-Hans" : {
@@ -48209,7 +49523,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Просмотр"
+            "value" : "Вид"
           }
         },
         "sk" : {
@@ -48233,7 +49547,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вигляд"
+            "value" : "Перегляд"
           }
         },
         "vi" : {
@@ -48932,6 +50246,12 @@
             "value" : "Quando desativado, a distância da janela até as bordas da tela é mantida quando possível."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если выключено, окно у края экрана окажется у того же края другого дисплея."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -48941,7 +50261,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Якщо вимкнено, прилягання вікна до країв екрана за можливості зберігається."
+            "value" : "Якщо вимкнено, вікно біля краю екрана опиниться біля того самого краю іншого дисплея."
           }
         },
         "zh-Hans" : {
@@ -49101,7 +50421,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Если значок строки меню скрыт, перезапустите программу Rectangle из Finder, чтобы открыть меню."
+            "value" : "Чтобы открыть эти настройки без значка, запустите Rectangle еще раз из Finder."
           }
         },
         "sk" : {
@@ -49125,7 +50445,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Коли піктограма у рядку меню прихована, перезапустіть Rectangle з Finder для відкриття"
+            "value" : "Щоб відкрити ці параметри без іконки, запустіть Rectangle ще раз із Finder."
           }
         },
         "vi" : {
@@ -49204,6 +50524,12 @@
             "value" : "Com várias telas, trata todas como uma só. Requer que Ajustes do Sistema > Mesa e Dock > \"As telas têm Spaces separados\" esteja DESATIVADO."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle видит все дисплеи как один большой. Нужно выключить «Дисплеи с разными рабочими пространствами Spaces» в Системных настройках > Рабочий стол и Dock."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -49213,7 +50539,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Якщо екранів кілька, вважає їх одним екраном. Потрібно вимкнути Системні параметри > Робочий стіл і Dock > «Дисплеї мають окремі простори»."
+            "value" : "Rectangle бачить усі дисплеї як один великий. Потрібно вимкнути «Окремі Spaces на дисплеях» у Системних параметрах > Робочий стіл і Dock."
           }
         },
         "zh-Hans" : {
@@ -49373,7 +50699,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "При включенном Todo режиме вы можете обновить положение окна Todo приложения выбрав \"Обновить положение Todo окна\" в меню Rectangle или при помощи соответствующей горячей клавиши."
+            "value" : "Если окна снова закрыли список дел, выберите в меню Rectangle «Освободить место для списка дел» или нажмите сочетание клавиш для этой команды."
           }
         },
         "sk" : {
@@ -49397,7 +50723,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Під час роботи в режимі Завдань ви можете оновити макет режиму Завдань, вибравши «Переформатувати вікна Завдань» у меню Rectangle або виконавши пов’язану комбінацію клавіш."
+            "value" : "Якщо вікна знову закрили список справ, виберіть у меню Rectangle «Звільнити місце для списку справ» або натисніть клавіатурне скорочення для цієї команди."
           }
         },
         "vi" : {
@@ -49485,7 +50811,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Шаг ширины (px)"
+            "value" : "Менять ширину на (px)"
           }
         },
         "tr" : {
@@ -49497,7 +50823,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Крок ширини (пкс)"
+            "value" : "Змінювати ширину на (пкс)"
           }
         },
         "vi" : {
