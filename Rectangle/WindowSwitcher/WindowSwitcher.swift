@@ -22,6 +22,8 @@ final class WindowSwitcher {
     private var hotKeys: [EventHotKeyRef] = []
     private var hotKeyHandlerInstalled = false
     private var releaseCheck: Timer?
+    /// The window used last, whose picture is taken when the user leaves it.
+    private var lastUsed: CGWindowID?
     private var observers: [NSObjectProtocol] = []
     private var layoutObserver: NSObjectProtocol?
     private var defaultsObservation: NSKeyValueObservation?
@@ -233,6 +235,12 @@ final class WindowSwitcher {
     }
 
     private func noteUse(_ window: CGWindowID) {
+        if window != lastUsed {
+            let left = lastUsed
+            lastUsed = window
+            // A moment later, so a window just opened has drawn itself.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in self?.pictureAhead(left: left) }
+        }
         recent.focus(window)
         let recent = recent
         lock.withLock {
@@ -556,6 +564,30 @@ final class WindowSwitcher {
             releaseIfLetGo(CGEventSource.flagsState(.combinedSessionState))
         }
         RunLoop.main.add(releaseCheck!, forMode: .common)
+    }
+
+    /// Pictures taken ahead, so the switcher rarely shows an icon: the window just left, which the user may
+    /// have changed, and every window on screen without a picture yet.
+    private func pictureAhead(left: CGWindowID?) {
+        guard tap != nil else { return }
+        let wanted = Self.onScreenWindows().filter { $0.number == left || SwitcherThumbnails.images[$0.number] == nil }
+        SwitcherThumbnails.refresh(wanted.map { ($0.number, $0.frame) }, maxPoints: SwitcherPanel.thumbnailBox) { [weak self] number in
+            self?.panel.refresh(number)
+        }
+    }
+
+    /// Other apps' normal windows on screen, as the window server lists them.
+    private static func onScreenWindows() -> [(number: CGWindowID, pid: pid_t, frame: CGRect)] {
+        let own = ProcessInfo.processInfo.processIdentifier
+        return (CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? [])
+            .compactMap { info in
+                guard info[kCGWindowLayer as String] as? Int == 0,
+                      let number = info[kCGWindowNumber as String] as? CGWindowID,
+                      let pid = info[kCGWindowOwnerPID as String] as? pid_t, pid != own,
+                      let bounds = info[kCGWindowBounds as String] as? [String: Any],
+                      let frame = CGRect(dictionaryRepresentation: bounds as CFDictionary) else { return nil }
+                return (number, pid, frame)
+            }
     }
 
     /// Password fields hide keys from the tap but not from hot keys registered with macOS. Command-Tab and
