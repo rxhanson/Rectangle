@@ -148,6 +148,9 @@ final class BehaviorSettingsViewModel {
     var stackSameSizeOnly: Bool {
         didSet { Defaults.stackSameSizeOnly.enabled = stackSameSizeOnly }
     }
+    var stackListLeaveDelay: Int {
+        didSet { Defaults.stackListLeaveDelay.value = stackListLeaveDelay }
+    }
     /// Mirrors the App Settings restriction toggle, so the window action
     /// recorders here pick up a change made while Settings is open.
     var allowAnyShortcut = Defaults.allowAnyShortcut.enabled
@@ -227,6 +230,7 @@ final class BehaviorSettingsViewModel {
         self.cyclingOverlapOffset = Defaults.cyclingOverlapOffset.userEnabled
         self.stackBadge = Defaults.stackBadge.userEnabled
         self.stackSameSizeOnly = Defaults.stackSameSizeOnly.userEnabled
+        self.stackListLeaveDelay = Defaults.stackListLeaveDelay.value
         self.horizontalSplitRatio = hRatio
         self.verticalSplitRatio = vRatio
         self.halvesPreserveOtherAxisSize = Defaults.halvesPreserveOtherAxisSize.enabled
@@ -290,6 +294,7 @@ final class BehaviorSettingsViewModel {
         self.cyclingOverlapOffset = Defaults.cyclingOverlapOffset.userEnabled
         self.stackBadge = Defaults.stackBadge.userEnabled
         self.stackSameSizeOnly = Defaults.stackSameSizeOnly.userEnabled
+        self.stackListLeaveDelay = Defaults.stackListLeaveDelay.value
         self.allowAnyShortcut = Defaults.allowAnyShortcut.enabled
         self.horizontalSplitRatio = hRatio
         self.verticalSplitRatio = vRatio
