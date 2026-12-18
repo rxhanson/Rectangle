@@ -13,10 +13,15 @@ final class BusyAppList {
         lock.withLock { apps.isBusy(pid, at: ProcessInfo.processInfo.systemUptime) }
     }
 
-    /// Records how an app answered; a timeout puts it on the list, an answer takes it off.
-    func record(_ pid: pid_t, _ result: AXError) {
+    /// Records how an app answered; a timeout puts it on the list, an answer takes it off. `launched` is
+    /// the app's launch date, nil if unknown: an app fails or times out until it is ready, which would hide
+    /// its first window, so it is never put on the list during its first seconds.
+    func record(_ pid: pid_t, _ result: AXError, launched: Date?) {
+        let launching = launched.map { -$0.timeIntervalSinceNow < 10 } ?? false
         lock.withLock {
-            if result == .cannotComplete { apps.markBusy(pid, at: ProcessInfo.processInfo.systemUptime) }
+            if result == .cannotComplete, !launching {
+                apps.markBusy(pid, at: ProcessInfo.processInfo.systemUptime)
+            }
             if result == .success { apps.markResponsive(pid) }
         }
     }
@@ -62,11 +67,12 @@ struct SwitchableWindow {
         let pid = app.processIdentifier
         // Read once: this runs off the main thread, where AppKit may change it between two reads.
         let hidden = app.isHidden
-        return axWindows(of: pid).compactMap { window in
+        let launched = app.launchDate
+        return axWindows(of: pid, launched: launched).compactMap { window in
             guard !BusyAppList.shared.isBusy(pid) else { return nil }
             var subrole: AnyObject?
             let result = AXUIElementCopyAttributeValue(window, kAXSubroleAttribute as CFString, &subrole)
-            if result == .cannotComplete { BusyAppList.shared.record(pid, result) }
+            if result == .cannotComplete { BusyAppList.shared.record(pid, result, launched: launched) }
             guard window.getValue(.role) as? String == kAXWindowRole,
                   [kAXStandardWindowSubrole, kAXDialogSubrole].contains(subrole as? String),
                   let number = window.getWindowId(), number != 0 else { return nil }
@@ -83,13 +89,13 @@ struct SwitchableWindow {
     }
 
     /// An app's windows, asking with a short timeout and skipping apps that recently did not answer.
-    private static func axWindows(of pid: pid_t) -> [AXUIElement] {
+    private static func axWindows(of pid: pid_t, launched: Date?) -> [AXUIElement] {
         guard !BusyAppList.shared.isBusy(pid) else { return [] }
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, axTimeout)  // the default wait is several seconds
         var value: AnyObject?
         let result = AXUIElementCopyAttributeValue(app, kAXWindowsAttribute as CFString, &value)
-        BusyAppList.shared.record(pid, result)
+        BusyAppList.shared.record(pid, result, launched: launched)
         let windows = value as? [AXUIElement] ?? []
         windows.forEach { AXUIElementSetMessagingTimeout($0, axTimeout) }  // windows do not inherit their app's timeout
         return windows

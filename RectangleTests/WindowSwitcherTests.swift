@@ -328,6 +328,24 @@ final class BusyAppsTests: XCTestCase {
     }
 }
 
+final class BusyAppListTests: XCTestCase {
+    /// A launching app fails or times out on Accessibility calls until it is ready; skipping it then hid
+    /// its first window.
+    func testAnAppThatJustLaunchedIsNotSkipped() {
+        let list = BusyAppList()
+        list.record(7, .cannotComplete, launched: Date(timeIntervalSinceNow: -1))
+        XCTAssertFalse(list.isBusy(7))
+    }
+
+    func testAnAppThatTimesOutLongAfterItsLaunchIsSkipped() {
+        let list = BusyAppList()
+        list.record(7, .cannotComplete, launched: Date(timeIntervalSinceNow: -60))
+        list.record(8, .cannotComplete, launched: nil)
+        XCTAssertTrue(list.isBusy(7))
+        XCTAssertTrue(list.isBusy(8))
+    }
+}
+
 final class SwitcherShortcutTests: XCTestCase {
     private let command = UInt(NSEvent.ModifierFlags.command.rawValue)
     private let option = UInt(NSEvent.ModifierFlags.option.rawValue)
