@@ -99,6 +99,8 @@ class Defaults {
     static let cyclingOverlapMaxCascade = IntDefault(key: "cyclingOverlapMaxCascade", defaultValue: 1)
     static let stackBadge = OptionalBoolDefault(key: "stackBadge")
     static let stackSameSizeOnly = OptionalBoolDefault(key: "stackSameSizeOnly")
+    /// Seconds the stacked-window list stays open after the cursor leaves it; 0 closes it at once.
+    static let stackListLeaveDelay = IntDefault(key: "stackListLeaveDelay")
     static let fullIgnoreBundleIds = JSONDefault<[String]>(key: "fullIgnoreBundleIds")
     static let notifiedOfProblemApps = BoolDefault(key: "notifiedOfProblemApps")
     static let specifiedHeight = FloatDefault(key: "specifiedHeight", defaultValue: 1050)
@@ -260,6 +262,7 @@ class Defaults {
         cyclingOverlapMaxCascade,
         stackBadge,
         stackSameSizeOnly,
+        stackListLeaveDelay,
         moveFixedSizeToEdge,
         greenButtonOverride,
         mouseButtonShortcutsUseWindowUnderCursor,
