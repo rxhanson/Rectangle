@@ -474,16 +474,11 @@ extension NSScreen {
             newFrame = correctedVisibleFrame(snapshot: dockSnapshot)
         }
 
-        if !ignoreStage && Defaults.stageSize.value > 0 {
-            if StageUtil.stageCapable && StageUtil.stageEnabled && StageUtil.stageStripShow && StageUtil.isStageStripVisible(self) {
-                let stageSize = Defaults.stageSize.value < 1
-                    ? newFrame.size.width * Defaults.stageSize.cgFloat
-                    : Defaults.stageSize.cgFloat
-                
-                if StageUtil.stageStripPosition == .left {
-                    newFrame.origin.x += stageSize
-                }
-                newFrame.size.width -= stageSize
+        if !ignoreStage, Defaults.stageSize.value > 0, StageUtil.stageCapable, StageUtil.stageEnabled, StageUtil.stageStripShow {
+            let position = StageUtil.stageStripPosition
+            newFrame = StageUtil.adjustedFrame(newFrame, size: Defaults.stageSize.cgFloat, position: position,
+                                               reserveWhenEmpty: Defaults.reserveStageSpaceWhenEmpty.enabled) {
+                StageUtil.isStageStripVisible(on: self, screenFrames: dockSnapshot.screenFrames, position: position)
             }
         }
         

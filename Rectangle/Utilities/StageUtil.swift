@@ -5,6 +5,13 @@ import Foundation
 class StageUtil {
     private static let windowManagerDefaults = UserDefaults(suiteName: "com.apple.WindowManager")
     private static let dockDefaults = UserDefaults(suiteName: "com.apple.dock")
+    private static var cachedSnapshot: StripSnapshot?
+
+    private final class StripSnapshot {
+        let windows = WindowUtil.getWindowList(forceRefresh: true)
+        lazy var strips = StageUtil.stageStripElements()
+        var visibility = [NSScreen: Bool]()
+    }
     
     static var stageCapable: Bool {
         guard #available(macOS 13, *) else {
@@ -67,46 +74,78 @@ class StageUtil {
         }
     }
     
-    static func isStageStripVisible(_ screen: NSScreen? = .main) -> Bool {
-        guard let screen else {
-            return false
+    static func adjustedFrame(_ frame: CGRect, size: CGFloat, position: StageStripPosition,
+                              reserveWhenEmpty: Bool, isVisible: () -> Bool) -> CGRect {
+        let width = size < 1 ? frame.width * size : size
+        guard width > 0, width < frame.width, reserveWhenEmpty || isVisible() else { return frame }
+        var adjusted = frame
+        if position == .left {
+            adjusted.origin.x += width
         }
-        let infos = WindowUtil.getWindowList().filter { info in
-            guard info.processName == "WindowManager" else {
-                return false
-            }
-            let frame = info.frame.screenFlipped
-            let screens = NSScreen.screens.filter { $0.frame.minY <= frame.minY && frame.maxY <= $0.frame.maxY }
-            var infoScreen: NSScreen?
-            if stageStripPosition == .left {
-                infoScreen = screens.min { abs(frame.minX - $0.frame.minX) < abs(frame.minX - $1.frame.minX) }
+        adjusted.size.width -= width
+        return adjusted
+    }
+
+    static func isStageStripVisible(on screen: NSScreen, screenFrames: [CGRect], position: StageStripPosition) -> Bool {
+        // A move can query several displays repeatedly. Share the window list
+        // for this event, then refresh it for the next action or Space.
+        let snapshot = (Thread.isMainThread ? cachedSnapshot : nil) ?? StripSnapshot()
+        if Thread.isMainThread, cachedSnapshot == nil {
+            cachedSnapshot = snapshot
+            DispatchQueue.main.async { cachedSnapshot = nil }
+        }
+        if let visible = snapshot.visibility[screen] { return visible }
+        let visible = hasRecentApps(on: screen.frame, screenFrames: screenFrames, position: position,
+                                    windows: snapshot.windows) {
+            getStageStripWindowGroups(screen, strips: snapshot.strips)
+        }
+        snapshot.visibility[screen] = visible
+        return visible
+    }
+
+    static func hasRecentApps(on screen: CGRect, screenFrames: [CGRect], position: StageStripPosition,
+                              windows: [WindowInfo], windowGroups: () -> [[CGWindowID]]) -> Bool {
+        guard let primary = screenFrames.first else { return false }
+        var count = 0
+        for info in windows where info.processName == "WindowManager" && info.isOnScreen {
+            let frame = info.frame.screenFlipped(primaryScreenMaxY: primary.maxY)
+            let screens = screenFrames.filter { $0.minY <= frame.minY && frame.maxY <= $0.maxY }
+            let infoScreen: CGRect?
+            if position == .left {
+                infoScreen = screens.min { abs(frame.minX - $0.minX) < abs(frame.minX - $1.minX) }
             } else {
-                infoScreen = screens.min { abs($0.frame.maxX - frame.maxX) < abs($1.frame.maxX - frame.maxX) }
+                infoScreen = screens.min { abs($0.maxX - frame.maxX) < abs($1.maxX - frame.maxX) }
             }
-            return infoScreen == screen
+            if infoScreen == screen {
+                count += 1
+                if count >= 2 { return true }
+            }
         }
-        // A single window could be for the dragged window
-        return infos.count >= 2
+        // A lone WindowManager window can be the drag preview. When the window
+        // count drops mid-resize, check the strip's actual app groups (#1115).
+        return windowGroups().contains { !$0.isEmpty }
     }
     
-    private static func getStageStripWindowGroups(_ screen: NSScreen? = .main) -> [[CGWindowID]] {
-        guard
-            let screen,
-            let appElement = AccessibilityElement("com.apple.WindowManager"),
-            let stripElements = appElement.getChildElements(.group),
-            let stripElement = (stripElements.first {
-                let frame = $0.frame.screenFlipped
-                return !frame.isNull && screen.frame.contains(frame)
-            }),
-            let groupElements = stripElement.getChildElement(.list)?.getChildElements(.button)
-        else {
-            return []
+    private static func stageStripElements() -> [AccessibilityElement] {
+        guard let appElement = AccessibilityElement("com.apple.WindowManager") else { return [] }
+        appElement.setMessagingTimeout(0.1)
+        return appElement.getChildElements(.group) ?? []
+    }
+
+    private static func getStageStripWindowGroups(_ screen: NSScreen?, strips: [AccessibilityElement]) -> [[CGWindowID]] {
+        guard let screen else { return [] }
+        for strip in strips {
+            let frame = strip.frame.screenFlipped
+            guard !frame.isNull, screen.frame.contains(frame),
+                  let buttons = strip.getChildElement(.list)?.getChildElements(.button) else { continue }
+            let groups = buttons.compactMap { $0.windowIds }.filter { !$0.isEmpty }
+            if !groups.isEmpty { return groups }
         }
-        return groupElements.compactMap { $0.windowIds }
+        return []
     }
     
     static func getStageStripWindowGroup(_ windowId: CGWindowID, _ screen: NSScreen? = .main) -> [CGWindowID]? {
-        return getStageStripWindowGroups(screen).first { $0.contains(windowId) }
+        return getStageStripWindowGroups(screen, strips: stageStripElements()).first { $0.contains(windowId) }
     }
 }
 
