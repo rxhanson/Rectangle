@@ -482,3 +482,44 @@ final class SwitcherTileViewTests: XCTestCase {
         }
     }
 }
+
+final class CornerIconTests: XCTestCase {
+    private let picture = CGRect(x: 8, y: 20, width: 220, height: 124)
+    private let tile = CGRect(x: 0, y: 0, width: 236, height: 160)
+
+    func testOneIconOverlapsThePicturesBottomRightCornerInsideTheTile() {
+        let frames = cornerIconFrames(count: 1, picture: picture, size: 44, within: tile)
+        XCTAssertEqual(frames.count, 1)
+        XCTAssertTrue(frames[0].contains(CGPoint(x: picture.maxX - 1, y: picture.minY + 1)))
+        XCTAssertTrue(tile.contains(frames[0]))
+    }
+
+    func testAGroupsIconsSitSideBySideEndingAtTheCorner() {
+        let frames = cornerIconFrames(count: 3, picture: picture, size: 44, within: tile)
+        XCTAssertEqual(frames.count, 3)
+        XCTAssertEqual(frames.map(\.minX), frames.map(\.minX).sorted())
+        for (left, right) in zip(frames, frames.dropFirst()) { XCTAssertLessThanOrEqual(left.maxX, right.minX) }
+        XCTAssertEqual(frames.last, cornerIconFrames(count: 1, picture: picture, size: 44, within: tile).first)
+    }
+
+    func testIconsNeverLeaveTheTileForASmallPicture() {
+        let small = CGRect(x: 100, y: 60, width: 30, height: 30)
+        for frame in cornerIconFrames(count: 4, picture: small, size: 44, within: tile) {
+            XCTAssertTrue(tile.contains(frame))
+        }
+    }
+}
+
+final class SwitcherPanelTitleTests: XCTestCase {
+    func testOnlyTheSelectedEntrysTitleIsShown() {
+        let panel = SwitcherPanel()
+        let entries = ["Mail", "Notes"].enumerated().map { index, title in
+            SwitcherPanelEntry(title: title, icons: [], windows: [(number: CGWindowID(index + 1), frame: CGRect(x: 0, y: 0, width: 400, height: 300), pictured: false, icon: nil)])
+        }
+        panel.arrange(entries, columns: 2, on: CGMainDisplayID())
+        panel.select(1)
+        XCTAssertEqual(panel.selectedTitle, "Notes")
+        panel.select(0)
+        XCTAssertEqual(panel.selectedTitle, "Mail")
+    }
+}

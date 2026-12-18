@@ -86,6 +86,17 @@ func switcherGrid(area: CGSize, tile: CGSize, padding: CGFloat, spacing: CGFloat
     return (fit(area.width, tile.width), fit(area.height, tile.height))
 }
 
+/// Where a tile's app icons go: side by side, the row ending on the picture's bottom-right corner, which
+/// each icon overlaps by a quarter, and never outside `within`. AppKit coordinates, y up.
+func cornerIconFrames(count: Int, picture: CGRect, size: CGFloat, within: CGRect) -> [CGRect] {
+    guard count > 0 else { return [] }
+    let gap: CGFloat = 2
+    let right = min(picture.maxX + size / 4, within.maxX)
+    let left = max(right - CGFloat(count) * size - CGFloat(count - 1) * gap, within.minX)
+    let bottom = min(max(picture.minY - size / 4, within.minY), within.maxY - size)
+    return (0..<count).map { CGRect(x: left + CGFloat($0) * (size + gap), y: bottom, width: size, height: size) }
+}
+
 /// What the switcher's keys do. A session starts with a shortcut (Command-Tab for all windows, the
 /// recorded one for the front app's windows) and ends when the user picks, cancels or lets go. Enter on
 /// a group opens a second level with the group's windows one by one; escape goes back from there.

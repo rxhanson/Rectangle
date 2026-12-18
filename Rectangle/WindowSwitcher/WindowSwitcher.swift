@@ -432,7 +432,7 @@ final class WindowSwitcher {
         let display = Self.displayWithMouse()
         let bounds = CGDisplayBounds(display)
         // Leaves room for the menu bar and the Dock, which only AppKit knows on the main thread.
-        let grid = switcherGrid(area: CGSize(width: bounds.width * 0.9, height: bounds.height * 0.8),
+        let grid = switcherGrid(area: CGSize(width: bounds.width * 0.9, height: bounds.height * 0.8 - SwitcherPanel.titleHeight),
                                 tile: SwitcherPanel.tileSize, padding: SwitcherPanel.padding, spacing: SwitcherPanel.spacing)
         let entries = switcherEntries(recent.ordered(pool.map(\.number)), groups: groups)
             .prefix(grid.columns * grid.rows)
