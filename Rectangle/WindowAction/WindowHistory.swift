@@ -10,6 +10,8 @@ class WindowHistory {
     
     var preMaximizeRects = [CGWindowID: CGRect]() // the normalized window frame right before this app last maximized / almost maximized it
 
+    var onRecord: ((CGWindowID, CGRect) -> Void)? // called each time this app positions a window
+
     func recordAction(windowId: CGWindowID?,
                       resultingRect: CGRect,
                       action: WindowAction,
@@ -30,5 +32,6 @@ class WindowHistory {
             rect: resultingRect,
             count: newCount
         )
+        onRecord?(windowId, resultingRect)
     }
 }

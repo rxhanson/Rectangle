@@ -568,6 +568,7 @@ final class LayoutHelperManager {
                     AppDelegate.windowHistory.restoreRects[snapshot.id] = original
                 }
                 AppDelegate.windowHistory.lastRectangleActions[snapshot.id] = RectangleAction(action: .specified, subAction: nil, rect: frame, count: 1)
+                AppDelegate.windowHistory.onRecord?(snapshot.id, frame)
                 self.completedCells.insert(selectedCell)
                 self.retained[window] = RetainedWindow(id: snapshot.id, pid: snapshot.pid, frame: frame)
                 if Defaults.showMinimumWindowSizeWarning.userEnabled,
