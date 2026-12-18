@@ -391,6 +391,42 @@
         }
       }
     },
+    "Move every window on the screen to its top-left corner, keeping their sizes, so the window list shows them all" : {
+
+    },
+    "Don't ask again" : {
+
+    },
+    "Stack Windows" : {
+
+    },
+    "Every window on this screen moves to its top-left corner, in alphabetical order. Run Stack All Windows again to put them back; any window you move in the meantime stays where you put it." : {
+
+    },
+    "Stack all windows on this screen?" : {
+
+    },
+    "Stack All Windows" : {
+
+    },
+    "Stack all windows" : {
+
+    },
+    "Close list after cursor leaves" : {
+
+    },
+    "Immediately" : {
+
+    },
+    "1 second" : {
+
+    },
+    "%lld seconds" : {
+
+    },
+    "A delay lets the cursor slip off the list and come back without reopening it" : {
+
+    },
     "▶︎ ⋯" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,

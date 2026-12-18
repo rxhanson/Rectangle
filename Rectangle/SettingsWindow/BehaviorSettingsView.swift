@@ -190,6 +190,24 @@ struct BehaviorSettingsView: View {
                                 .font(.caption)
                                 .foregroundColor(.secondary)
                         }
+                        VStack(alignment: .leading, spacing: 4) {
+                            HStack {
+                                Text("Close list after cursor leaves")
+                                Spacer()
+                                Picker("", selection: $viewModel.stackListLeaveDelay) {
+                                    Text("Immediately").tag(0)
+                                    Text("1 second").tag(1)
+                                    ForEach(2...5, id: \.self) { seconds in
+                                        Text("\(seconds) seconds").tag(seconds)
+                                    }
+                                }
+                                .labelsHidden()
+                                .fixedSize()
+                            }
+                            Text("A delay lets the cursor slip off the list and come back without reopening it")
+                                .font(.caption)
+                                .foregroundColor(.secondary)
+                        }
                         HStack {
                             Text("Toggle window list")
                             Spacer()
