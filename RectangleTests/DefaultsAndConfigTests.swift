@@ -170,6 +170,69 @@ final class FootprintAlphaDefaultsTests: XCTestCase {
     }
 }
 
+final class FootprintBorderWidthDefaultsTests: XCTestCase {
+    private var savedWidth = Defaults.footprintBorderWidth.value
+    private var storedWidth: Any?
+
+    override func setUp() {
+        super.setUp()
+        savedWidth = Defaults.footprintBorderWidth.value
+        storedWidth = UserDefaults.standard.object(forKey: Defaults.footprintBorderWidth.key)
+    }
+
+    override func tearDown() {
+        Defaults.footprintBorderWidth.value = savedWidth
+        UserDefaults.standard.set(storedWidth, forKey: Defaults.footprintBorderWidth.key)
+        super.tearDown()
+    }
+
+    func testExplicitZeroSurvivesReloadAndConfigRoundTrip() throws {
+        // `defaults write ... footprintBorderWidth -float 0` stores a float.
+        UserDefaults.standard.set(Float(0), forKey: Defaults.footprintBorderWidth.key)
+        XCTAssertEqual(reloadedWidth(), 0)
+
+        Defaults.footprintBorderWidth.value = 0
+        XCTAssertEqual(FootprintStyle.borderWidth, 0)
+        XCTAssertEqual(reloadedWidth(), 0)
+
+        let exported = try exportedWidth()
+        XCTAssertEqual(exported.double, 0)
+        XCTAssertNil(exported.float)
+        Defaults.footprintBorderWidth.value = 5
+        Defaults.footprintBorderWidth.load(from: exported)
+        XCTAssertEqual(Defaults.footprintBorderWidth.value, 0)
+        XCTAssertEqual(reloadedWidth(), 0)
+    }
+
+    func testLegacyFloatConfigsKeepTheirEffectiveWidth() throws {
+        for (json, expected) in [(#"{"float":0}"#, 2.0), (#"{"float":3}"#, 3.0)] {
+            let imported = try JSONDecoder().decode(CodableDefault.self, from: Data(json.utf8))
+            Defaults.footprintBorderWidth.load(from: imported)
+            XCTAssertEqual(Double(Defaults.footprintBorderWidth.value), expected, json)
+            XCTAssertEqual(reloadedWidth(), expected, json)
+            XCTAssertEqual(try exportedWidth().double, expected, json)
+        }
+    }
+
+    func testUnsetWidthUsesTheDefaults() {
+        UserDefaults.standard.removeObject(forKey: Defaults.footprintBorderWidth.key)
+        XCTAssertEqual(reloadedWidth(), 2)
+        XCTAssertEqual(FootprintStyle.borderWidth, 1)
+        XCTAssertNil(UserDefaults.standard.object(forKey: Defaults.footprintBorderWidth.key))
+    }
+
+    /// Reads the saved width as a fresh launch would.
+    private func reloadedWidth() -> Double {
+        DoubleDefault(key: Defaults.footprintBorderWidth.key, defaultValue: 2).value
+    }
+
+    private func exportedWidth() throws -> CodableDefault {
+        let json = try XCTUnwrap(Defaults.encoded())
+        let config = try XCTUnwrap(Defaults.convert(jsonString: json))
+        return try XCTUnwrap(config.defaults[Defaults.footprintBorderWidth.key])
+    }
+}
+
 final class BoolDefaultTests: XCTestCase {
 
     /// A supplied default (e.g. ignoreShortcutsInMissionControl) applies only
