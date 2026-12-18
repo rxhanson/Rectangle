@@ -446,3 +446,24 @@ final class WindowSwitcherSettingTests: XCTestCase {
         XCTAssertEqual(try XCTUnwrap(config.defaults["windowSwitcher"]).bool, true)
     }
 }
+
+final class SwitcherTileViewTests: XCTestCase {
+    /// A fade from the icon to the arriving screenshot stretched the icon to the window's shape on the way.
+    func testAPictureReplacesTheIconWithoutAnimating() {
+        let entry = SwitcherPanelEntry(title: "Calculator", icons: [],
+                                       windows: [(number: 1, frame: CGRect(x: 0, y: 0, width: 800, height: 300), pictured: true, icon: nil)])
+        let tile = SwitcherTileView(entry: entry)
+        let window = NSWindow(contentRect: tile.frame, styleMask: [], backing: .buffered, defer: false)
+        window.contentView = tile
+        CATransaction.flush()
+        func layers(in layer: CALayer) -> [CALayer] { [layer] + (layer.sublayers ?? []).flatMap(layers) }
+        // The members are the layers inside the flipped picture area.
+        let members = layers(in: tile.layer!).filter { $0.superlayer?.isGeometryFlipped == true }
+        XCTAssertFalse(members.isEmpty)
+        for member in members {
+            member.contents = NSImage(named: NSImage.cautionName)
+            CATransaction.flush()
+            XCTAssertNil(member.animationKeys())
+        }
+    }
+}
