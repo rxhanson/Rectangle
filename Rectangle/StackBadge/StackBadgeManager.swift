@@ -19,6 +19,8 @@ class StackBadgeManager {
     private var lastMoveTime: TimeInterval = 0
     private var dwellFired = false
     private var generation = 0
+    /// When the pointer last left the open list, while it is still off it.
+    private var leftVisibleUIAt: TimeInterval?
 
     private var listWindow: StackBadgeListPanel?
     private var visibleUIFrames = [CGRect]()
@@ -186,9 +188,11 @@ class StackBadgeManager {
             generation += 1
             if !visibleUIFrames.isEmpty {
                 if !isInsideVisibleUI(location) {
-                    dismiss()
+                    leftVisibleUIAt = leftVisibleUIAt ?? ProcessInfo.processInfo.systemUptime
+                    dismissIfLeaveDelayPassed()
                     return
                 }
+                leftVisibleUIAt = nil
                 // Only once the list is staying: a list on its way out must
                 // not take the keyboard on the way.
                 takeListKeyIfCursorIsOnIt(at: location)
@@ -202,6 +206,12 @@ class StackBadgeManager {
         // see.
         if listWindow != nil, listWindow?.isVisible != true {
             dismiss()
+            return
+        }
+        // A pointer resting outside the list still has to close it once the
+        // leave delay runs out; no further movement is coming to do it.
+        if leftVisibleUIAt != nil {
+            dismissIfLeaveDelayPassed()
             return
         }
         takeListKeyIfCursorIsOnIt(at: location)
@@ -222,6 +232,17 @@ class StackBadgeManager {
         guard let corner = StackBadgeGeometry.corner(near: location, in: corners, zone: zone) else { return }
 
         query(corner: corner, screenFrame: screenFrame)
+    }
+
+    /// The list closes once the pointer has been off it for the chosen
+    /// delay - at once when that is zero, which was the only behavior
+    /// before the setting existed.
+    private func dismissIfLeaveDelayPassed() {
+        guard let leftAt = leftVisibleUIAt else { return }
+        let delay = TimeInterval(max(0, Defaults.stackListLeaveDelay.value))
+        if ProcessInfo.processInfo.systemUptime - leftAt >= delay {
+            dismiss()
+        }
     }
 
     private func isInsideVisibleUI(_ location: CGPoint) -> Bool {
@@ -349,6 +370,7 @@ class StackBadgeManager {
         awaitingKeyAfterRaise = false
         list?.orderOut(nil)
         visibleUIFrames = []
+        leftVisibleUIAt = nil
     }
 
     /// A visible list only owns the keyboard while the pointer is over it.
