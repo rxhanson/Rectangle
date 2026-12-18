@@ -185,6 +185,16 @@ struct SwitcherKeys {
         selection = max(0, min(kept.filter { $0 < selection }.count, kept.count - 1))
     }
 
+    /// `added` entries were put in front of the full list, which now has `count`. The selection, or the
+    /// opened group's place, stays on its entry.
+    mutating func insertInFront(_ added: Int, count: Int) {
+        if let group = groupSelection {
+            groupSelection = min(group + added, count - 1)
+        } else {
+            selection = min(selection + added, count - 1)
+        }
+    }
+
     private func picked(_ index: Int) -> Outcome {
         groupSelection == nil ? .picked(index) : .pickedMember(index)
     }

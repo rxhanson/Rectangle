@@ -44,8 +44,9 @@ struct SwitchableWindow {
 
     /// Windows of all regular apps on the current Space, front to back, followed by minimized windows and
     /// windows of hidden apps. Windows on other Spaces are left out: they are neither on screen nor
-    /// minimized, and their apps are not hidden. Runs off the main thread: apps can be slow to answer.
-    static func all() -> [SwitchableWindow] {
+    /// minimized, and their apps are not hidden. `apps` limits the list to these apps' windows. Runs off the
+    /// main thread: apps can be slow to answer.
+    static func all(of apps: Set<pid_t>? = nil) -> [SwitchableWindow] {
         let onScreen = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID)
             as? [[String: Any]] ?? []
         let frontToBack = onScreen.filter { $0[kCGWindowLayer as String] as? Int == 0 }
@@ -57,6 +58,7 @@ struct SwitchableWindow {
             .compactMap { $0[kCGWindowNumber as String] as? CGWindowID })
         let windows = NSWorkspace.shared.runningApplications
             .filter { $0.activationPolicy == .regular && $0.processIdentifier != ProcessInfo.processInfo.processIdentifier }
+            .filter { apps?.contains($0.processIdentifier) ?? true }
             .flatMap { app in standardWindows(of: app, onScreen: depth, known: known) }
         return windows.filter(\.visible).sorted { (depth[$0.number] ?? .max) < (depth[$1.number] ?? .max) }
             + windows.filter { !$0.visible }

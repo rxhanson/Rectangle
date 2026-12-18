@@ -270,6 +270,21 @@ final class SwitcherKeysTests: XCTestCase {
         XCTAssertEqual(keys.selection, 1)
     }
 
+    /// A window that appears while the switcher is open, such as a just launched app's first, joins in front.
+    func testWhenEntriesJoinInFrontTheSelectionStaysOnItsEntry() {
+        var keys = started(3)  // on entry 1
+        keys.insertInFront(1, count: 4)
+        XCTAssertEqual(keys.selection, 2)
+        XCTAssertEqual(keys.handle(.release, count: 4), .picked(2))
+    }
+
+    func testWhenEntriesJoinInFrontAnOpenedGroupComesBackToItsPlace() {
+        var keys = started(3)  // on entry 1
+        _ = keys.handle(.expand(members: 2), count: 3)
+        keys.insertInFront(2, count: 5)
+        XCTAssertEqual(keys.handle(.cancel, count: 2), .collapsed(selection: 3))
+    }
+
     func testANewSessionStartsInTheFullList() {
         var keys = started(4)
         _ = keys.handle(.expand(members: 2), count: 4)
