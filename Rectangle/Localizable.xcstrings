@@ -3107,6 +3107,12 @@
             "state" : "translated",
             "value" : "Klavye kısayollarında ve menü komutlarında da göster"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用快捷键和菜单命令时也显示"
+          }
         }
       }
     },
@@ -9539,6 +9545,12 @@
             "state" : "translated",
             "value" : "“Sistem Korumalarını Geçersiz Kıl”ı tıklayın. Rectangle'ın tüm uygulamalarınızın pencereleriyle çalışması gerektiğinden “Uygulamaları Seç” yeterli değildir."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点击“覆盖系统保护”。Rectangle 需要操作你所有应用的窗口，因此仅“选择应用”不够。"
+          }
         }
       }
     },
@@ -9550,6 +9562,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beş öğenin her birinde Tamam'ı tıklayın, ardından “Sistem ve Uygulama Koruması Geçersiz Kılmaya İzin Ver”i tıklayın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "依次在这五项上点击“好”，然后点击“允许系统与应用保护覆盖”。"
           }
         }
       }
@@ -10666,6 +10684,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geçerli pencere"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当前窗口"
           }
         }
       }
@@ -13050,6 +13074,12 @@
             "state" : "translated",
             "value" : "Kapat (Escape)"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭（Esc）"
+          }
         }
       }
     },
@@ -13065,6 +13095,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yerleşim Yardımcısı'nı Kapat"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭布局助手"
           }
         }
       }
@@ -13674,6 +13710,12 @@
             "state" : "translated",
             "value" : "Notlar'ı sol kenara sürükleyin, ardından sağ tarafı doldurmak için Yerleşim Yardımcısı'nda Araştırma'yı seçin."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将“备忘录”拖至左边缘，然后在布局助手中选择“研究”以填充右侧。"
+          }
         }
       }
     },
@@ -14091,6 +14133,12 @@
             "state" : "translated",
             "value" : "Rectangle'ı Sistem Ayarları → Gizlilik ve Güvenlik → Ekran ve Sistem Sesi Kaydı bölümünde etkinleştirin."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在“系统设置”→“隐私与安全性”→“录屏与系统录音”中启用 Rectangle。"
+          }
         }
       }
     },
@@ -14305,6 +14353,12 @@
             "state" : "translated",
             "value" : "Rectangle için Ekran Kaydını Etkinleştir"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为 Rectangle 启用录屏权限"
+          }
         }
       }
     },
@@ -14505,6 +14559,12 @@
             "state" : "translated",
             "value" : "Pencere Küçük Resimlerini Etkinleştir"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启用窗口缩略图"
+          }
         }
       }
     },
@@ -14521,6 +14581,12 @@
             "state" : "translated",
             "value" : "Pencere küçük resimleri etkinleştirilsin mi?"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启用窗口缩略图？"
+          }
         }
       }
     },
@@ -14536,6 +14602,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pencere Küçük Resimlerini Etkinleştir…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启用窗口缩略图…"
           }
         }
       }
@@ -17477,6 +17549,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yan işlemlerde kalan alanı doldur"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "侧边操作时自动填满剩余空间"
           }
         }
       }
@@ -21769,6 +21847,12 @@
             "state" : "translated",
             "value" : "Sistem Ayarları'nda Gizlilik ve Güvenlik → Sistem ve Uygulama Koruması Geçersiz Kılma bölümüne gidin, + düğmesini tıklayın ve menüden Rectangle'ı seçin. Listede yoksa Uygulamalar klasörünüzden bulun."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在“系统设置”中，前往“隐私与安全性”→“系统与应用保护覆盖”，点击 +，并从菜单中选择 Rectangle。如果列表中没有，请在“应用程序”文件夹中查找。"
+          }
         }
       }
     },
@@ -21951,6 +22035,12 @@
             "state" : "translated",
             "value" : "Sekizde, dokuzda, on ikide ve on altıda birleri de ekle"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含八分、九分、十二分和十六分网格"
+          }
         }
       }
     },
@@ -21963,6 +22053,12 @@
             "state" : "translated",
             "value" : "Verilerinizi toplamaz ve hiçbir yere göndermez."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它不会收集你的数据，也不会将其发送到任何地方。"
+          }
         }
       }
     },
@@ -21974,6 +22070,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mesajlarınızı, e-postalarınızı, fotoğraflarınızı, dosyalarınızı veya tarama geçmişinizi okumaz."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它不会读取你的信息、邮件、照片、文件或浏览历史记录。"
           }
         }
       }
@@ -23770,6 +23872,12 @@
             "state" : "translated",
             "value" : "Yerleşim Yardımcısı"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "布局助手"
+          }
         }
       }
     },
@@ -23788,6 +23896,12 @@
             "state" : "translated",
             "value" : "Yerleşim Yardımcısı örneği"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "布局助手示例"
+          }
         }
       }
     },
@@ -23805,6 +23919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sahne Yöneticisi açıkken Yerleşim Yardımcısı kullanılamaz."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启用“台前调度”时无法使用布局助手。"
           }
         }
       }
@@ -24945,6 +25065,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS bu izni isteyen her uygulama için güçlü bir uyarı gösterir. Bu uyarı, böyle bir uygulamanın yapabileceği her şeyi listeler; Rectangle'ın yaptıklarını değil."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 会对每个请求此权限的应用显示强烈警告。警告列出的是拥有该权限的应用理论上能做的所有事，而非 Rectangle 实际会做的事。"
           }
         }
       }
@@ -27145,6 +27271,12 @@
             "state" : "translated",
             "value" : "Küçültülmüş"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已最小化"
+          }
         }
       }
     },
@@ -29123,6 +29255,12 @@
             "state" : "translated",
             "value" : "Bir kısayol ya da menü kullandığınızda veya bir pencereyi ekranın kenarına sürüklediğinizde pencereleri taşır ve yeniden boyutlandırır."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当你使用快捷键、菜单或将窗口拖至屏幕边缘时，移动并调整窗口大小。"
+          }
         }
       }
     },
@@ -29996,6 +30134,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notlar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "备忘录"
           }
         }
       }
@@ -32646,6 +32790,12 @@
             "state" : "translated",
             "value" : "Nerede olduklarını bilmek için açık pencerelerin konumunu, boyutunu ve başlığını okur."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "读取已打开窗口的位置、大小和标题，以便识别它们所在的位置。"
+          }
         }
       }
     },
@@ -33330,6 +33480,12 @@
             "state" : "translated",
             "value" : "Rectangle açık kaynaklıdır, bu yüzden herkes bunu doğrulayabilir."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle 是开源软件，任何人都可以审查代码来验证。"
+          }
         }
       }
     },
@@ -33538,6 +33694,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rectangle'ın diğer uygulamalarınızın pencerelerini taşıyıp yeniden boyutlandırabilmesi için izninize ihtiyacı var."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle 需要你的授权才能移动和调整其他应用的窗口大小。"
           }
         }
       }
@@ -34785,6 +34947,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Araştırma"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "研究"
           }
         }
       }
@@ -36061,6 +36229,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ekran Kaydı izni, Yerleşim Yardımcısı'nın pencere küçük resimlerini göstermesini sağlar. İzin yoksa simgeler ve başlıklar kullanılır. Hiçbir görüntü kaydedilmez ve ses alınmaz."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "授予“录屏”权限后，布局助手可显示窗口缩略图；否则仅显示图标和标题。不会保存任何图像，也不会录制音频。"
           }
         }
       }
@@ -37760,6 +37934,12 @@
             "state" : "translated",
             "value" : "Tutturma Bölgeleri için Yerleşim Yardımcısı'nı göster"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用吸附区域时显示布局助手"
+          }
         }
       }
     },
@@ -39153,6 +39333,12 @@
             "state" : "translated",
             "value" : "Bir pencereyi tutturun. Yanına geleceği pencereyi seçin."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "吸附一个窗口，再选择相邻窗口。"
+          }
         }
       }
     },
@@ -40349,6 +40535,12 @@
             "state" : "translated",
             "value" : "Görevler"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "任务"
+          }
         }
       }
     },
@@ -40364,6 +40556,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pencere yerleştirilemedi. Tekrar deneyin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法放置该窗口，请重试。"
           }
         }
       }
@@ -40381,6 +40579,12 @@
             "state" : "translated",
             "value" : "Pencere geri getirilemedi. Tekrar deneyin."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法恢复该窗口，请重试。"
+          }
         }
       }
     },
@@ -40396,6 +40600,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pencere yanıt vermiyor. Tekrar deneyin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该窗口无响应，请重试。"
           }
         }
       }
@@ -41438,6 +41648,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Küçük resim yok"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "缩略图不可用"
           }
         }
       }
@@ -48805,6 +49021,12 @@
             "state" : "translated",
             "value" : "Simgeleri ve Başlıkları Kullan"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用图标和标题"
+          }
         }
       }
     },
@@ -49803,6 +50025,12 @@
             "state" : "translated",
             "value" : "Pencereleri tutturmak için fare tıklamalarını ve sürüklemeleri izler. Bastığınız tuşlardan yalnızca tutturmayı iptal etmek için Esc'ye tepki verir. Yazdıklarınızı asla kaydetmez."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "监听鼠标点按与拖移以吸附窗口。在你按下的按键中，仅响应 Esc 键用于取消吸附，绝不记录你的键盘输入。"
+          }
         }
       }
     },
@@ -50208,6 +50436,12 @@
             "state" : "translated",
             "value" : "Rectangle bu erişimle ne yapar"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle 使用此权限做什么"
+          }
         }
       }
     },
@@ -50219,6 +50453,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rectangle neler yapmaz"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle 不会做什么"
           }
         }
       }
@@ -51076,6 +51316,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pencere küçük resimleri için Ekran Kaydı izni gerekir. Simgeler ve başlıklar yine de çalışır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "窗口缩略图需要录屏权限。不开启时仍可正常使用图标和标题。"
           }
         }
       }
