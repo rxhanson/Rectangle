@@ -1207,7 +1207,10 @@ enum SubWindowAction {
     maximize,
     
     leftTodo,
-    rightTodo
+    rightTodo,
+
+    // A Stack All Windows run that put the windows back, so the next run stacks again
+    stackAllRestore
 
     var gapSharedEdge: Edge {
         switch self {
@@ -1351,6 +1354,7 @@ enum SubWindowAction {
         case .maximize: return .none
         case .leftTodo: return .right
         case .rightTodo: return .left
+        case .stackAllRestore: return .none
         }
     }
 }
