@@ -182,6 +182,14 @@ final class LayoutHelperManager {
         }
     }
 
+    static func resolveSnapScreen(explicit: NSScreen?,
+                                  axFrame: CGRect?,
+                                  screens: [NSScreen] = NSScreen.screens) -> NSScreen? {
+        explicit
+            ?? axFrame.flatMap { ScreenDetection().screenContaining($0, screens: screens) }
+            ?? NSScreen.main
+    }
+
     static func allows(_ source: ExecutionSource) -> Bool {
         switch source {
         case .dragToSnap: return true
@@ -210,9 +218,7 @@ final class LayoutHelperManager {
             previousAction: windowID.flatMap { AppDelegate.windowHistory.lastRectangleActions[$0] }
         )
         if parameters.source != .dragToSnap {
-            let prefetchTarget = parameters.screen
-                ?? element.flatMap { ScreenDetection().screenContaining($0.frame.screenFlipped, screens: NSScreen.screens) }
-                ?? NSScreen.main
+            let prefetchTarget = Self.resolveSnapScreen(explicit: parameters.screen, axFrame: element?.logicalFrame)
             if let prefetchTarget {
                 prefetch(on: prefetchTarget, action: parameters.action, excluding: windowID)
             }
@@ -242,9 +248,7 @@ final class LayoutHelperManager {
             return
         }
         let achievedFrame = record.rect
-        guard let targetScreen = pending.screen
-            ?? ScreenDetection().screenContaining(achievedFrame.screenFlipped, screens: NSScreen.screens)
-            ?? NSScreen.main else {
+        guard let targetScreen = Self.resolveSnapScreen(explicit: pending.screen, axFrame: achievedFrame) else {
             cancel()
             return
         }
