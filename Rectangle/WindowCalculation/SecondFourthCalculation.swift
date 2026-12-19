@@ -16,6 +16,21 @@ class SecondFourthCalculation: WindowCalculation, OrientationAware {
             return orientationBasedRect(visibleFrameOfScreen)
         }
         
+        if Defaults.subsequentExecutionMode.cyclesQuadrantPositions {
+            switch lastSubAction {
+            case .leftFourth, .topFourth:
+                return orientationBasedRect(visibleFrameOfScreen)
+            case .centerLeftFourth, .centerTopFourth:
+                return WindowCalculationFactory.thirdFourthCalculation.orientationBasedRect(visibleFrameOfScreen)
+            case .centerRightFourth, .centerBottomFourth:
+                return WindowCalculationFactory.lastFourthCalculation.orientationBasedRect(visibleFrameOfScreen)
+            case .rightFourth, .bottomFourth:
+                return WindowCalculationFactory.firstFourthCalculation.orientationBasedRect(visibleFrameOfScreen)
+            default:
+                return orientationBasedRect(visibleFrameOfScreen)
+            }
+        }
+
         let calc: SimpleCalc
         switch lastSubAction {
         case .centerLeftFourth:

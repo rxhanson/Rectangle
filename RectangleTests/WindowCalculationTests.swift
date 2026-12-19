@@ -1303,3 +1303,59 @@ final class SwitchSidesRepeatedCommandTests: XCTestCase {
         XCTAssertEqual(rect.height, expected.height, accuracy: 0.5, "height", file: file, line: line)
     }
 }
+
+
+class MiddleFourthCyclingTests: XCTestCase {
+    func testPositionModeCyclesTheMiddleFourthsWithoutChangingSize() {
+        withMode(.resizeAndCycleQuadrants) {
+            let landscape = CGRect(x: 20, y: 40, width: 800, height: 400)
+            let portrait = CGRect(x: 20, y: 40, width: 400, height: 800)
+            for (action, order) in [(WindowAction.secondFourth, [1, 2, 3, 0, 1]),
+                                    (WindowAction.thirdFourth, [2, 3, 0, 1, 2])] {
+                XCTAssertEqual(repeatAction(action, in: landscape, count: 5), order.map {
+                    CGRect(x: 20 + $0 * 200, y: 40, width: 200, height: 400)
+                })
+                XCTAssertEqual(repeatAction(action, in: portrait, count: 5), order.map {
+                    CGRect(x: 20, y: 640 - $0 * 200, width: 400, height: 200)
+                })
+            }
+        }
+    }
+
+    func testResizeAndDoNothingModesKeepTheirExistingBehavior() {
+        let frame = CGRect(x: 0, y: 0, width: 800, height: 400)
+        withMode(.resize) {
+            for action in [WindowAction.secondFourth, .thirdFourth] {
+                XCTAssertEqual(repeatAction(action, in: frame, count: 4).map(\.width), [200, 600, 400, 200])
+            }
+        }
+        withMode(.none) {
+            for action in [WindowAction.secondFourth, .thirdFourth] {
+                let results = repeatAction(action, in: frame, count: 4)
+                XCTAssertEqual(results, Array(repeating: results[0], count: 4))
+            }
+        }
+    }
+
+    private func repeatAction(_ action: WindowAction, in frame: CGRect, count: Int) -> [CGRect] {
+        var lastAction: RectangleAction?
+        let calculation = WindowCalculationFactory.calculationsByAction[action]!
+        return (0..<count).map { _ in
+            let result = calculation.calculateRect(
+                RectCalculationParameters(window: Window(id: 1, rect: frame),
+                                          visibleFrameOfScreen: frame,
+                                          action: action,
+                                          lastAction: lastAction)
+            )
+            lastAction = RectangleAction(action: action, subAction: result.subAction, rect: result.rect)
+            return result.rect
+        }
+    }
+
+    private func withMode(_ mode: SubsequentExecutionMode, _ body: () -> Void) {
+        let saved = Defaults.subsequentExecutionMode.value
+        defer { Defaults.subsequentExecutionMode.value = saved }
+        Defaults.subsequentExecutionMode.value = mode
+        body()
+    }
+}
