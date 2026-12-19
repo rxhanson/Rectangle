@@ -2,6 +2,33 @@
 
 import Cocoa
 
+// MARK: - Large display detection
+//
+// Automatically exposes the "Extra" window sizes (eighths, including the
+// full-height vertical eighths) on displays that are physically wide
+// enough to benefit from an 8-way grid, e.g. a 40" 5120x2160 ultrawide
+// or any 5K display (5120 px wide, whether HiDPI @2x or native @1x).
+enum LargeDisplayDetection {
+
+    static func maximumPixelWidth(screens: [NSScreen] = NSScreen.screens) -> Int {
+        screens.map { Int(($0.frame.width * $0.backingScaleFactor).rounded()) }.max() ?? 0
+    }
+
+    /// True when at least one connected display's physical pixel width
+    /// reaches the configured threshold (defaults to 5120 px).
+    /// Enabled by default; users can opt out via extraSizesOnLargeDisplays.
+    static var isLargeDisplayAvailable: Bool {
+        guard Defaults.extraSizesOnLargeDisplays.enabled ?? true else { return false }
+        return maximumPixelWidth() >= Defaults.extraSizesMinPixelWidth.value
+    }
+
+    /// Effective visibility of additional sizes in menus: either the user
+    /// turned them on manually, or a large display was detected.
+    static var showAdditionalSizes: Bool {
+        Defaults.showAdditionalSizesInMenu.userEnabled || isLargeDisplayAvailable
+    }
+}
+
 class ScreenDetection {
 
     private let availableScreens: () -> [NSScreen]

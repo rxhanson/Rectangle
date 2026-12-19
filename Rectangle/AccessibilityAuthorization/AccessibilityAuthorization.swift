@@ -11,6 +11,11 @@ class AccessibilityAuthorization: ObservableObject {
     @discardableResult
     public func checkAccessibility(completion: @escaping () -> Void) -> Bool {
         if !AXIsProcessTrusted() {
+            // Prompting through the system API also registers Rectangle in
+            // the Accessibility list, so it does not have to be added with
+            // the + button by hand.
+            let promptKey = kAXTrustedCheckOptionPrompt.takeRetainedValue() as String
+            AXIsProcessTrustedWithOptions([promptKey: true] as CFDictionary)
             showWindow(completion: completion)
             startPolling(completion: completion)
             return false
