@@ -412,6 +412,13 @@ struct BehaviorSettingsView: View {
                         Toggle("Preserve side axis size for half actions, similar to Windows", isOn: $viewModel.halvesPreserveOtherAxisSize)
                         Toggle("Fit remaining space on side actions", isOn: $viewModel.fitBesideSnappedWindows)
                             .accessibilityIdentifier("fitBesideSnappedWindows")
+                        VStack(alignment: .leading, spacing: 2) {
+                            Toggle("Raise tiled windows together", isOn: $viewModel.raiseTiledWindowsTogether)
+                                .accessibilityIdentifier("raiseTiledWindowsTogether")
+                            Text("Switching to a window brings forward the windows tiled together with it")
+                                .font(.caption)
+                                .foregroundColor(.secondary)
+                        }
                         Toggle("Show warning when windows cannot be resized small enough", isOn: $viewModel.showMinimumWindowSizeWarning)
                         Toggle("Show *Extra* shortcuts in menu", isOn: $viewModel.showAdditionalSizesInMenu)
                         VStack(alignment: .leading, spacing: 2) {

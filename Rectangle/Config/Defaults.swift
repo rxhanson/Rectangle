@@ -19,6 +19,7 @@ class Defaults {
     static let layoutHelperDenseGrids = BoolDefault(key: "layoutHelperDenseGrids")
     static let cooperativeCornerResize = BoolDefault(key: "cooperativeCornerResize")
     static let fitBesideSnappedWindows = BoolDefault(key: "fitBesideSnappedWindows")
+    static let raiseTiledWindowsTogether = BoolDefault(key: "raiseTiledWindowsTogether")
     static let experimentalWindowAnimations = BoolDefault(key: "experimentalWindowAnimations")
     static let showMinimumWindowSizeWarning = OptionalBoolDefault(key: "showMinimumWindowSizeWarning")
     static let allowAnyShortcut = BoolDefault(key: "allowAnyShortcut")
@@ -165,6 +166,7 @@ class Defaults {
         layoutHelperKeyboard,
         layoutHelperCloseButton,
         layoutHelperDenseGrids,
+        raiseTiledWindowsTogether,
         experimentalWindowAnimations,
         allowAnyShortcut,
         windowSnapping,
