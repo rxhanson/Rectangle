@@ -251,6 +251,22 @@ final class TitleBarTabButtonPressSchedulingTests: XCTestCase {
         press.stop()
     }
 
+    func testRapidClicksCapInFlightLookups() throws {
+        let worker = DispatchQueue(label: "titlebar-test-cap")
+        let lookedUp = expectation(description: "lookups capped")
+        lookedUp.expectedFulfillmentCount = 4
+        lookedUp.assertForOverFulfill = true
+        let press = TitleBarTabButtonPress(worker: worker, applicationForClick: { _, _ in
+            lookedUp.fulfill()
+            return nil
+        })
+        worker.suspend()
+        for _ in 0..<6 { press.handle(try mouseEvent(.leftMouseDown)) {} }
+        worker.resume()
+        wait(for: [lookedUp], timeout: 1)
+        press.stop()
+    }
+
     func testNewClickSkipsOldLookupAndResolvesTheNewEventWindow() throws {
         let worker = DispatchQueue(label: "titlebar-test-replacement")
         let lookedUp = expectation(description: "only replacement click resolved")
@@ -287,6 +303,24 @@ final class TitleBarHitTestApplicationTests: XCTestCase {
     func testUnknownWindowDoesNotFallBackToSystemWideHitTesting() {
         XCTAssertNil(TitleBarManager.hitTestApplication(window: 0))
         XCTAssertNil(TitleBarManager.hitTestApplication(window: CGWindowID.max))
+    }
+
+    func testInspectionBandIsRelativeToTheWindowTop() {
+        let windows = [
+            CGRect(x: 0, y: 25, width: 800, height: 600),        // top left of the main display
+            CGRect(x: 1200, y: 700, width: 700, height: 400),    // bottom right quadrant
+            CGRect(x: -1500, y: -1000, width: 1200, height: 800) // display above and left
+        ]
+        for window in windows {
+            XCTAssertTrue(TitleBarManager.isWithinTitleBarInspectionBand(
+                point: CGPoint(x: window.midX, y: window.minY + 20), windowBounds: window), "\(window)")
+            XCTAssertTrue(TitleBarManager.isWithinTitleBarInspectionBand(
+                point: CGPoint(x: window.midX, y: window.minY + 120), windowBounds: window), "\(window)")
+            XCTAssertFalse(TitleBarManager.isWithinTitleBarInspectionBand(
+                point: CGPoint(x: window.midX, y: window.minY + 121), windowBounds: window), "\(window)")
+            XCTAssertFalse(TitleBarManager.isWithinTitleBarInspectionBand(
+                point: CGPoint(x: window.midX, y: window.minY - 5), windowBounds: window), "\(window)")
+        }
     }
 
 }
@@ -420,6 +454,42 @@ class TitleBarClickSequenceTests: XCTestCase {
         XCTAssertTrue(TitleBarManager.hitsTabOverlay(overlay, parent: parent, at: CGPoint(x: 365, y: 70), value: value))
         XCTAssertFalse(TitleBarManager.hitsTabOverlay(overlay, parent: parent, at: CGPoint(x: 410, y: 70), value: value))
         XCTAssertFalse(TitleBarManager.isInteractiveTitleBarRoleChain(["AXGroup", "AXWebArea"], hitsTab: true))
+    }
+
+    func testChromeOverlaySearchesTabsWithoutReadingEveryFrame() {
+        let parent = AXUIElementCreateApplication(101)
+        let overlay = AXUIElementCreateApplication(102)
+        let group = AXUIElementCreateApplication(103)
+        let tabs = (0..<64).map { AXUIElementCreateApplication(pid_t(200 + $0)) }
+        for layout in ["ltr", "rtl", "vertical"] {
+            var frameReads = 0
+            func frame(of index: Int) -> CGRect {
+                let slot = CGFloat(layout == "rtl" ? tabs.count - 1 - index : index)
+                return layout == "vertical"
+                    ? CGRect(x: 0, y: 50 + slot * 30, width: 200, height: 28)
+                    : CGRect(x: 100 + slot * 30, y: 50, width: 28, height: 40)
+            }
+            func value(_ element: AXUIElement, _ attribute: String) -> CFTypeRef? {
+                if CFEqual(element, parent), attribute == "AXChildren" { return [group, overlay] as CFArray }
+                if CFEqual(element, group) {
+                    return attribute == "AXChildren" ? tabs as CFArray : kAXTabGroupRole as CFString
+                }
+                guard let index = tabs.firstIndex(where: { CFEqual($0, element) }) else { return nil }
+                if attribute == "AXRole" { return kAXRadioButtonRole as CFString }
+                frameReads += 1
+                var rect = frame(of: index)
+                return AXValueCreate(.cgRect, &rect)
+            }
+            for index in [0, 17, 41, 63] {
+                let tab = frame(of: index)
+                frameReads = 0
+                XCTAssertTrue(TitleBarManager.hitsTabOverlay(overlay, parent: parent,
+                                                             at: CGPoint(x: tab.midX, y: tab.midY), value: value), layout)
+                XCTAssertLessThanOrEqual(frameReads, 9, layout)
+                let gap = layout == "vertical" ? CGPoint(x: tab.midX, y: tab.maxY + 1) : CGPoint(x: tab.maxX + 1, y: tab.midY)
+                XCTAssertFalse(TitleBarManager.hitsTabOverlay(overlay, parent: parent, at: gap, value: value), layout)
+            }
+        }
     }
 }
 

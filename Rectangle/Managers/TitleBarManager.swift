@@ -149,14 +149,25 @@ class TitleBarManager {
         guard let siblings = value(parent, kAXChildrenAttribute) as? [AXUIElement],
               siblings.count == 2, let group = siblings.first(where: { !CFEqual($0, element) }),
               value(group, kAXRoleAttribute) as? String == kAXTabGroupRole,
-              let tabs = value(group, kAXChildrenAttribute) as? [AXUIElement] else { return false }
-        for tab in tabs {
-            guard let raw = value(tab, "AXFrame"), CFGetTypeID(raw) == AXValueGetTypeID() else { continue }
+              let tabs = value(group, kAXChildrenAttribute) as? [AXUIElement], !tabs.isEmpty else { return false }
+        func frame(_ index: Int) -> CGRect? {
+            guard let raw = value(tabs[index], "AXFrame"), CFGetTypeID(raw) == AXValueGetTypeID() else { return nil }
             var frame = CGRect.zero
-            if AXValueGetValue(raw as! AXValue, .cgRect, &frame), frame.contains(point),
-               let role = value(tab, kAXRoleAttribute) as? String, tabRoles.contains(role) {
-                return true
+            return AXValueGetValue(raw as! AXValue, .cgRect, &frame) ? frame : nil
+        }
+        // Tabs are in visual order, so search them rather than reading every frame.
+        guard let first = frame(0), let last = tabs.count == 1 ? first : frame(tabs.count - 1) else { return false }
+        let vertical = abs(last.midY - first.midY) > abs(last.midX - first.midX)
+        let reversed = vertical ? last.midY < first.midY : last.midX < first.midX
+        var low = 0, high = tabs.count - 1
+        while low <= high {
+            let mid = (low + high) / 2
+            guard let tabFrame = mid == 0 ? first : mid == tabs.count - 1 ? last : frame(mid) else { return false }
+            if tabFrame.contains(point) {
+                return (value(tabs[mid], kAXRoleAttribute) as? String).map(tabRoles.contains) == true
             }
+            let before = vertical ? point.y < tabFrame.minY : point.x < tabFrame.minX
+            if before != reversed { high = mid - 1 } else { low = mid + 1 }
         }
         return false
     }
@@ -228,6 +239,7 @@ final class TitleBarTabButtonPress {
     private let applicationForClick: (CGWindowID, CGPoint) -> AXUIElement?
     private let hitTest: (AXUIElement, CGPoint, TitleBarClickSequence.Click) -> Bool
     private let sequence = TitleBarClickSequence()
+    private var inFlightReads = 0
 
     init(worker: DispatchQueue = DispatchQueue(label: "com.knollsoft.Rectangle.titlebar-button", qos: .userInitiated, attributes: .concurrent),
          applicationForClick: @escaping (CGWindowID, CGPoint) -> AXUIElement? = TitleBarManager.hitTestApplication,
@@ -265,7 +277,9 @@ final class TitleBarTabButtonPress {
         if event.type == .leftMouseDown {
             sequence.mouseDown(window: window, point: point, time: pressTime,
                                count: event.clickCount, interval: NSEvent.doubleClickInterval)
-            guard let click = sequence.beginRead() else { return }
+            // Cap reads so a hung app can't tie up worker threads during rapid clicking.
+            guard inFlightReads < 4, let click = sequence.beginRead() else { return }
+            inFlightReads += 1
             worker.async { [weak self, applicationForClick, hitTest] in
                 let positive: Bool
                 if !click.isCancelled, let app = applicationForClick(window, point), !click.isCancelled {
@@ -274,7 +288,9 @@ final class TitleBarTabButtonPress {
                     positive = false
                 }
                 DispatchQueue.main.async { [weak self] in
-                    self?.sequence.endRead(click, positive: positive)
+                    guard let self else { return }
+                    self.inFlightReads -= 1
+                    self.sequence.endRead(click, positive: positive)
                 }
             }
         } else if event.clickCount == 2 {
