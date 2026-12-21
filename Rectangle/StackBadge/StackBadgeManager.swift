@@ -19,6 +19,11 @@ class StackBadgeManager {
     private var lastMoveTime: TimeInterval = 0
     private var dwellFired = false
     private var generation = 0
+    /// When the pointer last left the open list, while it is still off it.
+    private var leftVisibleUIAt: TimeInterval?
+    /// The system's mouse-down count when the pointer left the list, so a
+    /// click made off the list can close it without waiting out the delay.
+    private var mouseDownsWhenLeft: UInt32 = 0
 
     private var listWindow: StackBadgeListPanel?
     private var visibleUIFrames = [CGRect]()
@@ -186,9 +191,14 @@ class StackBadgeManager {
             generation += 1
             if !visibleUIFrames.isEmpty {
                 if !isInsideVisibleUI(location) {
-                    dismiss()
+                    if leftVisibleUIAt == nil {
+                        leftVisibleUIAt = ProcessInfo.processInfo.systemUptime
+                        mouseDownsWhenLeft = Self.mouseDownCount()
+                    }
+                    dismissIfLeaveDelayPassed()
                     return
                 }
+                leftVisibleUIAt = nil
                 // Only once the list is staying: a list on its way out must
                 // not take the keyboard on the way.
                 takeListKeyIfCursorIsOnIt(at: location)
@@ -202,6 +212,12 @@ class StackBadgeManager {
         // see.
         if listWindow != nil, listWindow?.isVisible != true {
             dismiss()
+            return
+        }
+        // A pointer resting outside the list still has to close it once the
+        // leave delay runs out; no further movement is coming to do it.
+        if leftVisibleUIAt != nil {
+            dismissIfLeaveDelayPassed()
             return
         }
         takeListKeyIfCursorIsOnIt(at: location)
@@ -222,6 +238,31 @@ class StackBadgeManager {
         guard let corner = StackBadgeGeometry.corner(near: location, in: corners, zone: zone) else { return }
 
         query(corner: corner, screenFrame: screenFrame)
+    }
+
+    /// The list closes once the pointer has been off it for the chosen
+    /// delay - at once when that is zero, which was the only behavior
+    /// before the setting existed - or as soon as a click lands off it.
+    private func dismissIfLeaveDelayPassed() {
+        guard let leftAt = leftVisibleUIAt else { return }
+        // A click anywhere off the list means it is no longer wanted.
+        if Self.mouseDownCount() != mouseDownsWhenLeft {
+            dismiss()
+            return
+        }
+        let delay = TimeInterval(max(0, Defaults.stackListLeaveDelay.value))
+        if ProcessInfo.processInfo.systemUptime - leftAt >= delay {
+            dismiss()
+        }
+    }
+
+    /// Mouse-down events of every button the window server has seen. Polled
+    /// from the tick, so no event tap or monitor is needed, and a click
+    /// shorter than the tick interval is still counted.
+    private static func mouseDownCount() -> UInt32 {
+        [CGEventType.leftMouseDown, .rightMouseDown, .otherMouseDown].reduce(UInt32(0)) {
+            $0 &+ CGEventSource.counterForEventType(.combinedSessionState, eventType: $1)
+        }
     }
 
     private func isInsideVisibleUI(_ location: CGPoint) -> Bool {
@@ -349,6 +390,7 @@ class StackBadgeManager {
         awaitingKeyAfterRaise = false
         list?.orderOut(nil)
         visibleUIFrames = []
+        leftVisibleUIAt = nil
     }
 
     /// A visible list only owns the keyboard while the pointer is over it.

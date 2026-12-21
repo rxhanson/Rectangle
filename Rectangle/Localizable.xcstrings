@@ -379,6 +379,21 @@
     "Stack all windows" : {
 
     },
+    "Close list after cursor leaves" : {
+
+    },
+    "Immediately" : {
+
+    },
+    "1 second" : {
+
+    },
+    "%lld seconds" : {
+
+    },
+    "A delay lets the cursor slip off the list and come back without reopening it" : {
+
+    },
     "▶︎ ⋯" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
