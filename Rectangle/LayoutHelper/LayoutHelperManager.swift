@@ -182,11 +182,9 @@ final class LayoutHelperManager {
         }
     }
 
-    static func resolveSnapScreen(explicit: NSScreen?,
-                                  axFrame: CGRect?,
-                                  screens: [NSScreen] = NSScreen.screens) -> NSScreen? {
+    private static func resolveSnapScreen(explicit: NSScreen?, axFrame: CGRect?) -> NSScreen? {
         explicit
-            ?? axFrame.flatMap { ScreenDetection().screenContaining($0, screens: screens) }
+            ?? axFrame.flatMap { ScreenDetection().screenContaining($0, screens: NSScreen.screens) }
             ?? NSScreen.main
     }
 
