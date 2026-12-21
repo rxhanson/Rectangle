@@ -45,6 +45,8 @@ class ShortcutManager {
     private let missionControlActiveProvider: () -> Bool
     private let ignoreShortcutsInMissionControlProvider: () -> Bool
     private let windowUnderCursorProvider: (MouseButtonPress) -> AccessibilityElement?
+    private let frontmostAppNotAllowedProvider: () -> String?
+    private let appAccessRequester: (String) -> Bool
     private let scheduler: ShortcutRebindScheduler
     private let todoSessionStateChanged: (Bool) -> Void
     private var boundShortcutActions = Set<WindowAction>()
@@ -73,6 +75,8 @@ class ShortcutManager {
         windowUnderCursorProvider: @escaping (MouseButtonPress) -> AccessibilityElement? = { press in
             AccessibilityElement.getWindowElementUnderCursor(at: press.location, eventWindowID: press.windowId)
         },
+        frontmostAppNotAllowedProvider: @escaping () -> String? = { AppControlAccess.frontmostAppNotAllowed() },
+        appAccessRequester: @escaping (String) -> Bool = { AppControlAccess.requestAccess(to: $0) },
         scheduler: @escaping ShortcutRebindScheduler = { action in
             DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(100), execute: action)
         },
@@ -93,6 +97,8 @@ class ShortcutManager {
         self.missionControlActiveProvider = missionControlActiveProvider
         self.ignoreShortcutsInMissionControlProvider = ignoreShortcutsInMissionControlProvider
         self.windowUnderCursorProvider = windowUnderCursorProvider
+        self.frontmostAppNotAllowedProvider = frontmostAppNotAllowedProvider
+        self.appAccessRequester = appAccessRequester
         self.scheduler = scheduler
         self.todoSessionStateChanged = todoSessionStateChanged
         self.sessionIsActive = activeStateProvider()
@@ -249,6 +255,10 @@ class ShortcutManager {
             return
         }
 
+        if parameters.windowElement == nil, frontmostAppIsNotAllowed(for: parameters.action) {
+            return
+        }
+
         Notification.Name.windowActionWillExecute.post(object: parameters)
 
         if MultiWindowManager.execute(parameters: parameters) {
@@ -311,7 +321,22 @@ class ShortcutManager {
         }
     }
 
+    /// On macOS 27.3, Rectangle may be allowed to control only the apps the
+    /// user chose (#1974). An action on the frontmost window of any other app
+    /// would fail, so this asks for access to that app instead and returns true.
+    private func frontmostAppIsNotAllowed(for action: WindowAction) -> Bool {
+        guard let bundleIdentifier = frontmostAppNotAllowedProvider() else { return false }
+        Logger.log("Not allowed to control \(bundleIdentifier), so \(action.name) didn't run")
+        if !appAccessRequester(bundleIdentifier) {
+            NSSound.beep()
+        }
+        return true
+    }
+
     private func executeCycle(_ group: ShortcutCycle.Group, windowUnderCursor: AccessibilityElement? = nil) {
+        if windowUnderCursor == nil, frontmostAppIsNotAllowed(for: group.representativeAction) {
+            return
+        }
         guard let windowElement = windowUnderCursor ?? AccessibilityElement.getFrontWindowElement(),
               let windowId = windowElement.getWindowId()
         else {

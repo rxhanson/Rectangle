@@ -87,6 +87,8 @@ class ShortcutManagerSessionTests: XCTestCase {
         let appDisabled: ValueBox<Bool>
         let missionControlActive: ValueBox<Bool>
         let ignoreShortcutsInMissionControl: ValueBox<Bool>
+        let frontmostAppNotAllowed: ValueBox<String?>
+        let accessRequests: ValueBox<[String]>
         let scheduler: SchedulerSpy
         let todoSessionStates: ValueBox<[Bool]>
     }
@@ -100,6 +102,7 @@ class ShortcutManagerSessionTests: XCTestCase {
         appDisabled: Bool = false,
         missionControlActive: Bool = false,
         ignoreShortcutsInMissionControl: Bool = true,
+        frontmostAppNotAllowed: String? = nil,
         shortcuts: [WindowAction: MASShortcut]? = nil,
         windowManager: WindowManager = WindowManager(),
         screenDetection: ScreenDetection = ScreenDetection(),
@@ -113,6 +116,8 @@ class ShortcutManagerSessionTests: XCTestCase {
         let appDisabled = ValueBox(appDisabled)
         let missionControlActive = ValueBox(missionControlActive)
         let ignoreShortcutsInMissionControl = ValueBox(ignoreShortcutsInMissionControl)
+        let frontmostAppNotAllowed = ValueBox(frontmostAppNotAllowed)
+        let accessRequests = ValueBox<[String]>([])
         let scheduler = SchedulerSpy()
         let todoSessionStates = ValueBox<[Bool]>([])
         let manager = ShortcutManager(
@@ -128,6 +133,11 @@ class ShortcutManagerSessionTests: XCTestCase {
             missionControlActiveProvider: { missionControlActive.value },
             ignoreShortcutsInMissionControlProvider: { ignoreShortcutsInMissionControl.value },
             windowUnderCursorProvider: { _ in windowUnderCursor },
+            frontmostAppNotAllowedProvider: { frontmostAppNotAllowed.value },
+            appAccessRequester: { bundleIdentifier in
+                accessRequests.value.append(bundleIdentifier)
+                return true
+            },
             scheduler: { scheduler.schedule($0) },
             todoSessionStateChanged: { todoSessionStates.value.append($0) }
         )
@@ -142,6 +152,8 @@ class ShortcutManagerSessionTests: XCTestCase {
             appDisabled: appDisabled,
             missionControlActive: missionControlActive,
             ignoreShortcutsInMissionControl: ignoreShortcutsInMissionControl,
+            frontmostAppNotAllowed: frontmostAppNotAllowed,
+            accessRequests: accessRequests,
             scheduler: scheduler,
             todoSessionStates: todoSessionStates
         )
@@ -597,6 +609,72 @@ class ShortcutManagerSessionTests: XCTestCase {
             harness.notificationCenter.post(name: WindowAction.leftHalf.notificationName, object: ExecutionParameters(.leftHalf))
             XCTAssertEqual(windowManager.executedParameters.map(\.action), [.leftHalf],
                            "Re-enabling the default holds the next shortcut back")
+        }
+    }
+
+    /// On macOS 27.3, Rectangle can be allowed to control only the apps the user
+    /// chose (#1974). An action on the frontmost window of another app asks for
+    /// access to that app instead of running, and isn't announced as executing.
+    func testActionAsksForAccessToAFrontmostAppRectangleCannotControl() throws {
+        try withExecutionSettings(pointerTargeting: false) {
+            let windowManager = CapturingWindowManager()
+            let harness = makeHarness(frontmostAppNotAllowed: "com.example.notes", windowManager: windowManager)
+            var announced = [WindowAction]()
+            let observer = Notification.Name.windowActionWillExecute.onPost { notification in
+                if let parameters = notification.object as? ExecutionParameters {
+                    announced.append(parameters.action)
+                }
+            }
+            defer { NotificationCenter.default.removeObserver(observer) }
+            var completed = false
+
+            harness.notificationCenter.post(name: WindowAction.leftHalf.notificationName,
+                                            object: ExecutionParameters(.leftHalf, completion: { completed = true }))
+            XCTAssertTrue(windowManager.executedParameters.isEmpty)
+            XCTAssertTrue(announced.isEmpty)
+            XCTAssertEqual(harness.accessRequests.value, ["com.example.notes"])
+            XCTAssertTrue(completed, "A request that doesn't run still gets its completion")
+
+            harness.frontmostAppNotAllowed.value = nil
+            harness.notificationCenter.post(name: WindowAction.leftHalf.notificationName, object: ExecutionParameters(.leftHalf))
+            XCTAssertEqual(windowManager.executedParameters.map(\.action), [.leftHalf])
+            XCTAssertEqual(announced, [.leftHalf])
+            XCTAssertEqual(harness.accessRequests.value, ["com.example.notes"], "An allowed app isn't asked about")
+        }
+    }
+
+    /// A shortcut that cycles through several actions looks up the frontmost
+    /// window itself, so it checks access to the frontmost app first too.
+    func testCycleShortcutAsksForAccessToAFrontmostAppRectangleCannotControl() throws {
+        try withExecutionSettings(pointerTargeting: false) {
+            let mouseButton = mouseButtonShortcut(3, [.option])
+            let windowManager = CapturingWindowManager()
+            let harness = makeHarness(frontmostAppNotAllowed: "com.example.notes",
+                                      shortcuts: [.centerHalf: mouseButton, .centerThird: mouseButton],
+                                      windowManager: windowManager)
+
+            try press(mouseButton, in: harness)
+
+            XCTAssertTrue(windowManager.executedParameters.isEmpty)
+            XCTAssertEqual(harness.accessRequests.value, ["com.example.notes"])
+        }
+    }
+
+    /// Requests that name their window, like drag-to-snap and the title bar,
+    /// don't act on the frontmost app, so its access isn't checked.
+    func testActionOnAGivenWindowSkipsTheFrontmostAppAccessCheck() throws {
+        try withExecutionSettings(pointerTargeting: false) {
+            let window = TestWindow(windowId: 987_004)
+            let screen = try XCTUnwrap(NSScreen.screens.first)
+            let windowManager = CapturingWindowManager()
+            let harness = makeHarness(frontmostAppNotAllowed: "com.example.notes", windowManager: windowManager)
+
+            harness.notificationCenter.post(name: WindowAction.leftHalf.notificationName,
+                                            object: ExecutionParameters(.leftHalf, screen: screen, windowElement: window,
+                                                                        windowId: 987_004, source: .dragToSnap))
+
+            XCTAssertEqual(windowManager.executedParameters.map(\.source), [.dragToSnap])
+            XCTAssertTrue(harness.accessRequests.value.isEmpty)
         }
     }
 

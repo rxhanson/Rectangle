@@ -167,8 +167,13 @@ private struct ProtectionOverrideStepsView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             StepRow(number: 1, text: String(localized: "In System Settings, go to Privacy & Security → System & App Protection Override, click +, and choose Rectangle from the menu. If it isn't there, find it in your Applications folder."))
-            StepRow(number: 2, text: String(localized: "Click “Override System Protections”. Rectangle needs to work with the windows of all your apps, so “Choose Apps” isn't enough."))
+            StepRow(number: 2, text: String(localized: "Click “Override System Protections” so Rectangle can work with the windows of all your apps."))
             StepRow(number: 3, text: String(localized: "Click OK on each of the five items, then click “Allow System & App Protection Override”."))
+
+            Text("To let Rectangle work only with certain apps, click “Choose Apps” in step 2 instead and pick them. When you use a Rectangle shortcut in another app, you'll be asked whether to allow it.")
+                .font(.system(size: 12))
+                .foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
