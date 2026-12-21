@@ -16778,7 +16778,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tiers du haut"
+            "value" : "Premier tiers"
           }
         },
         "hi" : {
@@ -17170,7 +17170,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deux tiers du haut"
+            "value" : "Deux premiers tiers"
           }
         },
         "hi" : {
@@ -22872,7 +22872,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tiers du bas"
+            "value" : "Dernier tiers"
           }
         },
         "hi" : {
@@ -23264,7 +23264,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deux tiers du bas"
+            "value" : "Deux derniers tiers"
           }
         },
         "hi" : {
