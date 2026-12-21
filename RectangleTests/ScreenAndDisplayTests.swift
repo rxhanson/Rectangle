@@ -903,6 +903,38 @@ final class ScreenOrderingTests: XCTestCase {
         override func isEqual(_ object: Any?) -> Bool { (object as AnyObject?) === self }
     }
 
+    func testStackedDisplaysPreferTitleBarEvenWhenMostOfWindowIsBelow() {
+        let bottom = TestScreen(CGRect(x: 0, y: 0, width: 1440, height: 800))
+        let top = TestScreen(CGRect(x: 0, y: 800, width: 1440, height: 900))
+        let window = CGRect(x: 100, y: 150, width: 800, height: 900).screenFlipped
+
+        XCTAssertTrue(ScreenDetection().screenContaining(window, screens: [bottom, top]) === top)
+    }
+
+    func testOffsetDisplaysPreferTheOneContainingTheTitleBar() {
+        let short = TestScreen(CGRect(x: 0, y: 0, width: 1000, height: 800))
+        let tall = TestScreen(CGRect(x: 1000, y: 0, width: 1000, height: 1200))
+        let window = CGRect(x: 300, y: 100, width: 1000, height: 900).screenFlipped
+
+        XCTAssertTrue(ScreenDetection().screenContaining(window, screens: [short, tall]) === tall)
+    }
+
+    func testWindowFlushWithStackedDisplayBoundaryStaysOnLowerDisplay() {
+        let bottom = TestScreen(CGRect(x: 0, y: 0, width: 1440, height: 800))
+        let top = TestScreen(CGRect(x: 0, y: 800, width: 1440, height: 900))
+        let window = CGRect(x: 100, y: -100, width: 800, height: 900).screenFlipped
+
+        XCTAssertTrue(ScreenDetection().screenContaining(window, screens: [bottom, top]) === bottom)
+    }
+
+    func testOffscreenTitleBarFallsBackToLargestWindowOverlap() {
+        let left = TestScreen(CGRect(x: 0, y: 0, width: 1000, height: 800))
+        let right = TestScreen(CGRect(x: 1000, y: 0, width: 1000, height: 800))
+        let window = CGRect(x: 800, y: 100, width: 800, height: 800).screenFlipped
+
+        XCTAssertTrue(ScreenDetection().screenContaining(window, screens: [left, right]) === right)
+    }
+
     private func withYThenMinX(_ body: () -> Void) {
         let saved = Defaults.screensOrderedByX.value
         Defaults.screensOrderedByX.value = .yThenMinX
