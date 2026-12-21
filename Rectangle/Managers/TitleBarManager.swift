@@ -3,6 +3,20 @@
 import Foundation
 
 class TitleBarManager {
+    private static let maxTitleBarInspectionHeight: CGFloat = 120
+    private static let interactiveControlRoles: Set<String> = [
+        kAXButtonRole as String,
+        kAXPopUpButtonRole as String,
+        kAXMenuButtonRole as String,
+        kAXCheckBoxRole as String,
+        kAXDisclosureTriangleRole as String,
+        "AXSegmentedControl"
+    ]
+    private static let tabRoles: Set<String> = [
+        kAXRadioButtonRole as String,
+        "AXTab"
+    ]
+
     private var eventMonitor: EventMonitor!
     private var lastEventNumber: Int?
     private let tabButtonPress = TitleBarTabButtonPress()
@@ -20,7 +34,6 @@ class TitleBarManager {
     
     private func toggleListening() {
         if WindowAction(rawValue: Defaults.doubleClickTitleBar.value - 1) != nil {
-            tabButtonPress.start()
             if !eventMonitor.running { eventMonitor.start() }
         } else {
             tabButtonPress.stop()
@@ -30,12 +43,13 @@ class TitleBarManager {
     
     private func handle(_ event: NSEvent) {
         let location = event.cgEvent?.location ?? NSEvent.mouseLocation.screenFlipped
+        let expectedWindow = TitleBarTabButtonPress.eventWindowID(for: event)
         tabButtonPress.handle(event) { [weak self] in
-            self?.handleDoubleClick(event, at: location)
+            self?.handleDoubleClick(event, at: location, expectedWindow: expectedWindow)
         }
     }
 
-    private func handleDoubleClick(_ event: NSEvent, at location: CGPoint) {
+    private func handleDoubleClick(_ event: NSEvent, at location: CGPoint, expectedWindow: CGWindowID) {
         guard
             event.type == .leftMouseUp,
             event.clickCount == 2,
@@ -46,6 +60,9 @@ class TitleBarManager {
             let windowElement = element.windowElement,
             var titleBarFrame = windowElement.titleBarFrame
         else {
+            return
+        }
+        if expectedWindow != 0, let actualWindow = windowElement.windowId, actualWindow != expectedWindow {
             return
         }
         lastEventNumber = event.eventNumber
@@ -67,7 +84,8 @@ class TitleBarManager {
         }
         guard
             titleBarFrame.contains(location),
-            element.isWindow == true || element.isToolbar == true || element.isGroup == true || element.isTabGroup == true || element.isStaticText == true || isTitleBarSpacer
+            element.isWindow == true || element.isToolbar == true || element.isGroup == true || element.isTabGroup == true || element.isStaticText == true || isTitleBarSpacer,
+            !Self.isInsideInteractiveControl(element.axElement, window: windowElement.windowId, at: location)
         else {
             return
         }
@@ -86,15 +104,100 @@ class TitleBarManager {
         resolvedAction.postTitleBar(windowElement: windowElement, screen: clickedScreen)
     }
 
-    static func hitTestApplication(window: CGWindowID) -> AXUIElement? {
+    static func hitTestApplication(window: CGWindowID, at point: CGPoint? = nil) -> AXUIElement? {
         guard window != 0,
               let windows = CGWindowListCopyWindowInfo(.optionIncludingWindow, window) as? [[String: Any]],
               let info = windows.first(where: { ($0[kCGWindowNumber as String] as? NSNumber)?.uint32Value == window }),
               let pid = (info[kCGWindowOwnerPID as String] as? NSNumber)?.int32Value,
               pid > 0, pid != ProcessInfo.processInfo.processIdentifier else { return nil }
+        if let point,
+           let boundsDict = info[kCGWindowBounds as String] as? [String: Any],
+           let bounds = CGRect(dictionaryRepresentation: boundsDict as CFDictionary),
+           !isWithinTitleBarInspectionBand(point: point, windowBounds: bounds) {
+            return nil
+        }
         let application = AXUIElementCreateApplication(pid)
-        AXUIElementSetMessagingTimeout(application, 0.01)
+        AXUIElementSetMessagingTimeout(application, 0.05)
         return application
+    }
+
+    static func isWithinTitleBarInspectionBand(point: CGPoint, windowBounds: CGRect) -> Bool {
+        !windowBounds.isNull
+            && !windowBounds.isEmpty
+            && windowBounds.contains(point)
+            && (point.y - windowBounds.minY) <= maxTitleBarInspectionHeight
+    }
+
+    static func isInteractiveTitleBarRoleChain(_ rolesBeforeWindow: [String], hitsTab: Bool = false) -> Bool {
+        guard !rolesBeforeWindow.contains("AXWebArea"),
+              !rolesBeforeWindow.contains(kAXScrollAreaRole as String) else { return false }
+        if hitsTab || rolesBeforeWindow.contains(where: { interactiveControlRoles.contains($0) }) {
+            return true
+        }
+        return rolesBeforeWindow.contains(where: { tabRoles.contains($0) })
+            && rolesBeforeWindow.contains(kAXTabGroupRole as String)
+    }
+
+    // Chrome can return a transparent AXGroup over the tabs. Its sibling
+    // AXTabGroup also covers gaps, so only suppress a hit on an actual tab.
+    static func hitsTabOverlay(_ element: AXUIElement, parent: AXUIElement, at point: CGPoint,
+                               value: (AXUIElement, String) -> CFTypeRef?) -> Bool {
+        guard let siblings = value(parent, kAXChildrenAttribute) as? [AXUIElement],
+              siblings.count == 2, let group = siblings.first(where: { !CFEqual($0, element) }),
+              value(group, kAXRoleAttribute) as? String == kAXTabGroupRole,
+              let tabs = value(group, kAXChildrenAttribute) as? [AXUIElement], !tabs.isEmpty else { return false }
+        func frame(_ index: Int) -> CGRect? {
+            guard let raw = value(tabs[index], "AXFrame"), CFGetTypeID(raw) == AXValueGetTypeID() else { return nil }
+            var frame = CGRect.zero
+            return AXValueGetValue(raw as! AXValue, .cgRect, &frame) ? frame : nil
+        }
+        // Tabs are in visual order, so search them rather than reading every frame.
+        guard let first = frame(0), let last = tabs.count == 1 ? first : frame(tabs.count - 1) else { return false }
+        let vertical = abs(last.midY - first.midY) > abs(last.midX - first.midX)
+        let reversed = vertical ? last.midY < first.midY : last.midX < first.midX
+        var low = 0, high = tabs.count - 1
+        while low <= high {
+            let mid = (low + high) / 2
+            guard let tabFrame = mid == 0 ? first : mid == tabs.count - 1 ? last : frame(mid) else { return false }
+            if tabFrame.contains(point) {
+                return (value(tabs[mid], kAXRoleAttribute) as? String).map(tabRoles.contains) == true
+            }
+            let before = vertical ? point.y < tabFrame.minY : point.x < tabFrame.minX
+            if before != reversed { high = mid - 1 } else { low = mid + 1 }
+        }
+        return false
+    }
+
+    static func isInsideInteractiveControl(_ element: AXUIElement, window: CGWindowID?,
+                                           at point: CGPoint, click: TitleBarClickSequence.Click? = nil) -> Bool {
+        let deadline = ProcessInfo.processInfo.systemUptime + (click == nil ? 0.04 : 0.08)
+        func value(_ ax: AXUIElement, _ attribute: String) -> CFTypeRef? {
+            let remaining = deadline - ProcessInfo.processInfo.systemUptime
+            guard remaining > 0, click?.isCancelled != true else { return nil }
+            AXUIElementSetMessagingTimeout(ax, Float(min(0.03, remaining)))
+            var value: CFTypeRef?
+            return AXUIElementCopyAttributeValue(ax, attribute as CFString, &value) == .success ? value : nil
+        }
+        defer { AXUIElementSetMessagingTimeout(element, 0) }
+        var node = element
+        var roles: [String] = []
+        var hitsTab = false
+        for _ in 0..<12 {
+            guard let role = value(node, kAXRoleAttribute) as? String else { return false }
+            // Emacs exposes its standard window as a text field.
+            if role == kAXWindowRole || (role == kAXTextFieldRole &&
+                value(node, kAXSubroleAttribute) as? String == kAXStandardWindowSubrole) {
+                return isInteractiveTitleBarRoleChain(roles, hitsTab: hitsTab) && (window == nil || node.getWindowId() == window)
+            }
+            guard let parent = value(node, kAXParentAttribute), CFGetTypeID(parent) == AXUIElementGetTypeID() else { return false }
+            let ancestor = parent as! AXUIElement
+            if roles.isEmpty, role == kAXGroupRole {
+                hitsTab = hitsTabOverlay(node, parent: ancestor, at: point, value: value)
+            }
+            roles.append(role)
+            node = ancestor
+        }
+        return false
     }
 
     static func screenForClick(at location: CGPoint, screens: [NSScreen]) -> NSScreen? {
@@ -125,189 +228,96 @@ extension TitleBarManager {
     }
 }
 
-/// Closing a tab can expose the title bar before mouse-up. Remember a confirmed
-/// tab-button press so that closing two tabs cannot trigger a title-bar double-click.
+/// Closing a tab can expose the title bar before mouse-up or during rapid click bursts.
+/// Remember confirmed tab/control presses across short bursts so consecutive closes cannot trigger a title-bar double-click.
 final class TitleBarTabButtonPress {
     private let worker: DispatchQueue
-    private let applicationForWindow: (CGWindowID) -> AXUIElement?
-    private var observer: AXObserver?
-    private var observedApplication: AXUIElement?
-    private var activation: NSObjectProtocol?
-    private var generation = UUID()
+    private let applicationForClick: (CGWindowID, CGPoint) -> AXUIElement?
+    private let hitTest: (AXUIElement, CGPoint, TitleBarClickSequence.Click) -> Bool
     private let sequence = TitleBarClickSequence()
-    private var pendingReads = 0
+    private var inFlightReads = 0
 
-    init(worker: DispatchQueue = DispatchQueue(label: "com.knollsoft.Rectangle.titlebar-button", qos: .userInitiated),
-         applicationForWindow: @escaping (CGWindowID) -> AXUIElement? = TitleBarManager.hitTestApplication) {
+    init(worker: DispatchQueue = DispatchQueue(label: "com.knollsoft.Rectangle.titlebar-button", qos: .userInitiated, attributes: .concurrent),
+         applicationForClick: @escaping (CGWindowID, CGPoint) -> AXUIElement? = TitleBarManager.hitTestApplication,
+         hitTest: @escaping (AXUIElement, CGPoint, TitleBarClickSequence.Click) -> Bool = TitleBarTabButtonPress.hitTestControl) {
         self.worker = worker
-        self.applicationForWindow = applicationForWindow
+        self.applicationForClick = applicationForClick
+        self.hitTest = hitTest
     }
 
-    func start() {
-        guard activation == nil else { return }
-        activation = NSWorkspace.shared.notificationCenter.addObserver(
-            forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main
-        ) { [weak self] notification in
-            let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
-            self?.observeApplication(app?.processIdentifier)
-        }
-        observeApplication(NSWorkspace.shared.frontmostApplication?.processIdentifier)
+    static func eventWindowID(for event: NSEvent) -> CGWindowID {
+        guard let cgEvent = event.cgEvent else { return 0 }
+        let raw = cgEvent.getIntegerValueField(.mouseEventWindowUnderMousePointerThatCanHandleThisEvent)
+        return CGWindowID(exactly: raw > 0 ? raw : cgEvent.getIntegerValueField(.mouseEventWindowUnderMousePointer)) ?? 0
     }
 
     func stop() {
-        if let activation { NSWorkspace.shared.notificationCenter.removeObserver(activation) }
-        activation = nil
-        removeObserver()
-    }
-
-    deinit { stop() }
-
-    private func resetClick() {
         sequence.reset()
     }
 
-    private func removeObserver() {
-        generation = UUID()
-        resetClick()
-        if let observer {
-            CFRunLoopRemoveSource(CFRunLoopGetMain(), AXObserverGetRunLoopSource(observer), .commonModes)
-        }
-        observer = nil
-        observedApplication = nil
-    }
-
-    private func observeApplication(_ pid: pid_t?) {
-        removeObserver()
-        guard let pid,
-              pid != ProcessInfo.processInfo.processIdentifier else { return }
-        register(pid: pid, generation: generation, attempt: 0)
-    }
-
-    private func register(pid: pid_t, generation: UUID, attempt: Int) {
-        worker.async { [weak self] in
-            guard let self else { return }
-            var observer: AXObserver?
-            let callback: AXObserverCallback = { observer, element, _, context in
-                guard let context else { return }
-                let owner = Unmanaged<TitleBarTabButtonPress>.fromOpaque(context).takeUnretainedValue()
-                let received = ProcessInfo.processInfo.systemUptime
-                // The matching mouse-down may still be queued on the main run loop.
-                DispatchQueue.main.async { [weak owner] in
-                    owner?.received(element, from: observer, at: received)
-                }
-            }
-            guard AXObserverCreate(pid, callback, &observer) == .success, let observer else { return }
-            let app = AXUIElementCreateApplication(pid)
-            AXUIElementSetMessagingTimeout(app, 0.03)
-            let result = AXObserverAddNotification(observer, app, kAXValueChangedNotification as CFString,
-                                                   Unmanaged.passUnretained(self).toOpaque())
-            guard result == .success else {
-                // Newly launched applications may not have an AX server ready yet.
-                if result == .cannotComplete, attempt < 4 {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.2 * pow(2, Double(attempt))) { [weak self] in
-                        guard let self, self.generation == generation else { return }
-                        self.register(pid: pid, generation: generation, attempt: attempt + 1)
-                    }
-                }
-                return
-            }
-            DispatchQueue.main.async { [weak self] in
-                guard let self, self.generation == generation else { return }
-                self.observer = observer
-                self.observedApplication = app
-                CFRunLoopAddSource(CFRunLoopGetMain(), AXObserverGetRunLoopSource(observer), .commonModes)
-            }
-        }
-    }
-
     func handle(_ event: NSEvent, completion: @escaping () -> Void) {
+        if event.type == .leftMouseDragged {
+            if let cgEvent = event.cgEvent {
+                sequence.mouseDragged(point: cgEvent.location)
+            }
+            return
+        }
         guard event.type == .leftMouseDown || event.type == .leftMouseUp,
-              let cgEvent = event.cgEvent else { resetClick(); return }
-        let raw = cgEvent.getIntegerValueField(.mouseEventWindowUnderMousePointerThatCanHandleThisEvent)
-        let window = CGWindowID(exactly: raw > 0 ? raw : cgEvent.getIntegerValueField(.mouseEventWindowUnderMousePointer)) ?? 0
+              let cgEvent = event.cgEvent else {
+            sequence.reset()
+            return
+        }
+        let window = Self.eventWindowID(for: event)
+        let point = cgEvent.location
+        let pressTime = event.timestamp
         if event.type == .leftMouseDown {
-            sequence.mouseDown(window: window, point: cgEvent.location, time: event.timestamp,
+            sequence.mouseDown(window: window, point: point, time: pressTime,
                                count: event.clickCount, interval: NSEvent.doubleClickInterval)
-            read(at: event.timestamp) { [applicationForWindow] click in
-                // Resolve the event's window off the input thread, never the current focus.
-                // The application lookup rejects self before any AX hit-testing.
-                guard let application = applicationForWindow(click.window), !click.isCancelled else { return false }
-                var element: AXUIElement?
-                guard AXUIElementCopyElementAtPosition(application, Float(click.point.x), Float(click.point.y), &element) == .success,
-                      let element else { return false }
-                return Self.isTabButton(element, click: click)
+            // Cap reads so a hung app can't tie up worker threads during rapid clicking.
+            guard inFlightReads < 4, let click = sequence.beginRead() else { return }
+            inFlightReads += 1
+            worker.async { [weak self, applicationForClick, hitTest] in
+                let positive: Bool
+                if !click.isCancelled, let app = applicationForClick(window, point), !click.isCancelled {
+                    positive = hitTest(app, point, click)
+                } else {
+                    positive = false
+                }
+                DispatchQueue.main.async { [weak self] in
+                    guard let self else { return }
+                    self.inFlightReads -= 1
+                    self.sequence.endRead(click, positive: positive)
+                }
             }
         } else if event.clickCount == 2 {
-            guard let click = sequence.finish(window: window, completion: { veto in
+            if let pending = sequence.finish(window: window, completion: { veto in
                 if !veto { completion() }
-            }) else { completion(); return }
-            // Let queued AX notifications join the decision, without blocking input.
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.03) { [weak self] in
-                self?.sequence.settle(click)
-            }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
-                self?.sequence.settle(click, timedOut: true)
+            }) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
+                    self?.sequence.timeout(pending)
+                }
             }
         }
     }
 
-    private func received(_ element: AXUIElement, from observer: AXObserver, at time: TimeInterval) {
-        guard let current = self.observer, CFEqual(current, observer) else { return }
-        read(at: time) { Self.isTabButton(element, click: $0) }
-    }
-
-    private func read(at time: TimeInterval, classify: @escaping (TitleBarClickSequence.Click) -> Bool) {
-        guard pendingReads < 4, let click = sequence.beginRead(at: time, interval: NSEvent.doubleClickInterval) else { return }
-        pendingReads += 1
-        worker.async { [weak self] in
-            let positive = !click.isCancelled && classify(click)
-            DispatchQueue.main.async { [weak self] in
-                guard let self else { return }
-                self.pendingReads -= 1
-                self.sequence.endRead(click, positive: positive)
-            }
-        }
-    }
-
-    private static func isTabButton(_ element: AXUIElement, click: TitleBarClickSequence.Click) -> Bool {
-        let deadline = ProcessInfo.processInfo.systemUptime + 0.04
-        func value(_ element: AXUIElement, _ attribute: String) -> CFTypeRef? {
-            let remaining = deadline - ProcessInfo.processInfo.systemUptime
-            guard remaining > 0, !click.isCancelled else { return nil }
-            AXUIElementSetMessagingTimeout(element, Float(min(0.01, remaining)))
-            var value: CFTypeRef?
-            return AXUIElementCopyAttributeValue(element, attribute as CFString, &value) == .success ? value : nil
-        }
-        guard value(element, kAXRoleAttribute) as? String == kAXButtonRole,
-              let position = value(element, kAXPositionAttribute), CFGetTypeID(position) == AXValueGetTypeID(),
-              let size = value(element, kAXSizeAttribute), CFGetTypeID(size) == AXValueGetTypeID() else { return false }
-        var point = CGPoint.zero, dimensions = CGSize.zero
-        guard AXValueGetValue(position as! AXValue, .cgPoint, &point),
-              AXValueGetValue(size as! AXValue, .cgSize, &dimensions),
-              CGRect(origin: point, size: dimensions).contains(click.point) else { return false }
-        var node = element, tab = false, tabGroup = false
-        for _ in 0..<12 {
-            guard let role = value(node, kAXRoleAttribute) as? String else { return false }
-            tab = tab || role == kAXRadioButtonRole
-            tabGroup = tabGroup || role == kAXTabGroupRole
-            if role == kAXWindowRole { return tab && tabGroup && node.getWindowId() == click.window }
-            guard let parent = value(node, kAXParentAttribute), CFGetTypeID(parent) == AXUIElementGetTypeID() else { return false }
-            node = parent as! AXUIElement
-        }
-        return false
+    private static func hitTestControl(_ application: AXUIElement, point: CGPoint, click: TitleBarClickSequence.Click) -> Bool {
+        var element: AXUIElement?
+        guard AXUIElementCopyElementAtPosition(application, Float(point.x), Float(point.y), &element) == .success,
+              let element else { return false }
+        return TitleBarManager.isInsideInteractiveControl(element, window: click.window, at: point, click: click)
     }
 }
 
-// Classification belongs to the click sequence, even when AX replies after mouse-up.
+// Nearby presses share their outstanding AX reads even if macOS restarts clickCount.
+// Only the latest double-click may act. A confirmed control stays suppressed until
+// the pointer moves away, input is interrupted, or the double-click interval expires.
 final class TitleBarClickSequence {
     final class Click {
         let window: CGWindowID
-        let point: CGPoint
-        let time: TimeInterval
+        var point: CGPoint
+        var time: TimeInterval
         var pendingReads = 0
         var confirmed = false
-        var settled = false
-        var completion: ((Bool) -> Void)?
         private let cancellationLock = NSLock()
         private var cancelled = false
 
@@ -331,23 +341,36 @@ final class TitleBarClickSequence {
     }
 
     private var click: Click?
+    private var pending: (id: UUID, completion: (Bool) -> Void)?
 
     func reset() {
         click?.cancel()
         click = nil
+        pending = nil
     }
 
     func mouseDown(window: CGWindowID, point: CGPoint, time: TimeInterval, count: Int, interval: TimeInterval) {
-        if count == 1 {
+        pending = nil
+        if let click, click.window == window, time >= click.time, time - click.time <= interval,
+           hypot(point.x - click.point.x, point.y - click.point.y) <= 28 {
+            click.point = point
+            click.time = time
+        } else {
             reset()
-            click = window == 0 ? nil : Click(window: window, point: point, time: time)
-        } else if count != 2 || click?.window != window || time - (click?.time ?? 0) > interval {
+            if window != 0 && count != 2 {
+                click = Click(window: window, point: point, time: time)
+            }
+        }
+    }
+
+    func mouseDragged(point: CGPoint) {
+        if let click, hypot(point.x - click.point.x, point.y - click.point.y) > 6 {
             reset()
         }
     }
 
-    func beginRead(at time: TimeInterval, interval: TimeInterval) -> Click? {
-        guard let click, !click.confirmed, time >= click.time, time - click.time <= interval else { return nil }
+    func beginRead() -> Click? {
+        guard let click, !click.confirmed else { return nil }
         click.pendingReads += 1
         return click
     }
@@ -355,26 +378,35 @@ final class TitleBarClickSequence {
     func endRead(_ click: Click, positive: Bool) {
         guard self.click === click else { return }
         click.pendingReads -= 1
-        click.confirmed = click.confirmed || positive
-        completeIfReady(click)
+        if positive {
+            click.confirmed = true
+            click.cancel()
+        }
+        if let pending, click.confirmed || click.pendingReads == 0 {
+            self.pending = nil
+            pending.completion(click.confirmed)
+        }
     }
 
-    func finish(window: CGWindowID, completion: @escaping (Bool) -> Void) -> Click? {
-        guard let click, click.window == window else { reset(); return nil }
-        click.completion = completion
-        return click
+    @discardableResult
+    func finish(window: CGWindowID, completion: @escaping (Bool) -> Void) -> UUID? {
+        guard let click, click.window == window else {
+            reset()
+            completion(false)
+            return nil
+        }
+        if click.confirmed || click.pendingReads == 0 {
+            completion(click.confirmed)
+            return nil
+        }
+        let id = UUID()
+        pending = (id, completion)
+        return id
     }
 
-    func settle(_ click: Click, timedOut: Bool = false) {
-        guard self.click === click else { return }
-        click.settled = true
-        completeIfReady(click, timedOut: timedOut)
-    }
-
-    private func completeIfReady(_ click: Click, timedOut: Bool = false) {
-        guard click.settled, click.confirmed || click.pendingReads == 0 || timedOut,
-              let completion = click.completion else { return }
+    func timeout(_ id: UUID) {
+        guard let pending, pending.id == id else { return }
         reset()
-        completion(click.confirmed)
+        pending.completion(false)
     }
 }
