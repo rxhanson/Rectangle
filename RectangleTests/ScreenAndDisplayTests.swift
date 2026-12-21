@@ -812,6 +812,14 @@ final class ScreenOrderingTests: XCTestCase {
         XCTAssertTrue(ScreenDetection().screenContaining(window, screens: [short, tall]) === tall)
     }
 
+    func testWindowFlushWithStackedDisplayBoundaryStaysOnLowerDisplay() {
+        let bottom = TestScreen(CGRect(x: 0, y: 0, width: 1440, height: 800))
+        let top = TestScreen(CGRect(x: 0, y: 800, width: 1440, height: 900))
+        let window = CGRect(x: 100, y: -100, width: 800, height: 900).screenFlipped
+
+        XCTAssertTrue(ScreenDetection().screenContaining(window, screens: [bottom, top]) === bottom)
+    }
+
     func testOffscreenTitleBarFallsBackToLargestWindowOverlap() {
         let left = TestScreen(CGRect(x: 0, y: 0, width: 1000, height: 800))
         let right = TestScreen(CGRect(x: 1000, y: 0, width: 1000, height: 800))

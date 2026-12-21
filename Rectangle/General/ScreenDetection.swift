@@ -4,8 +4,6 @@ import Cocoa
 
 class ScreenDetection {
 
-    private static let titleBarBandHeight: CGFloat = 28
-
     private let availableScreens: () -> [NSScreen]
 
     init(screens: @escaping () -> [NSScreen] = { NSScreen.screens }) {
@@ -70,12 +68,12 @@ class ScreenDetection {
         return screenWithLargestOverlap(of: rect.screenFlipped, in: screens, preferTitleBar: true) ?? NSScreen.main
     }
 
-    // In AppKit coordinates the title bar is at maxY. Whole-window overlap
-    // breaks ties, including when the entire top band is off screen.
+    // In AppKit coordinates the title bar is at maxY. The top edge is sampled 1pt
+    // inside the window so a window flush with a display boundary stays on its own
+    // display. Whole-window overlap breaks ties, including when the top edge is off screen.
     func screenWithLargestOverlap(of frame: CGRect, in screens: [NSScreen], preferTitleBar: Bool = false) -> NSScreen? {
         guard !frame.isEmpty, !frame.isInfinite else { return nil }
-        let height = min(Self.titleBarBandHeight, frame.height)
-        let top = CGRect(x: frame.minX, y: frame.maxY - height, width: frame.width, height: height)
+        let top = CGRect(x: frame.minX, y: frame.maxY - 1, width: frame.width, height: 1)
         var best: NSScreen?
         var bestOverlap: (CGFloat, CGFloat) = (0, 0)
         for screen in screens {
