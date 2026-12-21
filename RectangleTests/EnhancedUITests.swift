@@ -322,7 +322,6 @@ final class TitleBarHitTestApplicationTests: XCTestCase {
                 point: CGPoint(x: window.midX, y: window.minY - 5), windowBounds: window), "\(window)")
         }
     }
-
 }
 
 class TitleBarClickSequenceTests: XCTestCase {

@@ -104,11 +104,7 @@ class TitleBarManager {
         resolvedAction.postTitleBar(windowElement: windowElement, screen: clickedScreen)
     }
 
-    static func hitTestApplication(window: CGWindowID) -> AXUIElement? {
-        hitTestApplication(window: window, at: nil)
-    }
-
-    static func hitTestApplication(window: CGWindowID, at point: CGPoint?) -> AXUIElement? {
+    static func hitTestApplication(window: CGWindowID, at point: CGPoint? = nil) -> AXUIElement? {
         guard window != 0,
               let windows = CGWindowListCopyWindowInfo(.optionIncludingWindow, window) as? [[String: Any]],
               let info = windows.first(where: { ($0[kCGWindowNumber as String] as? NSNumber)?.uint32Value == window }),
