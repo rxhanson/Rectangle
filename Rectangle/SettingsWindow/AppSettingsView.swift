@@ -59,6 +59,20 @@ struct AppSettingsView: View {
                 Toggle("Remove keyboard shortcut restrictions", isOn: $viewModel.allowAnyShortcut)
             }
 
+            // MARK: - Recorded Shortcuts
+            Section {
+                CustomDisclosureGroup {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Divider()
+                        RecordedShortcutsList()
+                    }
+                    .padding(.top, 4)
+                    .padding(.leading, 12)
+                } label: {
+                    Label("Recorded Shortcuts", systemImage: "keyboard")
+                }
+            }
+
             // MARK: - Footer Actions
             Section {
                 HStack {
@@ -83,5 +97,28 @@ struct AppSettingsView: View {
         }
         .formStyle(.grouped)
         .frame(width: 500)
+    }
+}
+
+/// Every shortcut Rectangle has recorded, read again each time the list is
+/// shown, so someone looking for what takes a key combo can rule Rectangle
+/// in or out.
+private struct RecordedShortcutsList: View {
+    var body: some View {
+        // Todo's shortcuts aren't bound while Todo Mode is off; the Behavior tab hides them then too.
+        let appShortcutKeys = (Defaults.todo.userEnabled ? TodoManager.defaultsKeys : []) + StackBadgeManager.defaultsKeys
+        let names = WindowAction.active.map { ($0.name, $0.displayName ?? $0.name) }
+            + appShortcutKeys.map { ($0, AppShortcutConflict.displayName(forDefaultsKey: $0)) }
+
+        ForEach(names, id: \.0) { defaultsKey, name in
+            if let shortcut = ShortcutCycle.shortcut(forDefaultsKey: defaultsKey) {
+                HStack {
+                    Text(name)
+                    Spacer()
+                    Text(MouseButtonShortcut.displayable(shortcut).description)
+                        .foregroundColor(.secondary)
+                }
+            }
+        }
     }
 }
