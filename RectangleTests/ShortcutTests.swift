@@ -87,6 +87,8 @@ class ShortcutManagerSessionTests: XCTestCase {
         let appDisabled: ValueBox<Bool>
         let missionControlActive: ValueBox<Bool>
         let ignoreShortcutsInMissionControl: ValueBox<Bool>
+        let frontmostAppAllowed: ValueBox<Bool>
+        let frontmostAppChecks: ValueBox<Int>
         let scheduler: SchedulerSpy
         let todoSessionStates: ValueBox<[Bool]>
     }
@@ -103,7 +105,8 @@ class ShortcutManagerSessionTests: XCTestCase {
         shortcuts: [WindowAction: MASShortcut]? = nil,
         windowManager: WindowManager = WindowManager(),
         screenDetection: ScreenDetection = ScreenDetection(),
-        windowUnderCursor: AccessibilityElement? = nil
+        windowUnderCursor: AccessibilityElement? = nil,
+        frontmostAppAllowed: Bool = true
     ) -> Harness {
         let bindingStore = BindingStoreSpy()
         let mouseButtonBindingStore = MouseButtonBindingStoreSpy()
@@ -113,6 +116,8 @@ class ShortcutManagerSessionTests: XCTestCase {
         let appDisabled = ValueBox(appDisabled)
         let missionControlActive = ValueBox(missionControlActive)
         let ignoreShortcutsInMissionControl = ValueBox(ignoreShortcutsInMissionControl)
+        let frontmostAppAllowed = ValueBox(frontmostAppAllowed)
+        let frontmostAppChecks = ValueBox(0)
         let scheduler = SchedulerSpy()
         let todoSessionStates = ValueBox<[Bool]>([])
         let manager = ShortcutManager(
@@ -128,6 +133,10 @@ class ShortcutManagerSessionTests: XCTestCase {
             missionControlActiveProvider: { missionControlActive.value },
             ignoreShortcutsInMissionControlProvider: { ignoreShortcutsInMissionControl.value },
             windowUnderCursorProvider: { _ in windowUnderCursor },
+            frontmostAppAllowedProvider: {
+                frontmostAppChecks.value += 1
+                return frontmostAppAllowed.value
+            },
             scheduler: { scheduler.schedule($0) },
             todoSessionStateChanged: { todoSessionStates.value.append($0) }
         )
@@ -142,6 +151,8 @@ class ShortcutManagerSessionTests: XCTestCase {
             appDisabled: appDisabled,
             missionControlActive: missionControlActive,
             ignoreShortcutsInMissionControl: ignoreShortcutsInMissionControl,
+            frontmostAppAllowed: frontmostAppAllowed,
+            frontmostAppChecks: frontmostAppChecks,
             scheduler: scheduler,
             todoSessionStates: todoSessionStates
         )
@@ -577,6 +588,38 @@ class ShortcutManagerSessionTests: XCTestCase {
             }
 
             XCTAssertEqual(windowManager.executedParameters.map(\.source), sources)
+        }
+    }
+
+    func testActionOnFrontmostWindowStopsWhenFrontmostAppIsNotAllowed() throws {
+        try withExecutionSettings(pointerTargeting: false) {
+            let windowManager = CapturingWindowManager()
+            let harness = makeHarness(windowManager: windowManager, frontmostAppAllowed: false)
+            var completed = false
+
+            harness.notificationCenter.post(name: WindowAction.leftHalf.notificationName,
+                                            object: ExecutionParameters(.leftHalf, completion: { completed = true }))
+            XCTAssertTrue(windowManager.executedParameters.isEmpty)
+            XCTAssertTrue(completed, "A stopped request still gets its completion")
+
+            harness.frontmostAppAllowed.value = true
+            harness.notificationCenter.post(name: WindowAction.leftHalf.notificationName, object: ExecutionParameters(.leftHalf))
+            XCTAssertEqual(windowManager.executedParameters.map(\.action), [.leftHalf])
+        }
+    }
+
+    func testActionThatNamesItsWindowSkipsTheFrontmostAppCheck() throws {
+        try withExecutionSettings(pointerTargeting: false) {
+            let window = TestWindow(windowId: 987_004)
+            let screen = try XCTUnwrap(NSScreen.screens.first)
+            let windowManager = CapturingWindowManager()
+            let harness = makeHarness(windowManager: windowManager, frontmostAppAllowed: false)
+
+            harness.notificationCenter.post(name: WindowAction.leftHalf.notificationName,
+                                            object: ExecutionParameters(.leftHalf, screen: screen, windowElement: window,
+                                                                        windowId: 987_004, source: .titleBar))
+            XCTAssertEqual(windowManager.executedParameters.map(\.action), [.leftHalf])
+            XCTAssertEqual(harness.frontmostAppChecks.value, 0)
         }
     }
 
