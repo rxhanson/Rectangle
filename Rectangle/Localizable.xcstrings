@@ -358,27 +358,6 @@
         }
       }
     },
-    "Move every window on the screen to its top-left corner, keeping their sizes, so the window list shows them all" : {
-
-    },
-    "Don't ask again" : {
-
-    },
-    "Stack Windows" : {
-
-    },
-    "Every window on this screen moves to its top-left corner, in alphabetical order. Run Stack All Windows again to put them back; any window you move in the meantime stays where you put it." : {
-
-    },
-    "Stack all windows on this screen?" : {
-
-    },
-    "Stack All Windows" : {
-
-    },
-    "Stack all windows" : {
-
-    },
     "▶︎ ⋯" : {
       "extractionState" : "manual",
       "generatesSymbol" : false,
@@ -3066,16 +3045,16 @@
             "value" : "То же самое, если размер меняли командами «Увеличить» и «Уменьшить»"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Те саме, якщо розмір змінювали командами «Збільшити» та «Зменшити»"
-          }
-        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Büyüt veya Küçült ile boyutlandırılan pencereleri de geri getir"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Те саме, якщо розмір змінювали командами «Збільшити» та «Зменшити»"
           }
         },
         "zh-Hans" : {
@@ -4056,16 +4035,16 @@
             "value" : "то, что длиннее у экрана"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "те, що довше в екрана"
-          }
-        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ekran yönüne göre"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "те, що довше в екрана"
           }
         },
         "zh-Hans" : {
@@ -9776,16 +9755,16 @@
             "value" : "Команды срабатывают на дисплее с курсором, даже если окно сейчас на другом."
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Команди спрацьовують на дисплеї з курсором, навіть якщо вікно зараз на іншому."
-          }
-        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Komutlar pencerenin bulunduğu ekran yerine imlecin bulunduğu ekranı kullanır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Команди спрацьовують на дисплеї з курсором, навіть якщо вікно зараз на іншому."
           }
         },
         "zh-Hans" : {
@@ -13457,6 +13436,9 @@
         }
       }
     },
+    "Don't ask again" : {
+
+    },
     "Double-click window title bar to maximize/restore" : {
       "localizations" : {
         "ar" : {
@@ -14737,6 +14719,9 @@
         }
       }
     },
+    "Every window on this screen moves to its top-left corner, in alphabetical order. Run Stack All Windows again to put them back; any window you move in the meantime stays where you put it." : {
+
+    },
     "Export" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14966,16 +14951,16 @@
             "value" : "Дополнительные"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Додаткові"
-          }
-        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ek"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додаткові"
           }
         },
         "zh-Hans" : {
@@ -24589,16 +24574,16 @@
             "value" : "Liquid Glass вместо обычного размытия"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Liquid Glass замість звичайного розмиття"
-          }
-        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bulanık önizleme alanı için Liquid Glass"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liquid Glass замість звичайного розмиття"
           }
         },
         "zh-Hans" : {
@@ -27693,6 +27678,9 @@
         }
       }
     },
+    "Move every window on the screen to its top-left corner, keeping their sizes, so the window list shows them all" : {
+
+    },
     "Move Left" : {
       "localizations" : {
         "ar" : {
@@ -29094,16 +29082,16 @@
             "value" : "Перемещать окно на дисплей с курсором"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Переміщати вікно на дисплей з курсором"
-          }
-        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pencereyi imlecin bulunduğu ekrana taşı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переміщати вікно на дисплей з курсором"
           }
         },
         "zh-Hans" : {
@@ -29753,16 +29741,16 @@
             "value" : "1/9 экрана, сетка 3x3"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1/9 екрана, сітка 3x3"
-          }
-        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dokuzda bir (3x3)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/9 екрана, сітка 3x3"
           }
         },
         "zh-Hans" : {
@@ -33334,7 +33322,6 @@
       }
     },
     "Rectangle needs your permission to control your window positions." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -38554,16 +38541,16 @@
             "value" : "1/16 экрана, сетка 4x4"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1/16 екрана, сітка 4x4"
-          }
-        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "On altıda bir (4x4)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 екрана, сітка 4x4"
           }
         },
         "zh-Hans" : {
@@ -39903,6 +39890,18 @@
         }
       }
     },
+    "Stack all windows" : {
+
+    },
+    "Stack All Windows" : {
+
+    },
+    "Stack all windows on this screen?" : {
+
+    },
+    "Stack Windows" : {
+
+    },
     "Stacked Windows" : {
       "localizations" : {
         "en" : {
@@ -40308,16 +40307,16 @@
             "value" : "Двигать на другую половину"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Рухати на іншу половину"
-          }
-        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yarım işlemlerinde karşı tarafa geç"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рухати на іншу половину"
           }
         },
         "zh-Hans" : {
@@ -47417,16 +47416,16 @@
             "value" : "1/12 экрана, сетка 3x4"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1/12 екрана, сітка 3x4"
-          }
-        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "On ikide bir (3x4)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/12 екрана, сітка 3x4"
           }
         },
         "zh-Hans" : {
