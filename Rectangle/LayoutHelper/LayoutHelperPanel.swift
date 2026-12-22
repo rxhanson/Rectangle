@@ -2,7 +2,21 @@ import Carbon.HIToolbox
 import Cocoa
 
 final class LayoutHelperCloseButton: NSButton {
+    var drawsSolidBackground = false {
+        didSet {
+            if oldValue != drawsSolidBackground { needsDisplay = true }
+        }
+    }
+
     override func draw(_ dirtyRect: NSRect) {
+        if drawsSolidBackground {
+            let circle = NSBezierPath(ovalIn: bounds.insetBy(dx: 0.5, dy: 0.5))
+            (isHighlighted ? NSColor.selectedControlColor : NSColor.controlBackgroundColor).setFill()
+            circle.fill()
+            NSColor.separatorColor.setStroke()
+            circle.lineWidth = 1
+            circle.stroke()
+        }
         let c = CGPoint(x: bounds.midX, y: bounds.midY)
         let cross = NSBezierPath()
         cross.move(to: CGPoint(x: c.x - 4.5, y: c.y - 4.5))
@@ -70,6 +84,14 @@ final class LayoutHelperPanel: LayoutHelperSurface {
     private var shownMessage: String?
     private var backdrops: [LayoutHelperSurface] = []
     private var regionEntranceOffset: CGPoint?
+    private weak var closeButton: LayoutHelperCloseButton?
+    private weak var closeBlur: BlurSurfaceView?
+    private weak var closeHost: LayoutHelperDocument?
+
+    override func updateAppearance() {
+        super.updateAppearance()
+        updateCloseButtonAppearance()
+    }
 
     var hasActiveSession: Bool { !backdrops.isEmpty }
     private var selectableCards: [LayoutHelperCard] { cards.filter { !$0.isHidden } }
@@ -292,7 +314,7 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         for backdrop in backdrops where !regions.contains(backdrop.frame) { backdrop.orderOut(nil) }
         backdrops = regions.map { region in
             let backdrop = backdrops.first(where: { $0.frame == region }) ?? {
-                let surface = LayoutHelperSurface(notifications: notifications)
+                let surface = LayoutHelperSurface(notifications: notifications, reduceTransparency: reduceTransparency)
                 surface.onDismiss = { [weak self] in self?.onDismiss?() }
                 surface.prepare(in: region)
                 return surface
@@ -316,18 +338,49 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         close.wantsLayer = true
         close.setAccessibilityLabel(String(localized: "Dismiss Layout Helper"))
         close.toolTip = String(localized: "Dismiss (Escape)")
-        let surface = BlurSurfaceView(
-            frame: NSRect(x: width - LayoutHelperAppearance.controlInset - 15,
-                          y: LayoutHelperAppearance.controlInset - 15, width: 30, height: 30),
-            material: .popover, cornerRadius: 15, notifications: notifications, presentation: Self.blurPresentation
+        let host = LayoutHelperDocument(frame: NSRect(
+            x: width - LayoutHelperAppearance.controlInset - 15,
+            y: LayoutHelperAppearance.controlInset - 15,
+            width: 30, height: 30
+        ))
+        let blur = BlurSurfaceView(
+            frame: host.bounds, material: .popover, cornerRadius: 15,
+            notifications: notifications, presentation: Self.blurPresentation
         )
-        let container = LayoutHelperDocument(frame: surface.content.bounds)
-        container.autoresizingMask = [.width, .height]
-        close.frame = container.bounds
+        blur.autoresizingMask = [.width, .height]
+        host.addSubview(blur)
         close.autoresizingMask = [.width, .height]
-        container.addSubview(close)
-        surface.content.addSubview(container)
-        return (close, surface)
+        closeButton = close
+        closeBlur = blur
+        closeHost = host
+        updateCloseButtonAppearance()
+        return (close, host)
+    }
+
+    private func updateCloseButtonAppearance() {
+        guard let close = closeButton, let blur = closeBlur, let host = closeHost else { return }
+        let blurEnabled = usesBlur
+        let wasFirstResponder = firstResponder === close
+        blur.isHidden = !blurEnabled
+        close.drawsSolidBackground = !blurEnabled
+        if blurEnabled {
+            let container = (blur.content.subviews.first as? LayoutHelperDocument) ?? {
+                let doc = LayoutHelperDocument(frame: blur.content.bounds)
+                doc.autoresizingMask = [.width, .height]
+                blur.content.addSubview(doc)
+                return doc
+            }()
+            if close.superview !== container {
+                close.removeFromSuperview()
+                close.frame = container.bounds
+                container.addSubview(close)
+            }
+        } else if close.superview !== host {
+            close.removeFromSuperview()
+            close.frame = host.bounds
+            host.addSubview(close)
+        }
+        if wasFirstResponder { makeFirstResponder(close) }
     }
 
     func configure(in frame: CGRect, items: [Item], offerPermission: Bool, message: String? = nil,
@@ -344,6 +397,11 @@ final class LayoutHelperPanel: LayoutHelperSurface {
         let width = surface.bounds.width, height = surface.bounds.height
 
         let close = Defaults.layoutHelperCloseButton.enabled ? makeCloseButton(panelWidth: width) : nil
+        if close == nil {
+            closeButton = nil
+            closeBlur = nil
+            closeHost = nil
+        }
 
         let footerHeight: CGFloat = offerPermission ? 48 : 0
         var footerControls: [NSView] = []

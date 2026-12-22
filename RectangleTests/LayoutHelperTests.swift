@@ -399,4 +399,61 @@ final class LayoutHelperTests: XCTestCase {
         queue.stop()
         for continuation in pending.values { continuation.resume(returning: nil) }
     }
+
+    @MainActor
+    func testPanelBackgroundRespectsBlurFootprintAndReduceTransparency() throws {
+        let savedBlur = Defaults.footprintBlur.enabled
+        let savedAppearance = Defaults.blurAppearance.value
+        let savedCloseButton = Defaults.layoutHelperCloseButton.enabled
+        defer {
+            Defaults.footprintBlur.enabled = savedBlur
+            Defaults.blurAppearance.value = savedAppearance
+            Defaults.layoutHelperCloseButton.enabled = savedCloseButton
+        }
+
+        let notifications = NotificationCenter()
+        Defaults.footprintBlur.enabled = false
+        Defaults.blurAppearance.value = .dark
+        Defaults.layoutHelperCloseButton.enabled = true
+
+        var reduced = false
+        let panel = LayoutHelperPanel(notifications: notifications, reduceTransparency: { reduced })
+        defer { panel.close() }
+        panel.configure(in: CGRect(x: 40, y: 40, width: 640, height: 480),
+                        items: [.init(id: 1, title: "First", icon: nil)], offerPermission: false)
+
+        func descendants(of view: NSView) -> [NSView] {
+            view.subviews.flatMap { [$0] + descendants(of: $0) }
+        }
+        let root = try XCTUnwrap(panel.contentView)
+        let solid = try XCTUnwrap(root.subviews.compactMap { $0 as? LayoutHelperSolidBackdrop }.first)
+        let blur = try XCTUnwrap(root.subviews.compactMap { $0 as? BlurSurfaceView }.first)
+        let closeButton = try XCTUnwrap(descendants(of: root).compactMap { $0 as? LayoutHelperCloseButton }.first)
+        let closeBlur = try XCTUnwrap(closeButton.superview?.subviews.compactMap { $0 as? BlurSurfaceView }.first)
+
+        XCTAssertFalse(panel.usesBlur)
+        XCTAssertFalse(solid.isHidden)
+        XCTAssertTrue(blur.isHidden)
+        XCTAssertNil(panel.appearance)
+        XCTAssertTrue(closeButton.drawsSolidBackground)
+        XCTAssertTrue(closeBlur.isHidden)
+
+        Defaults.footprintBlur.enabled = true
+        notifications.post(name: .blurStyleChanged, object: nil)
+        XCTAssertTrue(panel.usesBlur)
+        XCTAssertTrue(solid.isHidden)
+        XCTAssertFalse(blur.isHidden)
+        XCTAssertEqual(panel.appearance?.name, .darkAqua)
+        XCTAssertFalse(closeButton.drawsSolidBackground)
+        XCTAssertFalse(closeBlur.isHidden)
+
+        reduced = true
+        panel.updateAppearance()
+        XCTAssertFalse(panel.usesBlur)
+        XCTAssertFalse(solid.isHidden)
+        XCTAssertTrue(blur.isHidden)
+        XCTAssertNil(panel.appearance)
+        XCTAssertTrue(closeButton.drawsSolidBackground)
+        XCTAssertTrue(closeBlur.isHidden)
+    }
 }

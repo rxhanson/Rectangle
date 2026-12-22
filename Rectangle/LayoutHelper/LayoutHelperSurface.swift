@@ -6,19 +6,53 @@ final class LayoutHelperDocument: NSView {
     override var acceptsFirstResponder: Bool { window?.contentView === self }
 }
 
-/// Full-region input surface with an inset blur backdrop so dismissal clicks never fall through.
+final class LayoutHelperSolidBackdrop: NSView {
+    override var isFlipped: Bool { true }
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        wantsLayer = true
+        layer?.cornerRadius = LayoutHelperAppearance.cornerRadius
+        layer?.cornerCurve = .continuous
+        layer?.masksToBounds = true
+        layer?.borderWidth = 1
+        updateColors()
+    }
+
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        updateColors()
+    }
+
+    func updateColors() {
+        layer?.backgroundColor = LayoutHelperAppearance.solidBackground(for: effectiveAppearance).cgColor
+        layer?.borderColor = LayoutHelperAppearance.solidBorder(for: effectiveAppearance).cgColor
+    }
+}
+
+/// Full-region input surface with an inset blur backdrop (or solid fallback) so dismissal clicks never fall through.
 class LayoutHelperSurface: NSPanel {
     var onDismiss: (() -> Void)?
     let notifications: NotificationCenter
+    let reduceTransparency: () -> Bool
     private var appearanceObservers: [NSObjectProtocol] = []
+    private var accessibilityObserver: NSObjectProtocol?
     private weak var backgroundShadow: LayoutHelperShadow?
     private weak var backgroundBlur: BlurSurfaceView?
+    private weak var backgroundSolid: LayoutHelperSolidBackdrop?
+    private weak var backgroundForeground: NSView?
+
+    var usesBlur: Bool { Defaults.footprintBlur.enabled && !reduceTransparency() }
 
     override var canBecomeMain: Bool { false }
     override var canBecomeKey: Bool { false }
 
-    init(notifications: NotificationCenter = .default) {
+    init(notifications: NotificationCenter = .default,
+         reduceTransparency: @escaping () -> Bool = { NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency }) {
         self.notifications = notifications
+        self.reduceTransparency = reduceTransparency
         super.init(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         isReleasedWhenClosed = false
         isOpaque = false
@@ -36,14 +70,37 @@ class LayoutHelperSurface: NSPanel {
                 self?.updateAppearance()
             })
         }
+        accessibilityObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            self?.updateAppearance()
+        }
     }
 
-    deinit { appearanceObservers.forEach { notifications.removeObserver($0) } }
+    deinit {
+        appearanceObservers.forEach { notifications.removeObserver($0) }
+        if let accessibilityObserver { NSWorkspace.shared.notificationCenter.removeObserver(accessibilityObserver) }
+    }
 
-    private func updateAppearance() {
-        let requested = Defaults.blurAppearance.value.appearance
+    func updateAppearance() {
+        let blurEnabled = usesBlur
+        let requested = blurEnabled ? Defaults.blurAppearance.value.appearance : nil
         if appearance?.name != requested?.name { appearance = requested }
-        backgroundShadow?.isHidden = backgroundBlur?.usesLiquidGlass == true
+        if let blur = backgroundBlur, let solid = backgroundSolid, let foreground = backgroundForeground {
+            blur.isHidden = !blurEnabled
+            solid.isHidden = blurEnabled
+            let host: NSView = blurEnabled ? blur.content : solid
+            if foreground.superview !== host {
+                let responder = firstResponder as? NSView
+                let keepResponder = responder?.isDescendant(of: foreground) == true ? responder : nil
+                foreground.removeFromSuperview()
+                foreground.frame = host.bounds
+                host.addSubview(foreground)
+                if let keepResponder { makeFirstResponder(keepResponder) }
+            }
+            solid.updateColors()
+        }
+        backgroundShadow?.isHidden = blurEnabled && backgroundBlur?.usesLiquidGlass == true
     }
 
     static func blurPresentation() -> BlurSurfaceView.Presentation {
@@ -63,27 +120,32 @@ class LayoutHelperSurface: NSPanel {
         if drawsBackground {
             let shadow = LayoutHelperShadow(frame: blurFrame, radius: min(12, inset))
             shadow.autoresizingMask = [.width, .height]
+            let solid = LayoutHelperSolidBackdrop(frame: blurFrame)
+            solid.autoresizingMask = [.width, .height]
             let blur = BlurSurfaceView(frame: blurFrame, material: .fullScreenUI,
                                        cornerRadius: LayoutHelperAppearance.cornerRadius,
                                        notifications: notifications, presentation: Self.blurPresentation)
             blur.autoresizingMask = [.width, .height]
-            shadow.isHidden = blur.usesLiquidGlass
-            blur.onStyleChange = { [weak shadow, weak blur] in
-                shadow?.isHidden = blur?.usesLiquidGlass == true
+            blur.onStyleChange = { [weak self] in
+                self?.updateAppearance()
             }
             backgroundShadow = shadow
+            backgroundSolid = solid
             backgroundBlur = blur
-            foreground.frame = blur.content.bounds
-            blur.content.addSubview(foreground)
+            backgroundForeground = foreground
             root.addSubview(shadow)
+            root.addSubview(solid)
             root.addSubview(blur)
         } else {
             backgroundShadow = nil
+            backgroundSolid = nil
             backgroundBlur = nil
+            backgroundForeground = nil
             foreground.frame = blurFrame
             root.addSubview(foreground)
         }
         contentView = root
+        updateAppearance()
         return foreground
     }
 
