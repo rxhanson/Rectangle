@@ -133,7 +133,7 @@ private struct AccessibilityUsageView: View {
             UsageRow(symbol: "macwindow.on.rectangle",
                      text: String(localized: "Moves and resizes windows when you use a shortcut, the menu, or drag a window to the edge of the screen."))
             UsageRow(symbol: "rectangle.dashed",
-                     text: String(localized: "Reads the position, size, and title of open windows so it knows where they are."))
+                     text: String(localized: "Reads the position and size of open windows so it knows where they are. Some features show window titles if configured."))
             UsageRow(symbol: "cursorarrow.motionlines",
                      text: String(localized: "Watches mouse clicks and drags to snap windows. Of the keys you press, it only responds to Esc, to cancel a snap. It never records what you type."))
 
