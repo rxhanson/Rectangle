@@ -12,6 +12,16 @@ enum LayoutHelperAppearance {
         return NSColor(srgbRed: level, green: level, blue: level, alpha: 1)
     }
 
+    static func solidBackground(for appearance: NSAppearance) -> NSColor {
+        appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+            ? NSColor(srgbRed: 0.17, green: 0.17, blue: 0.18, alpha: 1)
+            : NSColor(srgbRed: 0.95, green: 0.95, blue: 0.96, alpha: 1)
+    }
+
+    static func solidBorder(for appearance: NSAppearance) -> NSColor {
+        FootprintStyle.borderColor(isDark: appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua)
+    }
+
     static func cardPath(in rect: CGRect, radius: CGFloat = cardCornerRadius) -> CGPath {
         let clamped = max(0, min(radius, min(rect.width, rect.height) / 2))
         guard clamped > 0 else { return CGPath(rect: rect, transform: nil) }
