@@ -144,10 +144,6 @@ private struct AccessibilityUsageView: View {
 
             UsageRow(symbol: "xmark.circle",
                      text: String(localized: "It doesn't read, collect, or transmit any of your data."))
-
-                .font(.system(size: 11))
-                .foregroundColor(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
