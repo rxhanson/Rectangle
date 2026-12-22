@@ -115,6 +115,7 @@ class WindowManager {
         let visibleFrameOfDestinationScreen: CGRect
         let isFixedSize: Bool
         let isMovedAcrossDisplays: Bool
+        let isMostlyOnAnotherDisplay: Bool
         let delegate: WindowManagerDelegate?
         let result: ResultParameters
 
@@ -175,6 +176,10 @@ class WindowManager {
         let isFixedSize = (!windowElement.isResizable() && willResize) || windowElement.isSystemDialog == true
         let visibleFrameOfDestinationScreen = calcResult.resultingScreenFrame ?? calcResult.screen.adjustedVisibleFrame(ignoreTodo)
         let isMovedAcrossDisplays = sourceScreens.currentScreen != calcResult.screen
+        let largestOverlapScreen = screenDetection.screenWithLargestOverlap(of: currentNormalizedRect,
+                                                                            in: sourceScreens.screensOrdered)
+        let isMostlyOnAnotherDisplay = !isMovedAcrossDisplays && !isFixedSize
+            && largestOverlapScreen != nil && largestOverlapScreen != calcResult.screen
 
         let delegate = moveDelegate(for: WindowMoveRequest(calcResult: calcResult,
                                                                  windowId: windowId,
@@ -213,6 +218,7 @@ class WindowManager {
                            visibleFrameOfDestinationScreen: visibleFrameOfDestinationScreen,
                            isFixedSize: isFixedSize,
                            isMovedAcrossDisplays: isMovedAcrossDisplays,
+                           isMostlyOnAnotherDisplay: isMostlyOnAnotherDisplay,
                            delegate: delegate,
                            result: result)
     }
@@ -353,18 +359,23 @@ class WindowManager {
             ?? move.delegate?.place(result: move.result) { moveWindow(toRect: $0, result: $1) }
             ?? apply(result: move.result)
 
-        if move.isMovedAcrossDisplays {
-            settleAcrossDisplays(placement, resultingRect: resultingRect, retries: Self.crossDisplayRetries[...])
+        if move.isMovedAcrossDisplays || move.isMostlyOnAnotherDisplay {
+            settleAcrossDisplays(placement, resultingRect: resultingRect, animatedFrame: animatedFrame,
+                                 retries: Self.crossDisplayRetries[...])
         } else {
             settleOnSourceScreen(placement, resultingRect: resultingRect, animatedFrame: animatedFrame)
         }
     }
 
-    /// Reapplies the target while macOS hasn't given the window its size on the new display.
-    private func settleAcrossDisplays(_ placement: ActivePlacement, resultingRect: CGRect,
+    /// Reapplies the target while macOS hasn't given the window its size on the target display.
+    /// - Parameter animatedFrame: The animation's verified frame, until a retry writes a new one
+    private func settleAcrossDisplays(_ placement: ActivePlacement, resultingRect: CGRect, animatedFrame: CGRect?,
                                       retries: ArraySlice<(delay: DispatchTimeInterval?, message: String)>) {
         let move = placement.move
         guard move.calcResult.rect.size != resultingRect.size, let retry = retries.first else {
+            guard move.isMovedAcrossDisplays else {
+                return settleOnSourceScreen(placement, resultingRect: resultingRect, animatedFrame: animatedFrame)
+            }
             windowMovedAcrossDisplays(windowElement: move.windowElement, windowId: move.windowId,
                                       resultingRect: resultingRect, destination: move.calcResult.screen,
                                       preservesFocus: move.parameters.preservesFocus)
@@ -374,7 +385,9 @@ class WindowManager {
         Logger.log(retry.message)
         let reapply = { [weak self] in
             guard let self, self.isCurrent(placement.executionID) else { return move.complete() }
-            self.settleAcrossDisplays(placement, resultingRect: self.apply(result: move.result),
+            self.settleAcrossDisplays(placement,
+                                      resultingRect: self.apply(result: move.result),
+                                      animatedFrame: nil,
                                       retries: retries.dropFirst())
         }
         if let delay = retry.delay {

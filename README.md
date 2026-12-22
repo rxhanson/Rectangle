@@ -236,7 +236,7 @@ Rectangle's UI is intentionally simple. If you want to add a size and position t
 
 ### Localization
 
-If you would like to contribute to localization, all of the translations are held in the Main.strings.
+To contribute a translation, open [Localizable.xcstrings](Rectangle/Localizable.xcstrings) and [Main.xcstrings](Rectangle/mul.lproj/Main.xcstrings) in Xcode. Some strings, such as “Corners”, appear in both catalogs.
 
 Pull requests for new localizations or improvements on existing localizations are welcome.
 

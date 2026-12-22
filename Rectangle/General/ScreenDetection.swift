@@ -64,33 +64,31 @@ class ScreenDetection {
     }
 
     func screenContaining(_ rect: CGRect, screens: [NSScreen]) -> NSScreen? {
-        var result: NSScreen? = NSScreen.main
-        var largestPercentageOfRectWithinFrameOfScreen: CGFloat = 0.0
-        for currentScreen in screens {
-            let currentFrameOfScreen = NSRectToCGRect(currentScreen.frame)
-            let normalizedRect: CGRect = rect.screenFlipped
-            if currentFrameOfScreen.contains(normalizedRect) {
-                result = currentScreen
-                break
-            }
-            let percentageOfRectWithinCurrentFrameOfScreen: CGFloat = percentageOf(normalizedRect, withinFrameOfScreen: currentFrameOfScreen)
-            if percentageOfRectWithinCurrentFrameOfScreen > largestPercentageOfRectWithinFrameOfScreen {
-                largestPercentageOfRectWithinFrameOfScreen = percentageOfRectWithinCurrentFrameOfScreen
-                result = currentScreen
-            }
-        }
-        return result
+        guard !rect.isNull, !rect.isInfinite else { return NSScreen.main }
+        return screenWithLargestOverlap(of: rect.screenFlipped, in: screens, preferTitleBar: true) ?? NSScreen.main
     }
 
-    func percentageOf(_ rect: CGRect, withinFrameOfScreen frameOfScreen: CGRect) -> CGFloat {
-        let intersectionOfRectAndFrameOfScreen: CGRect = rect.intersection(frameOfScreen)
-        var result: CGFloat = 0.0
-        if !intersectionOfRectAndFrameOfScreen.isNull {
-            result = computeAreaOfRect(rect: intersectionOfRectAndFrameOfScreen) / computeAreaOfRect(rect: rect)
+    // In AppKit coordinates the title bar is at maxY. The top edge is sampled 1pt
+    // inside the window so a window flush with a display boundary stays on its own
+    // display. Whole-window overlap breaks ties, including when the top edge is off screen.
+    func screenWithLargestOverlap(of frame: CGRect, in screens: [NSScreen], preferTitleBar: Bool = false) -> NSScreen? {
+        guard !frame.isEmpty, !frame.isInfinite else { return nil }
+        let top = CGRect(x: frame.minX, y: frame.maxY - 1, width: frame.width, height: 1)
+        var best: NSScreen?
+        var bestOverlap: (CGFloat, CGFloat) = (0, 0)
+        for screen in screens {
+            let bounds = screen.frame
+            if bounds.contains(frame) { return screen }
+            let titleArea = preferTitleBar ? computeAreaOfRect(rect: top.intersection(bounds)) : 0
+            let windowArea = computeAreaOfRect(rect: frame.intersection(bounds))
+            if (titleArea, windowArea) > bestOverlap {
+                bestOverlap = (titleArea, windowArea)
+                best = screen
+            }
         }
-        return result
+        return best
     }
-    
+
     func adjacent(toFrameOfScreen frameOfScreen: CGRect, screens: [NSScreen]) -> AdjacentScreens? {
         if screens.count == 2 {
             let otherScreen = screens.first(where: { screen in
@@ -474,16 +472,11 @@ extension NSScreen {
             newFrame = correctedVisibleFrame(snapshot: dockSnapshot)
         }
 
-        if !ignoreStage && Defaults.stageSize.value > 0 {
-            if StageUtil.stageCapable && StageUtil.stageEnabled && StageUtil.stageStripShow && StageUtil.isStageStripVisible(self) {
-                let stageSize = Defaults.stageSize.value < 1
-                    ? newFrame.size.width * Defaults.stageSize.cgFloat
-                    : Defaults.stageSize.cgFloat
-                
-                if StageUtil.stageStripPosition == .left {
-                    newFrame.origin.x += stageSize
-                }
-                newFrame.size.width -= stageSize
+        if !ignoreStage, Defaults.stageSize.value > 0, StageUtil.stageCapable, StageUtil.stageEnabled, StageUtil.stageStripShow {
+            let position = StageUtil.stageStripPosition
+            newFrame = StageUtil.adjustedFrame(newFrame, size: Defaults.stageSize.cgFloat, position: position,
+                                               reserveWhenEmpty: Defaults.reserveStageSpaceWhenEmpty.enabled) {
+                StageUtil.isStageStripVisible(on: self, screenFrames: dockSnapshot.screenFrames, position: position)
             }
         }
         

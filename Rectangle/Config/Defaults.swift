@@ -15,6 +15,7 @@ class Defaults {
     static let cornerCycleExpansionAxis = IntEnumDefault<CornerCycleExpansionMode>(key: "cornerCycleExpansionAxis", defaultValue: .horizontal)
     static let layoutHelper = OptionalBoolDefault(key: "layoutHelper")
     static let layoutHelperKeyboard = BoolDefault(key: "layoutHelperKeyboard")
+    static let layoutHelperUrl = BoolDefault(key: "layoutHelperUrl")
     static let layoutHelperCloseButton = BoolDefault(key: "layoutHelperCloseButton", defaultValue: true)
     static let layoutHelperDenseGrids = BoolDefault(key: "layoutHelperDenseGrids")
     static let cooperativeCornerResize = BoolDefault(key: "cooperativeCornerResize")
@@ -115,6 +116,7 @@ class Defaults {
     static let cascadeAllDeltaSize = FloatDefault(key: "cascadeAllDeltaSize", defaultValue: 30)
     static let sixthsSnapArea = OptionalBoolDefault(key: "sixthsSnapArea")
     static let stageSize = FloatDefault(key: "stageSize", defaultValue: 190)
+    static let reserveStageSpaceWhenEmpty = BoolDefault(key: "reserveStageSpaceWhenEmpty")
     static let dragFromStage = OptionalBoolDefault(key: "dragFromStage")
     static let alwaysAccountForStage = OptionalBoolDefault(key: "alwaysAccountForStage")
     static let landscapeSnapAreas = JSONDefault<[Directional:SnapAreaConfig]>(key: "landscapeSnapAreas")
@@ -162,6 +164,7 @@ class Defaults {
         fitBesideSnappedWindows,
         layoutHelper,
         layoutHelperKeyboard,
+        layoutHelperUrl,
         layoutHelperCloseButton,
         layoutHelperDenseGrids,
         experimentalWindowAnimations,
@@ -189,6 +192,7 @@ class Defaults {
         sizeOffset,
         widthStepSize,
         unsnapRestore,
+        unsnapRestoreFromSizeChange,
         curtainChangeSize,
         smallerShrinksMaximizedHeight,
         relaunchOpensMenu,
@@ -238,6 +242,7 @@ class Defaults {
         cascadeAllDeltaSize,
         sixthsSnapArea,
         stageSize,
+        reserveStageSpaceWhenEmpty,
         dragFromStage,
         alwaysAccountForStage,
         landscapeSnapAreas,

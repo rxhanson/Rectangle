@@ -133,7 +133,7 @@ private struct AccessibilityUsageView: View {
             UsageRow(symbol: "macwindow.on.rectangle",
                      text: String(localized: "Moves and resizes windows when you use a shortcut, the menu, or drag a window to the edge of the screen."))
             UsageRow(symbol: "rectangle.dashed",
-                     text: String(localized: "Reads the position, size, and title of open windows so it knows where they are."))
+                     text: String(localized: "Reads the position and size of open windows so it knows where they are. Some features show window titles if configured."))
             UsageRow(symbol: "cursorarrow.motionlines",
                      text: String(localized: "Watches mouse clicks and drags to snap windows. Of the keys you press, it only responds to Esc, to cancel a snap. It never records what you type."))
 
@@ -143,14 +143,7 @@ private struct AccessibilityUsageView: View {
                 .font(.system(size: 12, weight: .semibold))
 
             UsageRow(symbol: "xmark.circle",
-                     text: String(localized: "It doesn't read your messages, email, photos, files, or browsing history."))
-            UsageRow(symbol: "xmark.circle",
-                     text: String(localized: "It doesn't collect your data or send it anywhere."))
-
-            Text("Rectangle is open source, so anyone can check this.")
-                .font(.system(size: 11))
-                .foregroundColor(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+                     text: String(localized: "It doesn't read, collect, or transmit any of your data."))
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -161,14 +154,15 @@ private struct AccessibilityUsageView: View {
 private struct ProtectionOverrideStepsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("macOS shows a strong warning for every app that asks for this permission. It lists everything such an app could do, not what Rectangle does.")
+
+            StepRow(number: 1, text: String(localized: "In System Settings, go to Privacy & Security → System & App Protection Override, click +, and choose Rectangle from the menu. If it isn't there, find it in your Applications folder."))
+            StepRow(number: 2, text: String(localized: "Click “Choose Apps”."))
+            StepRow(number: 3, text: String(localized: "Click + to add the apps whose windows you want Rectangle to move and resize, then click Done."))
+
+            Text("“Override System Protections” would let Rectangle control the windows of all your apps.")
                 .font(.system(size: 12))
                 .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-
-            StepRow(number: 1, text: String(localized: "In System Settings, go to Privacy & Security → System & App Protection Override, click +, and choose Rectangle from the menu. If it isn't there, find it in your Applications folder."))
-            StepRow(number: 2, text: String(localized: "Click “Override System Protections”. Rectangle needs to work with the windows of all your apps, so “Choose Apps” isn't enough."))
-            StepRow(number: 3, text: String(localized: "Click OK on each of the five items, then click “Allow System & App Protection Override”."))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

@@ -259,6 +259,113 @@ final class DockVisibleFrameTests: XCTestCase {
     }
 }
 
+final class StageStripTests: XCTestCase {
+    private let primary = CGRect(x: 0, y: 0, width: 2560, height: 1440)
+    private let external = CGRect(x: -1920, y: 240, width: 1920, height: 1080)
+
+    func testRepeatedMaximizeKeepsInsetWhenWindowManagerWindowCountChanges() {
+        let visible = CGRect(x: 0, y: 0, width: 2560, height: 1415)
+        let size: CGFloat = 170.12049865722656
+        let expected = CGRect(x: size, y: 0, width: 2560 - size, height: 1415)
+        let windows = [window(1, on: primary), window(2, on: primary)]
+        var rect = visible
+        for count in [2, 1, 0, 2] {
+            let frame = StageUtil.adjustedFrame(visible, size: size, position: .left, reserveWhenEmpty: false) {
+                StageUtil.hasRecentApps(on: primary, screenFrames: [primary], position: .left,
+                                        windows: Array(windows.prefix(count))) { [[42]] }
+            }
+            rect = MaximizeCalculation().calculateRect(.init(window: Window(id: 7, rect: rect),
+                visibleFrameOfScreen: frame, action: .maximize, lastAction: nil)).rect
+            XCTAssertEqual(rect, expected, "WindowManager window count: \(count)")
+        }
+    }
+
+    func testSingleDragWindowAndWindowsOnOtherSpacesDoNotReserveSpace() {
+        var otherSpace = window(2, on: primary)
+        otherSpace.isOnScreen = false
+        XCTAssertFalse(StageUtil.hasRecentApps(on: primary, screenFrames: [primary], position: .left,
+                                              windows: [window(1, on: primary), otherSpace]) { [[]] })
+    }
+
+    func testStripIsScopedToItsDisplayAndDoesNotNeedAccessibilityWhenWindowsArePresent() {
+        let windows = [window(1, on: external), window(2, on: external)]
+        XCTAssertTrue(StageUtil.hasRecentApps(on: external, screenFrames: [primary, external], position: .right,
+                                             windows: windows) {
+            XCTFail("The on-screen windows already establish visibility")
+            return []
+        })
+        XCTAssertFalse(StageUtil.hasRecentApps(on: primary, screenFrames: [primary, external], position: .right,
+                                              windows: windows) { [] })
+    }
+
+    func testEmptyStripUsesFullWidthUnlessReservationIsRequested() {
+        XCTAssertEqual(StageUtil.adjustedFrame(external, size: 0.125, position: .right, reserveWhenEmpty: false) { false },
+                       external)
+        XCTAssertEqual(StageUtil.adjustedFrame(external, size: 0.125, position: .right, reserveWhenEmpty: true) {
+            XCTFail("A fixed reservation should skip visibility detection")
+            return false
+        }, CGRect(x: -1920, y: 240, width: 1680, height: 1080))
+    }
+
+    func testDisabledOrOversizedStripLeavesFrameUsable() {
+        for size in [-1, 0, primary.width, primary.width + 1] {
+            XCTAssertEqual(StageUtil.adjustedFrame(primary, size: size, position: .left, reserveWhenEmpty: true) { true },
+                           primary)
+        }
+    }
+
+    func testReservationHonorsSystemSettingsAndDisabledSize() throws {
+        let defaults = UserDefaults.standard
+        let arguments = defaults.volatileDomain(forName: UserDefaults.argumentDomain)
+        let settings: [Default] = [Defaults.stageSize, Defaults.reserveStageSpaceWhenEmpty]
+        let saved = settings.map { ($0, $0.toCodable(), defaults.object(forKey: $0.key)) }
+        defer {
+            defaults.setVolatileDomain(arguments, forName: UserDefaults.argumentDomain)
+            for (setting, value, stored) in saved {
+                setting.load(from: value)
+                defaults.set(stored, forKey: setting.key)
+            }
+        }
+
+        // Override the system preferences only inside this test process.
+        func configure(enabled: Bool, autoHide: Bool) {
+            var values = arguments
+            values["GloballyEnabled"] = enabled
+            values["AutoHide"] = autoHide
+            values["orientation"] = "right"
+            defaults.setVolatileDomain(values, forName: UserDefaults.argumentDomain)
+        }
+
+        let screen = RepeatedMaximizeTestScreen(frame: external)
+        Defaults.stageSize.value = 170
+        Defaults.reserveStageSpaceWhenEmpty.enabled = true
+        configure(enabled: true, autoHide: false)
+        let full = screen.adjustedVisibleFrame(true, true)
+        let inset = screen.adjustedVisibleFrame(true)
+        XCTAssertEqual(inset.minX, full.minX + 170)
+        XCTAssertEqual(inset.maxX, full.maxX)
+
+        configure(enabled: false, autoHide: false)
+        XCTAssertEqual(screen.adjustedVisibleFrame(true), full)
+        configure(enabled: true, autoHide: true)
+        XCTAssertEqual(screen.adjustedVisibleFrame(true), full)
+        configure(enabled: true, autoHide: false)
+        Defaults.stageSize.value = -1
+        XCTAssertEqual(screen.adjustedVisibleFrame(true), full)
+
+        let json = try XCTUnwrap(Defaults.encoded())
+        let config = try XCTUnwrap(Defaults.convert(jsonString: json))
+        XCTAssertEqual(config.defaults[Defaults.reserveStageSpaceWhenEmpty.key]?.bool, true)
+    }
+
+    private func window(_ id: CGWindowID, on screen: CGRect) -> WindowInfo {
+        let x = screen == primary ? screen.minX : screen.maxX - 64
+        let frame = CGRect(x: x, y: screen.midY + CGFloat(id) * 80, width: 64, height: 64)
+        return WindowInfo(id: id, level: 0, frame: frame.screenFlipped(primaryScreenMaxY: primary.maxY),
+                          pid: 10, processName: "WindowManager")
+    }
+}
+
 final class ScreenEdgeGapTests: XCTestCase {
     private let notchedScreen = TestScreen(notchHeight: 32)
     private let screenWithoutNotch = TestScreen(notchHeight: 0)
@@ -794,6 +901,38 @@ final class ScreenOrderingTests: XCTestCase {
         override var frame: NSRect { testFrame }
         override var hash: Int { ObjectIdentifier(self).hashValue }
         override func isEqual(_ object: Any?) -> Bool { (object as AnyObject?) === self }
+    }
+
+    func testStackedDisplaysPreferTitleBarEvenWhenMostOfWindowIsBelow() {
+        let bottom = TestScreen(CGRect(x: 0, y: 0, width: 1440, height: 800))
+        let top = TestScreen(CGRect(x: 0, y: 800, width: 1440, height: 900))
+        let window = CGRect(x: 100, y: 150, width: 800, height: 900).screenFlipped
+
+        XCTAssertTrue(ScreenDetection().screenContaining(window, screens: [bottom, top]) === top)
+    }
+
+    func testOffsetDisplaysPreferTheOneContainingTheTitleBar() {
+        let short = TestScreen(CGRect(x: 0, y: 0, width: 1000, height: 800))
+        let tall = TestScreen(CGRect(x: 1000, y: 0, width: 1000, height: 1200))
+        let window = CGRect(x: 300, y: 100, width: 1000, height: 900).screenFlipped
+
+        XCTAssertTrue(ScreenDetection().screenContaining(window, screens: [short, tall]) === tall)
+    }
+
+    func testWindowFlushWithStackedDisplayBoundaryStaysOnLowerDisplay() {
+        let bottom = TestScreen(CGRect(x: 0, y: 0, width: 1440, height: 800))
+        let top = TestScreen(CGRect(x: 0, y: 800, width: 1440, height: 900))
+        let window = CGRect(x: 100, y: -100, width: 800, height: 900).screenFlipped
+
+        XCTAssertTrue(ScreenDetection().screenContaining(window, screens: [bottom, top]) === bottom)
+    }
+
+    func testOffscreenTitleBarFallsBackToLargestWindowOverlap() {
+        let left = TestScreen(CGRect(x: 0, y: 0, width: 1000, height: 800))
+        let right = TestScreen(CGRect(x: 1000, y: 0, width: 1000, height: 800))
+        let window = CGRect(x: 800, y: 100, width: 800, height: 800).screenFlipped
+
+        XCTAssertTrue(ScreenDetection().screenContaining(window, screens: [left, right]) === right)
     }
 
     private func withYThenMinX(_ body: () -> Void) {
