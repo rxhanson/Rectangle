@@ -9,6 +9,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     private let accessibilityAuthorization = AccessibilityAuthorization()
     private let statusItem = RectangleStatusItem.instance
+    private let screenSelector = ScreenSelector(screenDetection: ScreenDetection())
     static let windowHistory = WindowHistory()
     var updaterController: SPUStandardUpdaterController!
     var hasPendingUpdate = false {
@@ -369,7 +370,7 @@ extension AppDelegate: NSMenuDelegate {
     private func updateWindowActionMenuItems(menu: NSMenu) {
         let frontmostWindow = AccessibilityElement.getFrontWindowElement()
         let screenCount = NSScreen.screens.count
-        let isPortrait = NSScreen.main?.frame.isLandscape == false
+        let isPortrait = screenSelector.menuUsesPortraitLayout(for: frontmostWindow)
 
         for menuItem in menu.items {
             guard let windowAction = menuItem.representedObject as? WindowAction else { continue }
@@ -377,7 +378,7 @@ extension AppDelegate: NSMenuDelegate {
             menuItem.image = windowAction.image.copy() as? NSImage
             menuItem.image?.size = NSSize(width: 18, height: 12)
             
-            if isPortrait && windowAction.classification == .thirds {
+            if isPortrait && windowAction.rotatesMenuIconInPortrait {
                 menuItem.image = menuItem.image?.rotated(by: 270)
                 menuItem.image?.isTemplate = true
             }

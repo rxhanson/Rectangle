@@ -16,6 +16,7 @@ class WindowManager {
     private var executionID = 0
 
     init(screenDetection: ScreenDetection = ScreenDetection(),
+         screenSelector: ScreenSelector? = nil,
          windowAnimator: WindowAnimator = WindowAnimator.shared,
          windowHistory: WindowHistory = AppDelegate.windowHistory,
          delegateProviders: [WindowManagerDelegateProvider]? = nil,
@@ -36,7 +37,7 @@ class WindowManager {
             BestEffortWindowMover()
         ]
 
-        screenSelector = ScreenSelector(screenDetection: screenDetection)
+        self.screenSelector = screenSelector ?? ScreenSelector(screenDetection: screenDetection)
 
         // Gaps come first: the overlap offset is measured from the gapped frame.
         targetAdjusterChain = [
