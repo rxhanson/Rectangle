@@ -105,8 +105,10 @@ struct AppSettingsView: View {
 /// in or out.
 private struct RecordedShortcutsList: View {
     var body: some View {
-        // Todo's shortcuts aren't bound while Todo Mode is off; the Behavior tab hides them then too.
-        let appShortcutKeys = (Defaults.todo.userEnabled ? TodoManager.defaultsKeys : []) + StackBadgeManager.defaultsKeys
+        // Only list Todo's shortcuts while they're bound: Reflow Todo needs Todo Mode to be on as well.
+        let todoKeys = !Defaults.todo.userEnabled ? []
+            : Defaults.todoMode.enabled ? TodoManager.defaultsKeys : [TodoManager.toggleDefaultsKey]
+        let appShortcutKeys = todoKeys + StackBadgeManager.defaultsKeys
         let names = WindowAction.active.map { ($0.name, $0.displayName ?? $0.name) }
             + appShortcutKeys.map { ($0, AppShortcutConflict.displayName(forDefaultsKey: $0)) }
 
