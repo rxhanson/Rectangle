@@ -275,6 +275,12 @@ class DefaultsExportTests: XCTestCase {
         XCTAssertTrue(keys.contains("ignoreMenuBar"), "ignoreMenuBar missing from Defaults.array")
     }
 
+    func testUnsnapRestoreSettingsInExportArray() {
+        let keys = Defaults.array.map { $0.key }
+        XCTAssertTrue(keys.contains("unsnapRestore"))
+        XCTAssertTrue(keys.contains("unsnapRestoreFromSizeChange"))
+    }
+
     func testNewWindowActionInExportArray() {
         let keys = Defaults.array.map { $0.key }
         XCTAssertTrue(keys.contains("newWindowAction"), "newWindowAction missing from Defaults.array")

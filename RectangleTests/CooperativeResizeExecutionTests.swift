@@ -545,6 +545,51 @@ final class CooperativeResizeExecutionTests: XCTestCase {
         XCTAssertEqual(focused.frame.size, CGSize(width: 600, height: 900))
     }
 
+    func testWindowMostlyOnAnotherDisplayIsRetriedWithCooperativeResizeOn() {
+        let focused = clampingWindow(CGRect(x: 300, y: 100, width: 1200, height: 500))
+        let manager = makeStraddlingManager(windows: [focused])
+        let finished = expectation(description: "Retry completed")
+
+        manager.execute(ExecutionParameters(.rightHalf, windowElement: focused, completion: { finished.fulfill() }))
+
+        wait(for: [finished], timeout: 1)
+        XCTAssertEqual(manager.postProcessCount, 1)
+        XCTAssertEqual(focused.frame.size, CGSize(width: 600, height: 900))
+        XCTAssertEqual(manager.movedAcrossDisplaysCount, 0)
+    }
+
+    func testWindowMostlyOnAnotherDisplaySettlesOnItsOwnDisplayAfterRetrying() {
+        Defaults.cooperativeCornerResize.enabled = false
+        let focused = clampingWindow(CGRect(x: 300, y: 100, width: 1200, height: 500))
+        let manager = makeStraddlingManager(windows: [focused])
+        var stub: StubDelegate?
+        manager.delegate = { request in
+            stub = StubDelegate(request)
+            return stub
+        }
+        let finished = expectation(description: "Retry completed")
+
+        manager.execute(ExecutionParameters(.rightHalf, windowElement: focused, completion: { finished.fulfill() }))
+
+        wait(for: [finished], timeout: 1)
+        XCTAssertEqual(focused.frame.size, CGSize(width: 600, height: 900))
+        XCTAssertEqual(stub?.placeCount, 1)
+        XCTAssertEqual(stub?.settledCount, 1)
+        XCTAssertEqual(manager.movedAcrossDisplaysCount, 0)
+    }
+
+    func testWindowMostlyOnItsOwnDisplayIsNotRetried() {
+        Defaults.cooperativeCornerResize.enabled = false
+        let focused = clampingWindow(CGRect(x: 900, y: 100, width: 1200, height: 500))
+        let manager = makeStraddlingManager(windows: [focused])
+        var completions = 0
+
+        manager.execute(ExecutionParameters(.rightHalf, windowElement: focused, completion: { completions += 1 }))
+
+        XCTAssertEqual(completions, 1)
+        XCTAssertEqual(focused.frame.size, CGSize(width: 400, height: 900))
+    }
+
     func testSupersededRetryStillCompletesOnceWithoutPlacing() {
         Defaults.cooperativeCornerResize.enabled = false
         let focused = clampingWindow()
@@ -600,10 +645,10 @@ final class CooperativeResizeExecutionTests: XCTestCase {
     }
 
     /// Clamps the width of a window landing at half the second display twice, like macOS can across displays.
-    private func clampingWindow() -> FakeWindow {
+    private func clampingWindow(_ frame: CGRect = CGRect(x: 100, y: 100, width: 800, height: 500)) -> FakeWindow {
         var attempts = 0
         var clamping = true
-        let window = FakeWindow(id: focusedId, normalizedFrame: CGRect(x: 100, y: 100, width: 800, height: 500)) { requested in
+        let window = FakeWindow(id: focusedId, normalizedFrame: frame) { requested in
             guard clamping, requested.size == CGSize(width: 600, height: 900) else { return requested }
             attempts += 1
             guard attempts <= 2 else { return requested }
@@ -617,6 +662,12 @@ final class CooperativeResizeExecutionTests: XCTestCase {
 
     private func makeManager(windows: [AccessibilityElement]) -> TestWindowManager {
         TestWindowManager(screenDetection: TestScreenDetection(source: screen), windows: windows)
+    }
+
+    /// Detects the second display as the window's, as for a title bar there, while both displays are known.
+    private func makeStraddlingManager(windows: [AccessibilityElement]) -> TestWindowManager {
+        TestWindowManager(screenDetection: TestScreenDetection(source: secondScreen, screensOrdered: [screen, secondScreen]),
+                          windows: windows)
     }
 
     private func execute(_ action: WindowAction, on focused: FakeWindow, among windows: [AccessibilityElement],
@@ -753,11 +804,15 @@ final class CooperativeResizeExecutionTests: XCTestCase {
 
     private final class TestScreenDetection: ScreenDetection {
         let source: NSScreen
+        let screensOrdered: [NSScreen]?
 
-        init(source: NSScreen) { self.source = source }
+        init(source: NSScreen, screensOrdered: [NSScreen]? = nil) {
+            self.source = source
+            self.screensOrdered = screensOrdered
+        }
 
         override func detectScreens(using frontmostWindowElement: AccessibilityElement?) -> UsableScreens? {
-            UsableScreens(currentScreen: source, numScreens: 1)
+            UsableScreens(currentScreen: source, numScreens: screensOrdered?.count ?? 1, screensOrdered: screensOrdered)
         }
     }
 
@@ -779,8 +834,12 @@ final class CooperativeResizeExecutionTests: XCTestCase {
             return super.moveDelegate(for: request)
         }
 
+        private(set) var movedAcrossDisplaysCount = 0
+
         override func windowMovedAcrossDisplays(windowElement: AccessibilityElement, windowId: CGWindowID?,
-                                                resultingRect: CGRect, destination: NSScreen, preservesFocus: Bool) {}
+                                                resultingRect: CGRect, destination: NSScreen, preservesFocus: Bool) {
+            movedAcrossDisplaysCount += 1
+        }
 
         override func postProcess(result: ResultParameters, resultingRect: CGRect, incrementCount: Bool = true) {
             postProcessCount += 1
