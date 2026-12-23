@@ -376,7 +376,7 @@ struct AppShortcutConflict {
         return nil
     }
 
-    private static func displayName(forDefaultsKey defaultsKey: String) -> String {
+    static func displayName(forDefaultsKey defaultsKey: String) -> String {
         switch defaultsKey {
         case TodoManager.toggleDefaultsKey:
             return String(localized: "Toggle Todo")
