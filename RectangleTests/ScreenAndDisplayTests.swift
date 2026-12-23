@@ -1564,3 +1564,315 @@ final class CursorScreenDetectionExecutionTests: XCTestCase {
         }
     }
 }
+
+final class MenuOrientationAndScreenSelectionTests: XCTestCase {
+    private let windowId: CGWindowID = 523_002
+    private var savedDefaults: [(Default, CodableDefault)] = []
+    private var savedActions: [CGWindowID: RectangleAction] = [:]
+    private var savedCursorScreenFrames: [CGWindowID: CGRect] = [:]
+    private var savedCursorActions: [CGWindowID: WindowAction] = [:]
+    private var savedLogging = false
+
+    private let landscapePrimary = TestScreen(frame: CGRect(x: 0, y: 0, width: 1200, height: 800))
+    private let portraitSecondary = TestScreen(frame: CGRect(x: 1200, y: 0, width: 800, height: 1200))
+
+    override func setUp() {
+        super.setUp()
+        let settings: [(Default, CodableDefault)] = [
+            (Defaults.useCursorScreenDetection, CodableDefault(bool: false)),
+            (Defaults.moveCursorAcrossDisplays, CodableDefault(int: 2)),
+            (Defaults.moveCursor, CodableDefault(int: 2)),
+            (Defaults.subsequentExecutionMode, CodableDefault(int: SubsequentExecutionMode.none.rawValue)),
+            (Defaults.cooperativeCornerResize, CodableDefault(bool: false)),
+            (Defaults.experimentalWindowAnimations, CodableDefault(bool: false)),
+            (Defaults.moveFixedSizeToEdge, CodableDefault(int: EdgeAlignment.edgesAndCorners.rawValue)),
+            (Defaults.gapSize, CodableDefault(float: 0)),
+            (Defaults.stageSize, CodableDefault(float: 0)),
+            (Defaults.screenEdgeGapLeft, CodableDefault(float: 0)),
+            (Defaults.screenEdgeGapRight, CodableDefault(float: 0)),
+            (Defaults.screenEdgeGapTop, CodableDefault(float: 0)),
+            (Defaults.screenEdgeGapBottom, CodableDefault(float: 0)),
+            (Defaults.cyclingOverlapOffset, CodableDefault(int: 2)),
+            (Defaults.combinedDisplayMode, CodableDefault(int: 2)),
+            (Defaults.todo, CodableDefault(int: 2))
+        ]
+        savedDefaults = settings.map { ($0.0, $0.0.toCodable()) }
+        settings.forEach { $0.0.load(from: $0.1) }
+        savedActions = AppDelegate.windowHistory.lastRectangleActions
+        savedCursorScreenFrames = CursorScreenHistory.shared.screenFrames
+        savedCursorActions = CursorScreenHistory.shared.actions
+        AppDelegate.windowHistory.lastRectangleActions.removeValue(forKey: windowId)
+        CursorScreenHistory.shared.screenFrames.removeValue(forKey: windowId)
+        CursorScreenHistory.shared.actions.removeValue(forKey: windowId)
+        savedLogging = Logger.logging
+        Logger.logging = false
+    }
+
+    override func tearDown() {
+        savedDefaults.forEach { $0.0.load(from: $0.1) }
+        AppDelegate.windowHistory.lastRectangleActions = savedActions
+        CursorScreenHistory.shared.screenFrames = savedCursorScreenFrames
+        CursorScreenHistory.shared.actions = savedCursorActions
+        Logger.logging = savedLogging
+        super.tearDown()
+    }
+
+    func testMenuUsesPortraitLayoutForWindowOnSecondaryPortraitDisplayWithoutSeparateSpaces() {
+        let detection = TestScreenDetection(screens: [landscapePrimary, portraitSecondary], cursorScreen: landscapePrimary)
+        let selector = ScreenSelector(
+            screenDetection: detection,
+            screensHaveSeparateSpaces: { false },
+            fallbackScreen: { self.landscapePrimary }
+        )
+
+        let portraitWindow = TestWindow(frame: CGRect(x: 1300, y: 100, width: 500, height: 600).screenFlipped)
+        let landscapeWindow = TestWindow(frame: CGRect(x: 100, y: 100, width: 500, height: 400).screenFlipped)
+
+        XCTAssertTrue(selector.menuUsesPortraitLayout(for: portraitWindow, combinedDisplayMode: false))
+        XCTAssertFalse(selector.menuUsesPortraitLayout(for: landscapeWindow, combinedDisplayMode: false))
+    }
+
+    func testMenuUsesPortraitLayoutIgnoresPrimaryCursorWhenSeparateSpacesIsDisabled() {
+        Defaults.useCursorScreenDetection.enabled = true
+        let detection = TestScreenDetection(screens: [landscapePrimary, portraitSecondary], cursorScreen: landscapePrimary)
+        let selector = ScreenSelector(
+            screenDetection: detection,
+            screensHaveSeparateSpaces: { false },
+            fallbackScreen: { self.landscapePrimary }
+        )
+
+        let portraitWindow = TestWindow(frame: CGRect(x: 1300, y: 100, width: 500, height: 600).screenFlipped)
+
+        XCTAssertFalse(selector.usesCursorScreen(for: .menuItem))
+        XCTAssertTrue(selector.usesCursorScreen(for: .keyboardShortcut))
+        XCTAssertTrue(selector.menuUsesPortraitLayout(for: portraitWindow, combinedDisplayMode: false))
+    }
+
+    func testMenuUsesCursorScreenOrientationWhenSeparateSpacesIsEnabled() {
+        Defaults.useCursorScreenDetection.enabled = true
+        let detection = TestScreenDetection(screens: [landscapePrimary, portraitSecondary], cursorScreen: portraitSecondary)
+        let selector = ScreenSelector(
+            screenDetection: detection,
+            screensHaveSeparateSpaces: { true },
+            fallbackScreen: { self.landscapePrimary }
+        )
+
+        let landscapeWindow = TestWindow(frame: CGRect(x: 100, y: 100, width: 500, height: 400).screenFlipped)
+        XCTAssertTrue(selector.usesCursorScreen(for: .menuItem))
+        XCTAssertTrue(selector.menuUsesPortraitLayout(for: landscapeWindow, combinedDisplayMode: false))
+
+        detection.cursorScreen = landscapePrimary
+        let portraitWindow = TestWindow(frame: CGRect(x: 1300, y: 100, width: 500, height: 600).screenFlipped)
+        XCTAssertFalse(selector.menuUsesPortraitLayout(for: portraitWindow, combinedDisplayMode: false))
+    }
+
+    func testMenuUsesWindowScreenOrientationWhenSeparateSpacesIsEnabledAndCursorDetectionIsOff() {
+        Defaults.useCursorScreenDetection.enabled = false
+        let detection = TestScreenDetection(screens: [landscapePrimary, portraitSecondary], cursorScreen: landscapePrimary)
+        let selector = ScreenSelector(
+            screenDetection: detection,
+            screensHaveSeparateSpaces: { true },
+            fallbackScreen: { self.landscapePrimary }
+        )
+
+        let portraitWindow = TestWindow(frame: CGRect(x: 1300, y: 100, width: 500, height: 600).screenFlipped)
+        XCTAssertTrue(selector.menuUsesPortraitLayout(for: portraitWindow, combinedDisplayMode: false))
+    }
+
+    func testMenuReflectsCombinedDisplayModeOrientationWhenSeparateSpacesIsDisabled() {
+        let sideBySideDetection = TestScreenDetection(screens: [landscapePrimary, portraitSecondary], cursorScreen: landscapePrimary)
+        let sideBySideSelector = ScreenSelector(
+            screenDetection: sideBySideDetection,
+            screensHaveSeparateSpaces: { false },
+            fallbackScreen: { self.landscapePrimary }
+        )
+        let portraitWindow = TestWindow(frame: CGRect(x: 1300, y: 100, width: 500, height: 600).screenFlipped)
+        // Combined union is 2000x1200 (landscape), matching adjustedVisibleFrame.
+        XCTAssertFalse(sideBySideSelector.menuUsesPortraitLayout(for: portraitWindow, combinedDisplayMode: true))
+
+        // Vertically stacked displays form a 1200x1600 (portrait) combined union.
+        let top = TestScreen(frame: CGRect(x: 0, y: 800, width: 1200, height: 800))
+        let stackedDetection = TestScreenDetection(screens: [landscapePrimary, top], cursorScreen: landscapePrimary)
+        let stackedSelector = ScreenSelector(
+            screenDetection: stackedDetection,
+            screensHaveSeparateSpaces: { false },
+            fallbackScreen: { self.landscapePrimary }
+        )
+        let landscapeWindow = TestWindow(frame: CGRect(x: 100, y: 100, width: 500, height: 400).screenFlipped)
+        XCTAssertTrue(stackedSelector.menuUsesPortraitLayout(for: landscapeWindow, combinedDisplayMode: true))
+
+        // Combined Display Mode is inactive when separate Spaces is enabled.
+        let separateSpacesSelector = ScreenSelector(
+            screenDetection: sideBySideDetection,
+            screensHaveSeparateSpaces: { true },
+            fallbackScreen: { self.landscapePrimary }
+        )
+        XCTAssertTrue(separateSpacesSelector.menuUsesPortraitLayout(for: portraitWindow, combinedDisplayMode: true))
+    }
+
+    func testMenuFallsBackToFallbackScreenWhenFrontmostWindowIsNil() {
+        let detection = TestScreenDetection(screens: [landscapePrimary, portraitSecondary], cursorScreen: landscapePrimary)
+
+        let landscapeFallback = ScreenSelector(
+            screenDetection: detection,
+            screensHaveSeparateSpaces: { false },
+            fallbackScreen: { self.landscapePrimary }
+        )
+        XCTAssertFalse(landscapeFallback.menuUsesPortraitLayout(for: nil, combinedDisplayMode: false))
+
+        let portraitFallback = ScreenSelector(
+            screenDetection: detection,
+            screensHaveSeparateSpaces: { false },
+            fallbackScreen: { self.portraitSecondary }
+        )
+        XCTAssertTrue(portraitFallback.menuUsesPortraitLayout(for: nil, combinedDisplayMode: false))
+    }
+
+    func testMenuActionKeepsWindowOnPortraitDisplayWithCursorDetectionWhenSeparateSpacesDisabled() {
+        Defaults.useCursorScreenDetection.enabled = true
+        let detection = TestScreenDetection(screens: [landscapePrimary, portraitSecondary], cursorScreen: landscapePrimary)
+        let selector = ScreenSelector(
+            screenDetection: detection,
+            screensHaveSeparateSpaces: { false },
+            fallbackScreen: { self.landscapePrimary }
+        )
+        let manager = WindowManager(screenDetection: detection, screenSelector: selector)
+        let window = TestWindow(frame: CGRect(x: 1300, y: 100, width: 500, height: 600).screenFlipped)
+
+        manager.execute(ExecutionParameters(.firstTwoThirds, windowElement: window, windowId: windowId, source: .menuItem))
+
+        // Must stay on the portrait display and apply top two-thirds vertical.
+        let expectedPortraitTopTwoThirds = CGRect(
+            x: portraitSecondary.frame.minX,
+            y: portraitSecondary.frame.minY + portraitSecondary.frame.height - floor(portraitSecondary.frame.height * 2 / 3.0),
+            width: portraitSecondary.frame.width,
+            height: floor(portraitSecondary.frame.height * 2 / 3.0)
+        ).screenFlipped
+        XCTAssertEqual(window.frame, expectedPortraitTopTwoThirds)
+
+        // Keyboard shortcuts still follow the cursor display.
+        manager.execute(ExecutionParameters(.firstTwoThirds, windowElement: window, windowId: windowId, source: .keyboardShortcut))
+
+        let expectedLandscapeLeftTwoThirds = CGRect(
+            x: landscapePrimary.frame.minX,
+            y: landscapePrimary.frame.minY,
+            width: floor(landscapePrimary.frame.width * 2 / 3.0),
+            height: landscapePrimary.frame.height
+        ).screenFlipped
+        XCTAssertEqual(window.frame, expectedLandscapeLeftTwoThirds)
+    }
+
+    func testMenuActionUsesCursorDisplayWhenSeparateSpacesIsEnabled() {
+        Defaults.useCursorScreenDetection.enabled = true
+        let detection = TestScreenDetection(screens: [landscapePrimary, portraitSecondary], cursorScreen: landscapePrimary)
+        let selector = ScreenSelector(
+            screenDetection: detection,
+            screensHaveSeparateSpaces: { true },
+            fallbackScreen: { self.landscapePrimary }
+        )
+        let manager = WindowManager(screenDetection: detection, screenSelector: selector)
+        let window = TestWindow(frame: CGRect(x: 1300, y: 100, width: 500, height: 600).screenFlipped)
+
+        manager.execute(ExecutionParameters(.firstTwoThirds, windowElement: window, windowId: windowId, source: .menuItem))
+
+        let expectedLandscapeLeftTwoThirds = CGRect(
+            x: landscapePrimary.frame.minX,
+            y: landscapePrimary.frame.minY,
+            width: floor(landscapePrimary.frame.width * 2 / 3.0),
+            height: landscapePrimary.frame.height
+        ).screenFlipped
+        XCTAssertEqual(window.frame, expectedLandscapeLeftTwoThirds)
+    }
+
+    func testRotatesMenuIconInPortraitCoversAllSingleAxisOrientationAwareActions() {
+        let rotatable: [WindowAction] = [
+            .centerHalf,
+            .firstThird, .centerThird, .lastThird,
+            .firstTwoThirds, .centerTwoThirds, .lastTwoThirds,
+            .firstFourth, .secondFourth, .thirdFourth, .lastFourth,
+            .firstThreeFourths, .centerThreeFourths, .lastThreeFourths
+        ]
+        for action in rotatable {
+            XCTAssertTrue(action.rotatesMenuIconInPortrait, "\(action.name) should rotate in portrait")
+        }
+
+        let nonRotatable: [WindowAction] = [
+            .leftHalf, .rightHalf, .topHalf, .bottomHalf,
+            .topLeft, .topRight, .bottomLeft, .bottomRight,
+            .maximize, .almostMaximize, .center,
+            .topLeftSixth, .topCenterSixth, .topLeftEighth,
+            .nextDisplay, .previousDisplay
+        ]
+        for action in nonRotatable {
+            XCTAssertFalse(action.rotatesMenuIconInPortrait, "\(action.name) should not rotate in portrait")
+        }
+    }
+
+    private final class TestScreen: NSScreen {
+        private let testFrame: CGRect
+
+        init(frame: CGRect) {
+            testFrame = frame
+            super.init()
+        }
+
+        override var frame: NSRect { testFrame }
+        override var visibleFrame: NSRect { testFrame }
+        override var safeAreaInsets: NSEdgeInsets { NSEdgeInsetsZero }
+        override var hash: Int { ObjectIdentifier(self).hashValue }
+        override func isEqual(_ object: Any?) -> Bool { (object as AnyObject?) === self }
+    }
+
+    private final class TestScreenDetection: ScreenDetection {
+        let screens: [NSScreen]
+        var cursorScreen: NSScreen
+
+        init(screens: [NSScreen], cursorScreen: NSScreen) {
+            self.screens = screens
+            self.cursorScreen = cursorScreen
+            super.init(screens: { screens })
+        }
+
+        override func detectScreens(using frontmostWindowElement: AccessibilityElement?) -> UsableScreens? {
+            let windowFrame = frontmostWindowElement?.frame.screenFlipped ?? .zero
+            let screen = screens.first { $0.frame.contains(CGPoint(x: windowFrame.midX, y: windowFrame.midY)) } ?? screens[0]
+            return usableScreens(around: screen)
+        }
+
+        override func detectScreensAtCursor() -> UsableScreens? {
+            usableScreens(around: cursorScreen)
+        }
+
+        private func usableScreens(around screen: NSScreen) -> UsableScreens {
+            let other = screens.first { $0 !== screen } ?? screen
+            return UsableScreens(currentScreen: screen, adjacentScreens: AdjacentScreens(prev: other, next: other),
+                                 numScreens: screens.count, screensOrdered: screens)
+        }
+    }
+
+    private final class TestWindow: AccessibilityElement {
+        private var currentFrame: CGRect
+
+        init(frame: CGRect) {
+            currentFrame = frame
+            super.init(AXUIElementCreateSystemWide())
+        }
+
+        override var frame: CGRect { currentFrame }
+        override var isSheet: Bool? { false }
+        override var isSystemDialog: Bool? { false }
+        override var minimumSize: CGSize? { nil }
+        override func getWindowId() -> CGWindowID? { nil }
+        override func isResizable() -> Bool { true }
+        override func bringToFront(force: Bool = false) {}
+
+        override func setImmediateFrame(_ target: CGRect, from before: CGRect, sizeFirst: Bool,
+                                        placement: ImmediateWindowPlacement? = nil) {
+            setFrame(target, adjustSizeFirst: sizeFirst)
+        }
+
+        override func setFrame(_ frame: CGRect, adjustSizeFirst: Bool = true, adjustPosition: Bool = true) {
+            currentFrame = CGRect(origin: adjustPosition ? frame.origin : currentFrame.origin, size: frame.size)
+        }
+    }
+}
