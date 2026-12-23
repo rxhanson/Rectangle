@@ -154,7 +154,9 @@ enum WindowAction: Int, Codable {
          fourthVerticalSixth = 144,
          fifthVerticalSixth = 145,
          lastVerticalSixth = 146,
-         stackAll = 147
+         stackAll = 147,
+         previousDesktop = 148,
+         nextDesktop = 149
 
     // Order matters here - it's used in the menu
     static let active = [leftHalf, rightHalf, centerHalf, topHalf, bottomHalf,
@@ -164,6 +166,7 @@ enum WindowAction: Int, Codable {
                          maximize, almostMaximize, maximizeHeight, larger, smaller, largerWidth, smallerWidth, largerHeight, smallerHeight,
                          center, centerProminently, restore,
                          nextDisplay, previousDisplay,
+                         nextDesktop, previousDesktop,
                          moveLeft, moveRight, moveUp, moveDown,
                          firstFourth, secondFourth, thirdFourth, lastFourth, firstThreeFourths, centerThreeFourths, lastThreeFourths,
                          topLeftSixth, topCenterSixth, topRightSixth, bottomLeftSixth, bottomCenterSixth, bottomRightSixth,
@@ -244,6 +247,8 @@ enum WindowAction: Int, Codable {
         case .rightHalf: return "rightHalf"
         case .maximize: return "maximize"
         case .maximizeHeight: return "maximizeHeight"
+        case .previousDesktop: return "previousDesktop"
+        case .nextDesktop: return "nextDesktop"
         case .previousDisplay: return "previousDisplay"
         case .nextDisplay: return "nextDisplay"
         case .larger: return "larger"
@@ -423,6 +428,10 @@ enum WindowAction: Int, Codable {
             String(localized: "Maximize")
         case .maximizeHeight:
             String(localized: "Maximize Height")
+        case .previousDesktop:
+            String(localized: "Move to Previous Desktop")
+        case .nextDesktop:
+            String(localized: "Move to Next Desktop")
         case .previousDisplay:
             String(localized: "Previous Display")
         case .nextDisplay:
@@ -670,7 +679,7 @@ enum WindowAction: Int, Codable {
 
     var resizes: Bool {
         switch self {
-        case .center, .centerProminently, .nextDisplay, .previousDisplay,
+        case .center, .centerProminently, .nextDisplay, .previousDisplay, .nextDesktop, .previousDesktop,
              .displayOne, .displayTwo, .displayThree, .displayFour, .displayFive,
              .displaySix, .displaySeven, .displayEight, .displayNine: return false
         case .moveUp, .moveDown, .moveLeft, .moveRight: return Defaults.resizeOnDirectionalMove.enabled
@@ -689,7 +698,7 @@ enum WindowAction: Int, Codable {
     
     var isDragSnappable: Bool {
         switch self {
-        case .restore, .previousDisplay, .nextDisplay, .moveUp, .moveDown, .moveLeft, .moveRight, .specified, .reverseAll, .tileAll, .tileRows, .tileColumns, .cascadeAll, .larger, .smaller, .largerWidth, .smallerWidth, .cascadeActiveApp, .tileActiveApp,
+        case .restore, .previousDisplay, .nextDisplay, .previousDesktop, .nextDesktop, .moveUp, .moveDown, .moveLeft, .moveRight, .specified, .reverseAll, .tileAll, .tileRows, .tileColumns, .cascadeAll, .larger, .smaller, .largerWidth, .smallerWidth, .cascadeActiveApp, .tileActiveApp,
             .cycleStackedWindows, .cycleStackedWindowsBackward, .stackAll,
             .firstVerticalEighth, .secondVerticalEighth, .thirdVerticalEighth, .fourthVerticalEighth,
             .fifthVerticalEighth, .sixthVerticalEighth, .seventhVerticalEighth, .lastVerticalEighth,
@@ -770,6 +779,8 @@ enum WindowAction: Int, Codable {
         case .rightHalf: return NSImage(imageLiteralResourceName: "rightHalfTemplate")
         case .maximize: return NSImage(imageLiteralResourceName: "maximizeTemplate")
         case .maximizeHeight: return NSImage(imageLiteralResourceName: "maximizeHeightTemplate")
+        case .previousDesktop: return NSImage(systemSymbolName: "rectangle.portrait.and.arrow.left", accessibilityDescription: displayName) ?? NSImage(imageLiteralResourceName: "prevDisplayTemplate")
+        case .nextDesktop: return NSImage(systemSymbolName: "rectangle.portrait.and.arrow.right", accessibilityDescription: displayName) ?? NSImage(imageLiteralResourceName: "nextDisplayTemplate")
         case .previousDisplay: return NSImage(imageLiteralResourceName: "prevDisplayTemplate")
         case .nextDisplay: return NSImage(imageLiteralResourceName: "nextDisplayTemplate")
         case .larger: return NSImage(imageLiteralResourceName: "makeLargerTemplate")
@@ -957,7 +968,7 @@ enum WindowAction: Int, Codable {
             return Defaults.applyGapsToMaximize.userDisabled ? .none : .both;
         case .maximizeHeight:
             return Defaults.applyGapsToMaximizeHeight.userDisabled ? .none : .vertical;
-        case .almostMaximize, .previousDisplay, .nextDisplay, .larger, .smaller, .largerWidth, .smallerWidth, .largerHeight, .smallerHeight, .center, .centerProminently, .restore, .specified, .reverseAll, .tileAll, .tileRows, .tileColumns, .cascadeAll, .cascadeActiveApp, .tileActiveApp,
+        case .almostMaximize, .previousDisplay, .nextDisplay, .previousDesktop, .nextDesktop, .larger, .smaller, .largerWidth, .smallerWidth, .largerHeight, .smallerHeight, .center, .centerProminently, .restore, .specified, .reverseAll, .tileAll, .tileRows, .tileColumns, .cascadeAll, .cascadeActiveApp, .tileActiveApp,
              .cycleStackedWindows, .cycleStackedWindowsBackward, .stackAll,
              .displayOne, .displayTwo, .displayThree, .displayFour, .displayFive,
              .displaySix, .displaySeven, .displayEight, .displayNine:
@@ -971,7 +982,7 @@ enum WindowAction: Int, Codable {
              .larger, .smaller, .largerWidth, .smallerWidth, .largerHeight, .smallerHeight,
              .center, .centerProminently,
              .restore,
-             .nextDisplay, .previousDisplay,
+             .nextDisplay, .previousDisplay, .nextDesktop, .previousDesktop,
              .displayOne, .displayTwo, .displayThree, .displayFour, .displayFive,
              .displaySix, .displaySeven, .displayEight, .displayNine,
              .moveLeft, .moveRight, .moveUp, .moveDown,
@@ -1019,7 +1030,7 @@ enum WindowAction: Int, Codable {
             return .thirds
         case .smaller, .larger, .smallerWidth, .largerWidth, .smallerHeight, .largerHeight:
             return .size
-        case .previousDisplay, .nextDisplay,
+        case .previousDisplay, .nextDisplay, .previousDesktop, .nextDesktop,
              .displayOne, .displayTwo, .displayThree, .displayFour, .displayFive,
              .displaySix, .displaySeven, .displayEight, .displayNine:
             return .display

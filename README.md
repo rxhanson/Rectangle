@@ -41,6 +41,12 @@ Drag a window to the edge of the screen. When the mouse cursor reaches the edge 
 
 In **Behavior** > **Extras**, enable **Animate windows** for smooth window resizing, or in **Snap Areas**, enable **Blur footprint** for a blurred snap preview. Both are off by default. Animated snapping keeps the selected edge or center aligned when an app limits its window size or aspect ratio. Dragging a snapped window starts restoring its previous size as the window begins moving, and a quick release lets the remaining restore animation continue. Far-right title-bar grabs can still show visible jumps. Title-bar double-click maximize/restore follows the same animation setting and timing as snapping. Window animation has been tested in known scenarios, but remains experimental because repeatedly updating the window's size and position during the transition may cause issues in some edge cases.
 
+### Move a window to another desktop
+
+In **Settings** > **Shortcuts**, assign keys to **Move to Previous Desktop** and **Move to Next Desktop**. Rectangle moves the focused window, switches to the destination desktop, and restores keyboard focus to the window.
+
+The actions follow Mission Control order on the same display. They skip full-screen Spaces and stop at the first or last desktop. Windows assigned to multiple Spaces are excluded. These actions rely on private macOS interfaces, so compatibility may change with macOS updates.
+
 ### Tile windows in rows or columns
 
 In **Behavior** > **Extras**, enable **Show Extra shortcuts in menu** to include Rows and Columns in the **Tiling** submenu. Their keyboard shortcuts remain available when the submenu is hidden.
@@ -115,10 +121,6 @@ See [TerminalCommands.md](TerminalCommands.md)
 * Windows will snap when dragged to edges/corners of the screen. This can be disabled.
 
 ## Common Known Issues
-
-### Rectangle doesn't have the ability to move to other desktops/spaces
-
-Apple never released a public API for doing this. Rectangle Pro has next/prev Space actions, but there are no plans to add those into Rectangle at this time.
 
 ### Windows overlap when using thirds or other small layouts
 

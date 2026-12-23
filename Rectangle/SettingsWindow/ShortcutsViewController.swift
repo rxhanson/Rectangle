@@ -302,7 +302,8 @@ class ShortcutsViewController: NSViewController {
             ShortcutCategory(actions: [.leftHalf, .rightHalf, .centerHalf, .topHalf, .bottomHalf]),
             ShortcutCategory(actions: [.topLeft, .topRight, .bottomLeft, .bottomRight]),
             ShortcutCategory(actions: [.maximize, .almostMaximize, .maximizeHeight, .larger, .smaller, .center, .restore]),
-            ShortcutCategory(actions: [.nextDisplay, .previousDisplay])
+            ShortcutCategory(actions: [.nextDisplay, .previousDisplay]),
+            ShortcutCategory(actions: [.nextDesktop, .previousDesktop])
         ]
         
         let moreCategories: [ShortcutCategory] = [
