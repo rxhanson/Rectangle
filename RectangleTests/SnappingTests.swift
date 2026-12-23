@@ -387,12 +387,20 @@ final class DragRestorePlacementTests: XCTestCase {
 }
 
 final class DragRestoreReleaseTests: XCTestCase {
-    private final class WindowElement: WindowAnimationElement {
+    private final class WindowElement: AccessibilityElement, WindowAnimationTarget {
         var currentFrame = CGRect(x: 120, y: 120, width: 800, height: 600)
         var writes: [CGRect] = []
         override var frame: CGRect { currentFrame }
-        override func beginAnimatedAdjustment() -> () -> Void { {} }
-        override func setAnimationFrame(_ frame: CGRect, resizeOnly: Bool = false) -> Bool { true }
+        var isWriteCancelled: Bool { false }
+        var lastResizeCost: TimeInterval { 0 }
+        var observedMinimumSize: CGSize?
+        func resetResizeCost() {}
+        func readIsFullScreen() -> Bool { false }
+        func readFrame() -> CGRect { currentFrame }
+        func readMinimumSizeHint() -> CGSize? { nil }
+        func beginAdjustment() -> () -> Void { {} }
+        func writePosition(_ p: CGPoint) -> AXError { currentFrame.origin = p; return .success }
+        func writeSize(_ s: CGSize) -> AXError { currentFrame.size = s; return .success }
 
         override func setFrame(_ frame: CGRect, adjustSizeFirst: Bool = true, adjustPosition: Bool = true) {
             currentFrame.size = frame.size
@@ -441,11 +449,11 @@ final class DragRestoreReleaseTests: XCTestCase {
     }
 
     func testDirectAnimationWithoutServerIdentityCompletesOnceAndMouseUpDoesNotRepeatIt() throws {
-        let animator = DirectWindowAnimator(enabled: { true }, automaticallyAdvances: false, environmentIsSafe: { true })
+        let engine = WindowAnimationEngine(environmentIsSafe: { true })
         let saved = Defaults.experimentalWindowAnimations.enabled
         Defaults.experimentalWindowAnimations.enabled = true
         defer {
-            animator.finish()
+            engine.finish()
             Defaults.experimentalWindowAnimations.enabled = saved
         }
         try XCTSkipUnless(WindowAnimator.enabled, "Window animations are disabled by accessibility settings")
@@ -453,19 +461,19 @@ final class DragRestoreReleaseTests: XCTestCase {
         XCTAssertNil(window.windowId, "Direct animation does not require a WindowServer identity")
         let destination = CGRect(x: 300, y: 120, width: 500, height: 400)
         var completedFrames: [CGRect] = []
-        animator.animate(window, to: destination, duration: 0.18, resizeOnly: false, placement: nil, offset: { .zero }) { completedFrames.append($0) }
+        engine.start(window, to: destination, placement: nil) { completedFrames.append($0) }
 
         XCTAssertTrue(completedFrames.isEmpty)
-        XCTAssertEqual(animator.destination(for: window), destination)
-        animator.finish()
+        XCTAssertEqual(engine.destination(for: window), destination)
+        engine.finish()
         XCTAssertEqual(completedFrames, [destination])
-        XCTAssertNil(animator.destination(for: window))
+        XCTAssertNil(engine.destination(for: window))
 
         let manager = try release(dragAlreadyDetected: true)
 
         XCTAssertEqual(completedFrames, [destination], "A later native release must not repeat the completed animation")
         XCTAssertEqual(manager.restores, 0)
-        XCTAssertNil(animator.destination(for: window))
+        XCTAssertNil(engine.destination(for: window))
     }
 }
 
