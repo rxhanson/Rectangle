@@ -5630,6 +5630,12 @@
             "state" : "translated",
             "value" : "模糊外觀"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weergave vervaging"
+          }
         }
       }
     },
@@ -6894,6 +6900,12 @@
             "state" : "translated",
             "value" : "与 macOS 窗口平铺功能冲突"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conflict met vensterplaatsing van macOS"
+          }
         }
       }
     },
@@ -6998,7 +7010,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Corners"
+            "value" : "Hoeken"
           }
         },
         "nn" : {
@@ -8007,6 +8019,12 @@
             "state" : "translated",
             "value" : "深色"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Donker"
+          }
         }
       }
     },
@@ -8185,6 +8203,12 @@
             "state" : "translated",
             "value" : "在 macOS 中禁用"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schakel uit in macOS"
+          }
         }
       }
     },
@@ -8280,6 +8304,12 @@
             "state" : "translated",
             "value" : "在 Rectangle 中禁用"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schakel uit in Rectangle"
+          }
         }
       }
     },
@@ -8374,6 +8404,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "忽略"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluiten"
           }
         }
       }
@@ -8479,7 +8515,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Display"
+            "value" : "Scherm"
           }
         },
         "nn" : {
@@ -8851,6 +8887,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在 Rectangle 和 macOS 中都启用了拖移窗口至屏幕边缘实现平铺。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vensters plaatsen door ze naar de schermrand te slepen is ingeschakeld in zowel Rectangle als macOS."
           }
         }
       }
@@ -9491,6 +9533,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "八等分"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achtsten"
           }
         }
       }
@@ -10383,6 +10431,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "跟隨系統"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch"
           }
         }
       }
@@ -14004,7 +14058,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uitlijnen"
+            "value" : "Uitvullen"
           }
         },
         "nn" : {
@@ -14328,7 +14382,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kern"
+            "value" : "Spatiëring"
           }
         },
         "nn" : {
@@ -15523,6 +15577,12 @@
             "state" : "translated",
             "value" : "增加宽度"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak breder"
+          }
         }
       }
     },
@@ -15930,6 +15990,12 @@
             "state" : "translated",
             "value" : "淺色"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licht"
+          }
         }
       }
     },
@@ -16030,7 +16096,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lineaal plakken"
+            "value" : "Liniaal plakken"
           }
         },
         "nn" : {
@@ -16202,7 +16268,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maximize"
+            "value" : "Maximaliseren"
           }
         },
         "nn" : {
@@ -16550,7 +16616,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lineaal kopiëren"
+            "value" : "Liniaal kopiëren"
           }
         },
         "nn" : {
@@ -16877,6 +16943,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "九等分"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Negenden"
           }
         }
       }
@@ -17512,7 +17584,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "View Logging…"
+            "value" : "Bekijk logboek…"
           }
         },
         "nn" : {
@@ -18386,7 +18458,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Other"
+            "value" : "Overige"
           }
         },
         "nn" : {
@@ -20048,7 +20120,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pagina instellingen…"
+            "value" : "Pagina-instellingen…"
           }
         },
         "nn" : {
@@ -21420,7 +21492,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sides"
+            "value" : "Zijkanten"
           }
         },
         "nn" : {
@@ -21581,6 +21653,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "十六等分"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zestienden"
           }
         }
       }
@@ -21870,7 +21948,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Size"
+            "value" : "Grootte"
           }
         },
         "nn" : {
@@ -22038,6 +22116,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "减少宽度"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak smaller"
           }
         }
       }
@@ -22665,7 +22749,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thirds"
+            "value" : "Derden"
           }
         },
         "nn" : {
@@ -22834,6 +22918,12 @@
             "state" : "translated",
             "value" : "按列平铺窗口"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naast elkaar plaatsen"
+          }
         }
       }
     },
@@ -22923,6 +23013,12 @@
             "state" : "translated",
             "value" : "按行平铺窗口"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onder elkaar plaatsen"
+          }
         }
       }
     },
@@ -22999,6 +23095,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "平铺"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordenen"
           }
         }
       }
@@ -23095,6 +23197,12 @@
             "state" : "translated",
             "value" : "macOS 中的窗口平铺功能已被禁用"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vensterplaatsing in macOS is uitgeschakeld"
+          }
         }
       }
     },
@@ -23177,6 +23285,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rectangle 中的窗口平铺功能已被禁用"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vensterplaatsing in Rectangle is uitgeschakeld"
           }
         }
       }
@@ -23278,7 +23392,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kern"
+            "value" : "Spatiëring"
           }
         },
         "nn" : {
@@ -23423,6 +23537,12 @@
             "state" : "translated",
             "value" : "要调整 macOS 窗口平铺，请前往“系统设置”→“桌面与程序坞”→“窗口”"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ga naar Systeeminstellingen → Bureaublad en Dock → Vensters om vensterplaatsing in macOS aan te passen"
+          }
         }
       }
     },
@@ -23518,6 +23638,12 @@
             "state" : "translated",
             "value" : "要重新启用，请前往“系统设置”→“桌面与程序坞”→“窗口”"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ga naar Systeeminstellingen → Bureaublad en Dock → Vensters om dit weer in te schakelen"
+          }
         }
       }
     },
@@ -23600,6 +23726,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS 中的顶部屏幕边缘平铺现已禁用"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vensterplaatsing via de bovenrand van het scherm is nu uitgeschakeld in macOS"
           }
         }
       }
@@ -23934,6 +24066,12 @@
             "state" : "translated",
             "value" : "十二等分"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twaalfden"
+          }
         }
       }
     },
@@ -24196,7 +24334,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hoofdletters"
+            "value" : "Maak beginhoofdletters"
           }
         },
         "nn" : {
@@ -24340,6 +24478,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "有可用更新…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update beschikbaar…"
           }
         }
       }
@@ -25245,7 +25389,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Centreer"
+            "value" : "Centreren"
           }
         },
         "nn" : {
@@ -25731,7 +25875,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toon lineaal"
+            "value" : "Toon liniaal"
           }
         },
         "nn" : {
@@ -27124,6 +27268,12 @@
             "state" : "translated",
             "value" : "宽度步长（px）"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breedtestap (px)"
+          }
         }
       }
     },
@@ -27202,6 +27352,12 @@
             "state" : "translated",
             "value" : "无法将窗口缩得更小。\n窗口可能会重叠。"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan venster niet kleiner maken.\nVensters kunnen overlappen."
+          }
         }
       }
     },
@@ -27279,6 +27435,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已达到窗口最小尺寸"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimale venstergrootte bereikt"
           }
         }
       }
@@ -28981,8 +29143,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Voorkeuren…"
+            "state" : "translated",
+            "value" : "Instellingen…"
           }
         },
         "nn" : {
