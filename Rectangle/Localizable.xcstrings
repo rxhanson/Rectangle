@@ -9524,12 +9524,6 @@
             "state" : "translated",
             "value" : "“Sistem Korumalarını Geçersiz Kıl”ı tıklayın. Rectangle'ın tüm uygulamalarınızın pencereleriyle çalışması gerektiğinden “Uygulamaları Seç” yeterli değildir."
           }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "点按“覆盖系统保护”。Rectangle 需要操作您所有应用的窗口，因此仅“选取App”不够。"
-          }
         }
       }
     },
@@ -9541,12 +9535,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beş öğenin her birinde Tamam'ı tıklayın, ardından “Sistem ve Uygulama Koruması Geçersiz Kılmaya İzin Ver”i tıklayın."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "依次在这五项上点按“好”，然后点按“允许系统与App保护覆盖”。"
           }
         }
       }
@@ -32768,12 +32756,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nerede olduklarını bilmek için açık pencerelerin konumunu, boyutunu ve başlığını okur."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "读取已打开窗口的位置、大小和标题，以便识别它们所在的位置。"
           }
         }
       }
