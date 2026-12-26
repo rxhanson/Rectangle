@@ -1,4 +1,5 @@
 import Carbon.HIToolbox
+import MASShortcut
 import XCTest
 @testable import Rectangle
 
@@ -479,6 +480,27 @@ final class WindowSwitcherSettingTests: XCTestCase {
         let json = try XCTUnwrap(Defaults.encoded())
         let config = try XCTUnwrap(Defaults.convert(jsonString: json))
         XCTAssertEqual(try XCTUnwrap(config.defaults["windowSwitcher"]).bool, true)
+    }
+
+    /// The export left the front-app shortcut out, so an imported setup came back without it.
+    func testTheFrontAppShortcutExportsAndImports() throws {
+        let key = WindowSwitcher.sameAppShortcutKey
+        let saved = UserDefaults.standard.object(forKey: key)
+        defer { UserDefaults.standard.set(saved, forKey: key) }
+        let transformer = try XCTUnwrap(ValueTransformer(forName: NSValueTransformerName(rawValue: MASDictionaryTransformerName)))
+        let shortcut = MASShortcut(keyCode: kVK_ANSI_Grave, modifierFlags: .option)
+        UserDefaults.standard.set(transformer.reverseTransformedValue(shortcut), forKey: key)
+
+        let json = try XCTUnwrap(Defaults.encoded())
+        XCTAssertEqual(try XCTUnwrap(Defaults.convert(jsonString: json)?.shortcuts[key]).keyCode, kVK_ANSI_Grave)
+
+        UserDefaults.standard.removeObject(forKey: key)
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("switcher-shortcut-\(UUID()).json")
+        try json.write(to: file, atomically: true, encoding: .utf8)
+        defer { try? FileManager.default.removeItem(at: file) }
+        Defaults.load(fileUrl: file, notificationCenter: NotificationCenter())
+        let imported = try XCTUnwrap(UserDefaults.standard.dictionary(forKey: key))
+        XCTAssertEqual((transformer.transformedValue(imported) as? MASShortcut)?.keyCode, kVK_ANSI_Grave)
     }
 }
 
