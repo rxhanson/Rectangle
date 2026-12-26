@@ -341,6 +341,26 @@ final class BusyAppsTests: XCTestCase {
         busy.markBusy(7, at: 110)
         XCTAssertFalse(busy.isBusy(7, at: 112.1))
     }
+
+    /// One timeout from a look at windows hid an app's window on screen from the switcher until it was
+    /// clicked.
+    func testABusyAppWithAWindowOnScreenIsStillAsked() {
+        var busy = BusyApps<Int32>()
+        busy.markBusy(7, at: 100)
+        XCTAssertFalse(busy.skips(7, at: 101, showingWindow: true))
+        XCTAssertTrue(busy.skips(7, at: 101, showingWindow: false))
+        XCTAssertFalse(busy.skips(7, at: 102.1, showingWindow: false))
+    }
+
+    func testAVisibleAppThatTimesOutAgainIsSkippedLikeAnyOther() {
+        var busy = BusyApps<Int32>()
+        busy.markBusy(7, at: 100)
+        busy.markBusy(7, at: 101)
+        XCTAssertTrue(busy.skips(7, at: 102, showingWindow: true))
+        busy.markResponsive(7)
+        busy.markBusy(7, at: 110)
+        XCTAssertFalse(busy.skips(7, at: 111, showingWindow: true))
+    }
 }
 
 final class BusyAppListTests: XCTestCase {
@@ -349,15 +369,15 @@ final class BusyAppListTests: XCTestCase {
     func testAnAppThatJustLaunchedIsNotSkipped() {
         let list = BusyAppList()
         list.record(7, .cannotComplete, launched: Date(timeIntervalSinceNow: -1))
-        XCTAssertFalse(list.isBusy(7))
+        XCTAssertFalse(list.skips(7, showingWindow: false))
     }
 
     func testAnAppThatTimesOutLongAfterItsLaunchIsSkipped() {
         let list = BusyAppList()
         list.record(7, .cannotComplete, launched: Date(timeIntervalSinceNow: -60))
         list.record(8, .cannotComplete, launched: nil)
-        XCTAssertTrue(list.isBusy(7))
-        XCTAssertTrue(list.isBusy(8))
+        XCTAssertTrue(list.skips(7, showingWindow: false))
+        XCTAssertTrue(list.skips(8, showingWindow: false))
     }
 }
 

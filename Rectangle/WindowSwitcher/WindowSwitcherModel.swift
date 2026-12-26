@@ -237,6 +237,12 @@ struct BusyApps<ID: Hashable> {
     func isBusy(_ app: ID, at now: Double) -> Bool {
         (until[app] ?? 0) > now
     }
+
+    /// Whether the switcher leaves the app out. An app with a window on screen is asked again after its
+    /// first timeout, so one slow answer cannot hide a window the user can see; a second one means it hangs.
+    func skips(_ app: ID, at now: Double, showingWindow: Bool) -> Bool {
+        isBusy(app, at: now) && (!showingWindow || pause[app, default: 0] > 2)
+    }
 }
 
 /// A shortcut that opens the switcher while its modifiers are held. Shift steps backwards, unless the
