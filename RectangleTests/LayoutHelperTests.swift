@@ -98,6 +98,7 @@ final class LayoutHelperTests: XCTestCase {
             shortcutsProvider: { [:] },
             activeStateProvider: { false },
             missionControlActiveProvider: { false },
+            frontmostAppAllowedProvider: { true },
             todoSessionStateChanged: { _ in }
         )
 

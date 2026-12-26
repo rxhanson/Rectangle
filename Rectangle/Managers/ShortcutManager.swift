@@ -45,6 +45,7 @@ class ShortcutManager {
     private let missionControlActiveProvider: () -> Bool
     private let ignoreShortcutsInMissionControlProvider: () -> Bool
     private let windowUnderCursorProvider: (MouseButtonPress) -> AccessibilityElement?
+    private let frontmostAppAllowedProvider: () -> Bool
     private let scheduler: ShortcutRebindScheduler
     private let todoSessionStateChanged: (Bool) -> Void
     private var boundShortcutActions = Set<WindowAction>()
@@ -73,6 +74,7 @@ class ShortcutManager {
         windowUnderCursorProvider: @escaping (MouseButtonPress) -> AccessibilityElement? = { press in
             AccessibilityElement.getWindowElementUnderCursor(at: press.location, eventWindowID: press.windowId)
         },
+        frontmostAppAllowedProvider: @escaping () -> Bool = { AppControlAccess.allowsFrontmostApp() },
         scheduler: @escaping ShortcutRebindScheduler = { action in
             DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(100), execute: action)
         },
@@ -93,6 +95,7 @@ class ShortcutManager {
         self.missionControlActiveProvider = missionControlActiveProvider
         self.ignoreShortcutsInMissionControlProvider = ignoreShortcutsInMissionControlProvider
         self.windowUnderCursorProvider = windowUnderCursorProvider
+        self.frontmostAppAllowedProvider = frontmostAppAllowedProvider
         self.scheduler = scheduler
         self.todoSessionStateChanged = todoSessionStateChanged
         self.sessionIsActive = activeStateProvider()
@@ -259,6 +262,10 @@ class ShortcutManager {
             return
         }
 
+        if parameters.windowElement == nil, !frontmostAppAllowedProvider() {
+            return
+        }
+
         // Check if repeat cycles displays
         if Defaults.subsequentExecutionMode.value == .cycleMonitor,
            parameters.source != .titleBar, parameters.source != .newWindow,
@@ -312,6 +319,9 @@ class ShortcutManager {
     }
 
     private func executeCycle(_ group: ShortcutCycle.Group, windowUnderCursor: AccessibilityElement? = nil) {
+        if windowUnderCursor == nil, !frontmostAppAllowedProvider() {
+            return
+        }
         guard let windowElement = windowUnderCursor ?? AccessibilityElement.getFrontWindowElement(),
               let windowId = windowElement.getWindowId()
         else {

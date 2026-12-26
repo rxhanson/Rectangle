@@ -297,7 +297,7 @@ enum NewWindowActionPolicy {
     /// have nothing to do on a window that just opened.
     static let notForNewWindows: Set<WindowAction> = [
         .reverseAll, .tileAll, .tileRows, .tileColumns, .cascadeAll, .cascadeActiveApp, .tileActiveApp,
-        .cycleStackedWindows, .cycleStackedWindowsBackward, .leftTodo, .rightTodo, .restore
+        .cycleStackedWindows, .cycleStackedWindowsBackward, .stackAll, .leftTodo, .rightTodo, .restore
     ]
 
     /// The single-window action a `newWindowAction` value names: the URL-scheme form

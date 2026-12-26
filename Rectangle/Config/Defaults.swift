@@ -15,6 +15,7 @@ class Defaults {
     static let cornerCycleExpansionAxis = IntEnumDefault<CornerCycleExpansionMode>(key: "cornerCycleExpansionAxis", defaultValue: .horizontal)
     static let layoutHelper = OptionalBoolDefault(key: "layoutHelper")
     static let layoutHelperKeyboard = BoolDefault(key: "layoutHelperKeyboard")
+    static let layoutHelperUrl = BoolDefault(key: "layoutHelperUrl")
     static let layoutHelperCloseButton = BoolDefault(key: "layoutHelperCloseButton", defaultValue: true)
     static let layoutHelperDenseGrids = BoolDefault(key: "layoutHelperDenseGrids")
     static let cooperativeCornerResize = BoolDefault(key: "cooperativeCornerResize")
@@ -76,7 +77,7 @@ class Defaults {
         }
         return footprintAlpha.value
     }
-    static let footprintBorderWidth = FloatDefault(key: "footprintBorderWidth", defaultValue: 2)
+    static let footprintBorderWidth = DoubleDefault(key: "footprintBorderWidth", defaultValue: 2)
     static let footprintFade = OptionalBoolDefault(key: "footprintFade")
     static let footprintColor = JSONDefault<CodableColor>(key: "footprintColor")
     static let footprintBlur = BoolDefault(key: "footprintBlur")
@@ -116,6 +117,7 @@ class Defaults {
     static let cascadeAllDeltaSize = FloatDefault(key: "cascadeAllDeltaSize", defaultValue: 30)
     static let sixthsSnapArea = OptionalBoolDefault(key: "sixthsSnapArea")
     static let stageSize = FloatDefault(key: "stageSize", defaultValue: 190)
+    static let reserveStageSpaceWhenEmpty = BoolDefault(key: "reserveStageSpaceWhenEmpty")
     static let dragFromStage = OptionalBoolDefault(key: "dragFromStage")
     static let alwaysAccountForStage = OptionalBoolDefault(key: "alwaysAccountForStage")
     static let landscapeSnapAreas = JSONDefault<[Directional:SnapAreaConfig]>(key: "landscapeSnapAreas")
@@ -146,8 +148,10 @@ class Defaults {
     static let ignoreShortcutsInMissionControl = BoolDefault(key: "ignoreShortcutsInMissionControl", defaultValue: true)
     static let newWindowAction = StringDefault(key: "newWindowAction")
     static let wasWelcomeDisplayed = BoolDefault(key: "wasWelcomeDisplayed")
+    static let stackAllSkipConfirmation = BoolDefault(key: "stackAllSkipConfirmation")
     static var array: [Default] = [
         launchOnLogin,
+        stackAllSkipConfirmation,
         disabledApps,
         hideMenuBarIcon,
         alternateDefaultShortcuts,
@@ -161,6 +165,7 @@ class Defaults {
         fitBesideSnappedWindows,
         layoutHelper,
         layoutHelperKeyboard,
+        layoutHelperUrl,
         layoutHelperCloseButton,
         layoutHelperDenseGrids,
         raiseTiledWindowsTogether,
@@ -189,6 +194,7 @@ class Defaults {
         sizeOffset,
         widthStepSize,
         unsnapRestore,
+        unsnapRestoreFromSizeChange,
         curtainChangeSize,
         smallerShrinksMaximizedHeight,
         relaunchOpensMenu,
@@ -238,6 +244,7 @@ class Defaults {
         cascadeAllDeltaSize,
         sixthsSnapArea,
         stageSize,
+        reserveStageSpaceWhenEmpty,
         dragFromStage,
         alwaysAccountForStage,
         landscapeSnapAreas,
