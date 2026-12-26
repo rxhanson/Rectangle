@@ -125,6 +125,7 @@ final class WindowSwitcher {
         observers.append(workspace.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main) {
             [weak self] notification in
             let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+            self?.update()
             self?.frontAppChanged(app)
         })
         observers.append(workspace.addObserver(forName: NSWorkspace.didTerminateApplicationNotification, object: nil, queue: .main) {
@@ -135,9 +136,11 @@ final class WindowSwitcher {
         update()
     }
 
-    /// Turns the switcher on or off to match the setting.
+    /// Turns the switcher on or off to match the setting. While access is limited to the apps the user
+    /// chose (macOS 27.3) it stays off: its key tap would receive nothing while macOS's own Command-Tab is
+    /// off. That can change while Rectangle runs, so every app activation checks again.
     private func update() {
-        if Defaults.windowSwitcher.enabled { enable() } else { disable() }
+        if Defaults.windowSwitcher.enabled && !AppControlAccess.limitedToChosenApps { enable() } else { disable() }
     }
 
     /// Starts reading keys and turns macOS's own Command-Tab off. Asks for Screen Recording for the
