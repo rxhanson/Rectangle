@@ -143,12 +143,22 @@ struct SwitchableWindow {
         return windows
     }
 
-    /// The window the front app has focused, asking with a short timeout: every keystroke on the system
-    /// may be waiting for the answer.
+    /// The window the front app has focused, asking once with a short timeout and skipping an app that
+    /// recently did not answer: every keystroke on the system may be waiting for the answer.
     static func focusedNumber(of pid: pid_t) -> CGWindowID? {
-        let app = AccessibilityElement(pid)
-        app.setMessagingTimeout(axTimeout)
-        guard let number = app.focusedWindowElement?.windowId, number != 0 else { return nil }
+        guard !BusyAppList.shared.skips(pid, showingWindow: false) else { return nil }
+        let app = AXUIElementCreateApplication(pid)
+        AXUIElementSetMessagingTimeout(app, axTimeout)
+        var value: AnyObject?
+        let result = AXUIElementCopyAttributeValue(app, kAXFocusedWindowAttribute as CFString, &value)
+        // Only a timeout counts: like the window list, this answer says nothing about the window's own.
+        guard result == .success, let value, CFGetTypeID(value) == AXUIElementGetTypeID() else {
+            BusyAppList.shared.record(pid, result, launched: NSRunningApplication(processIdentifier: pid)?.launchDate)
+            return nil
+        }
+        let window = value as! AXUIElement
+        AXUIElementSetMessagingTimeout(window, axTimeout)
+        guard let number = window.getWindowId(), number != 0 else { return nil }
         return number
     }
 
