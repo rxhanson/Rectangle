@@ -208,6 +208,12 @@
             "state" : "translated",
             "value" : "如果选择“覆盖系统保护”，Rectangle 将可以控制您所有应用的窗口。"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als u 'Opheffing systeembeveiligingen' kiest, kan Rectangle de vensters van al uw apps bedienen."
+          }
         }
       }
     },
@@ -354,6 +360,12 @@
             "state" : "translated",
             "value" : "%lld px"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld px"
+          }
         }
       }
     },
@@ -368,6 +380,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld."
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld."
@@ -2414,7 +2432,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "About Todo Mode"
+            "value" : "Over Todo-modus"
           }
         },
         "nn" : {
@@ -2575,6 +2593,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "跨顯示器設定"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meerdere schermen"
           }
         }
       }
@@ -2737,6 +2761,12 @@
             "state" : "translated",
             "value" : "允許"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toestaan"
+          }
         }
       }
     },
@@ -2812,6 +2842,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "是否允許 Rectangle 執行 URL 動作？"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL-actie van Rectangle toestaan?"
           }
         }
       }
@@ -3085,6 +3121,12 @@
             "state" : "translated",
             "value" : "也復原以「放大」或「縮小」調整大小的視窗"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herstel ook vensters die met 'Maak groter' of 'Maak kleiner' zijn aangepast"
+          }
         }
       }
     },
@@ -3102,6 +3144,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Klavye kısayollarında ve menü komutlarında da göster"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon ook bij sneltoetsen en menucommando's"
           }
         }
       }
@@ -3186,6 +3234,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "外部來源請求 Rectangle 執行「%@」動作，目標應用程式的套件識別碼為「%@」。是否允許？"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een externe bron vraagt Rectangle om \"%1$@\" uit te voeren op de app met bundel-ID \"%2$@\". Toestaan?"
           }
         }
       }
@@ -3297,7 +3351,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Animate footprint"
+            "value" : "Bewegend uitlijnvoorbeeld"
           }
         },
         "nn" : {
@@ -3459,6 +3513,12 @@
             "state" : "translated",
             "value" : "視窗動畫"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vensteranimaties"
+          }
         }
       }
     },
@@ -3617,6 +3677,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "應用程式設定"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-instellingen"
           }
         }
       }
@@ -4069,6 +4135,12 @@
             "state" : "translated",
             "value" : "根据显示器方向"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "afhankelijk van schermstand"
+          }
         }
       }
     },
@@ -4144,6 +4216,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "行為"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gedrag"
           }
         }
       }
@@ -4227,6 +4305,12 @@
             "state" : "translated",
             "value" : "模糊外觀"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weergave vervaging"
+          }
         }
       }
     },
@@ -4308,6 +4392,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "模糊預覽背景"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vervaag uitlijnvoorbeeld"
           }
         }
       }
@@ -4670,6 +4760,12 @@
             "state" : "translated",
             "value" : "下排中左１／８"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linksmidden onder achtste"
+          }
         }
       }
     },
@@ -4847,6 +4943,12 @@
             "state" : "translated",
             "value" : "下排中左１／１６"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linksmidden onder zestiende"
+          }
         }
       }
     },
@@ -4928,6 +5030,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "下排中左１／１２"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linksmidden onder twaalfde"
           }
         }
       }
@@ -5011,6 +5119,12 @@
             "state" : "translated",
             "value" : "中下１／９"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Middenonder negende"
+          }
         }
       }
     },
@@ -5092,6 +5206,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "下排中右１／８"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtsmidden onder achtste"
           }
         }
       }
@@ -5270,6 +5390,12 @@
             "state" : "translated",
             "value" : "下排中右１／１６"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtsmidden onder zestiende"
+          }
         }
       }
     },
@@ -5351,6 +5477,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "下排中右１／１２"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtsmidden onder twaalfde"
           }
         }
       }
@@ -5648,6 +5780,12 @@
             "state" : "translated",
             "value" : "自角落則底部⅛；⅓"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onderste achtsten vanuit hoeken; derden"
+          }
         }
       }
     },
@@ -5926,6 +6064,12 @@
             "state" : "translated",
             "value" : "下排左１／８"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linksonder achtste"
+          }
         }
       }
     },
@@ -6103,6 +6247,12 @@
             "state" : "translated",
             "value" : "左下１／９"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linksonder negende"
+          }
         }
       }
     },
@@ -6184,6 +6334,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "下排左１／１６"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linksonder zestiende"
           }
         }
       }
@@ -6463,6 +6619,12 @@
             "state" : "translated",
             "value" : "下排左１／１２"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linksonder twaalfde"
+          }
         }
       }
     },
@@ -6741,6 +6903,12 @@
             "state" : "translated",
             "value" : "下排右１／８"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtsonder achtste"
+          }
         }
       }
     },
@@ -6918,6 +7086,12 @@
             "state" : "translated",
             "value" : "右下１／９"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtsonder negende"
+          }
         }
       }
     },
@@ -6999,6 +7173,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "下排右１／１６"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtsonder zestiende"
           }
         }
       }
@@ -7278,6 +7458,12 @@
             "state" : "translated",
             "value" : "下排右１／１２"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtsonder twaalfde"
+          }
         }
       }
     },
@@ -7388,7 +7574,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bottom sixths from corners; thirds"
+            "value" : "Onderste zesden vanuit hoeken; derden"
           }
         },
         "nn" : {
@@ -7568,6 +7754,12 @@
             "state" : "translated",
             "value" : "底部１／３"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onderste derde"
+          }
         }
       }
     },
@@ -7662,6 +7854,12 @@
             "state" : "translated",
             "value" : "底部２／３"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onderste twee derde"
+          }
         }
       }
     },
@@ -7737,6 +7935,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "逐一將與目前使用中的視窗貼齊於同一區域的其他視窗移至最前。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breng de vensters die op dezelfde plek staan als het actieve venster één voor één naar voren"
           }
         }
       }
@@ -7820,6 +8024,12 @@
             "state" : "translated",
             "value" : "將您選擇的待辦應用程式移至最前"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plaats uw gekozen todo-app op de voorgrond"
+          }
         }
       }
     },
@@ -7890,6 +8100,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "按鈕 %lld"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muisknop %lld"
           }
         }
       }
@@ -7995,7 +8211,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cancel"
+            "value" : "Annuleren"
           }
         },
         "nn" : {
@@ -8595,7 +8811,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Middelste drie kwart"
+            "value" : "Middelste driekwart"
           }
         },
         "nn" : {
@@ -8934,6 +9150,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "跨顯示器移動時將視窗置中"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Centreer vensters bij verplaatsen naar ander scherm"
           }
         }
       }
@@ -9437,7 +9659,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choosing Spectacle will also cycle 1/2, 2/3, and 1/3 window widths on repeated shortcuts"
+            "value" : "Met Spectacle wisselt de vensterbreedte bij herhaalde sneltoetsen ook tussen 1/2, 2/3 en 1/3"
           }
         },
         "nn" : {
@@ -9534,6 +9756,12 @@
             "state" : "translated",
             "value" : "点按“选取App”。"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klik op 'Kies apps'."
+          }
         }
       }
     },
@@ -9544,6 +9772,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "点按 +，添加您希望由 Rectangle 移动窗口并调整窗口大小的应用，然后点按“完成”。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klik op + om de apps toe te voegen waarvan Rectangle de vensters mag verplaatsen en van grootte mag veranderen, en klik dan op 'Gereed'."
           }
         }
       }
@@ -9787,6 +10021,12 @@
             "state" : "translated",
             "value" : "命令以光标而非窗口所在的显示器为准。"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opdrachten gebruiken het scherm met de aanwijzer in plaats van het scherm met het venster."
+          }
         }
       }
     },
@@ -9868,6 +10108,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "設定半螢幕動作與角落動作的分界"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stel de grens tussen zij- en hoekacties in"
           }
         }
       }
@@ -9975,6 +10221,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "與 macOS 視窗並排功能衝突"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conflict met vensterplaatsing van macOS"
           }
         }
       }
@@ -10086,7 +10338,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conflict with system setting"
+            "value" : "Conflict met systeeminstelling"
           }
         },
         "nn" : {
@@ -10563,7 +10815,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Corners"
+            "value" : "Hoeken"
           }
         },
         "nn" : {
@@ -10660,6 +10912,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geçerli pencere"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huidig venster"
           }
         }
       }
@@ -10766,7 +11024,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Currently using:"
+            "value" : "Momenteel in gebruik:"
           }
         },
         "nn" : {
@@ -10921,6 +11179,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "目前正在使用： "
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Momenteel in gebruik: "
           }
         }
       }
@@ -11214,6 +11478,12 @@
             "state" : "translated",
             "value" : "角落動作循環切換位置，半螢幕動作循環切換大小"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doorloop posities bij hoeken, groottes bij zijkanten"
+          }
         }
       }
     },
@@ -11387,6 +11657,12 @@
             "state" : "needs_review",
             "value" : "一半動作循環½、⅔和⅓"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doorloop groottes bij acties aan de schermrand"
+          }
         }
       }
     },
@@ -11462,6 +11738,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "循環切換堆疊視窗"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blader door gestapelde vensters"
           }
         }
       }
@@ -11539,6 +11821,12 @@
             "state" : "translated",
             "value" : "循環切換堆疊視窗"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blader door gestapelde vensters"
+          }
         }
       }
     },
@@ -11615,6 +11903,12 @@
             "state" : "translated",
             "value" : "反向循環切換堆疊視窗"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blader achteruit door gestapelde vensters"
+          }
         }
       }
     },
@@ -11690,6 +11984,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "反向循環切換堆疊視窗"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blader achteruit door gestapelde vensters"
           }
         }
       }
@@ -11801,8 +12101,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "cycle through displays"
+            "state" : "translated",
+            "value" : "Schermen doorlopen"
           }
         },
         "nn" : {
@@ -11964,6 +12264,12 @@
             "state" : "translated",
             "value" : "角落快速鍵循環時的擴展方向"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herhaalde hoekacties breiden uit"
+          }
         }
       }
     },
@@ -12045,6 +12351,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "深色"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Donker"
           }
         }
       }
@@ -12150,7 +12462,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Default Shortcuts"
+            "value" : "Standaardsneltoetsen"
           }
         },
         "nn" : {
@@ -12814,6 +13126,12 @@
             "state" : "translated",
             "value" : "在 macOS 中停用"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schakel uit in macOS"
+          }
         }
       }
     },
@@ -12920,6 +13238,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在 Rectangle 中停用"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schakel uit in Rectangle"
           }
         }
       }
@@ -13028,6 +13352,12 @@
             "state" : "translated",
             "value" : "忽略"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluiten"
+          }
         }
       }
     },
@@ -13044,6 +13374,12 @@
             "state" : "translated",
             "value" : "Kapat (Escape)"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluit (Esc)"
+          }
         }
       }
     },
@@ -13059,6 +13395,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yerleşim Yardımcısı'nı Kapat"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluit indelingshulp"
           }
         }
       }
@@ -13171,7 +13513,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Display"
+            "value" : "Scherm"
           }
         },
         "nn" : {
@@ -13361,8 +13703,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "do nothing"
+            "state" : "translated",
+            "value" : "Niets doen"
           }
         },
         "nn" : {
@@ -13457,6 +13799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "不再询问"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vraag niet opnieuw"
           }
         }
       }
@@ -13574,7 +13922,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Double-click window title bar to maximize/restore"
+            "value" : "Dubbelklik op de titelbalk om te maximaliseren/herstellen"
           }
         },
         "nn" : {
@@ -13677,6 +14025,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notlar'ı sol kenara sürükleyin, ardından sağ tarafı doldurmak için Yerleşim Yardımcısı'nda Araştırma'yı seçin."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep Notities naar de linkerrand en kies dan Onderzoek in de indelingshulp om de rechterkant te vullen."
           }
         }
       }
@@ -13784,6 +14138,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rectangle 和 macOS 都已啟用拖移視窗至螢幕邊緣來並排視窗的功能。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vensters plaatsen door ze naar de schermrand te slepen is ingeschakeld in zowel Rectangle als macOS."
           }
         }
       }
@@ -14077,6 +14437,12 @@
             "state" : "translated",
             "value" : "八等分"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achtsten"
+          }
         }
       }
     },
@@ -14094,6 +14460,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rectangle'ı Sistem Ayarları → Gizlilik ve Güvenlik → Ekran ve Sistem Sesi Kaydı bölümünde etkinleştirin."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schakel Rectangle in via Systeeminstellingen → Privacy en beveiliging → Scherm- en systeemaudio-opname."
           }
         }
       }
@@ -14205,7 +14577,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controleer Rectangle.app"
+            "value" : "Schakel Rectangle.app in"
           }
         },
         "nn" : {
@@ -14308,6 +14680,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rectangle için Ekran Kaydını Etkinleştir"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schakel schermopname in voor Rectangle"
           }
         }
       }
@@ -14413,7 +14791,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enable Todo Mode"
+            "value" : "Schakel Todo-modus in"
           }
         },
         "nn" : {
@@ -14509,6 +14887,12 @@
             "state" : "translated",
             "value" : "Pencere Küçük Resimlerini Etkinleştir"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schakel vensterminiaturen in"
+          }
         }
       }
     },
@@ -14525,6 +14909,12 @@
             "state" : "translated",
             "value" : "Pencere küçük resimleri etkinleştirilsin mi?"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vensterminiaturen inschakelen?"
+          }
         }
       }
     },
@@ -14540,6 +14930,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pencere Küçük Resimlerini Etkinleştir…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schakel vensterminiaturen in…"
           }
         }
       }
@@ -14748,6 +15144,12 @@
             "state" : "translated",
             "value" : "此屏幕上的所有窗口都会移到屏幕左上角，并按字母顺序堆叠。再次执行“堆叠所有窗口”即可将它们恢复原位；在此期间您移动过的窗口则会留在新位置。"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle vensters op dit scherm gaan in alfabetische volgorde naar de linkerbovenhoek. Kies nogmaals 'Stapel alle vensters' om ze terug te zetten; vensters die u in de tussentijd verplaatst, blijven waar u ze neerzet."
+          }
         }
       }
     },
@@ -14933,6 +15335,12 @@
             "state" : "needs_review",
             "value" : "輸出"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporteer configuratie"
+          }
         }
       }
     },
@@ -15002,6 +15410,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "額外快速鍵"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extra"
           }
         }
       }
@@ -15193,6 +15607,12 @@
             "state" : "translated",
             "value" : "更多選項"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extra's"
+          }
         }
       }
     },
@@ -15275,6 +15695,12 @@
             "state" : "translated",
             "value" : "直向八分之一（第 5 欄）"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vijfde verticale achtste"
+          }
         }
       }
     },
@@ -15350,6 +15776,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "直向六分之一（第 5 欄）"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vijfde verticale zesde"
           }
         }
       }
@@ -17122,6 +17554,12 @@
             "state" : "translated",
             "value" : "左側３／４"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eerste driekwart"
+          }
         }
       }
     },
@@ -17232,7 +17670,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eerste tweederde deel"
+            "value" : "Eerste twee derde"
           }
         },
         "nn" : {
@@ -17400,6 +17838,12 @@
             "state" : "translated",
             "value" : "直向八分之一（第 1 欄）"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eerste verticale achtste"
+          }
         }
       }
     },
@@ -17476,6 +17920,12 @@
             "state" : "translated",
             "value" : "直向六分之一（第 1 欄）"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eerste verticale zesde"
+          }
         }
       }
     },
@@ -17491,6 +17941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yan işlemlerde kalan alanı doldur"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vul resterende ruimte bij acties aan de schermrand"
           }
         }
       }
@@ -17574,6 +18030,12 @@
             "state" : "translated",
             "value" : "跟隨系統"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch"
+          }
         }
       }
     },
@@ -17649,6 +18111,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "適用於視窗列表與循環切換快速鍵。關閉時，左上角位置相同的視窗無論大小都視為堆疊。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voor de vensterlijst en de sneltoetsen om te bladeren. Als dit uit staat, tellen vensters met hun linkerbovenhoek op dezelfde plek mee, ongeacht hun grootte"
           }
         }
       }
@@ -17732,6 +18200,12 @@
             "state" : "translated",
             "value" : "直向八分之一（第 4 欄）"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vierde verticale achtste"
+          }
         }
       }
     },
@@ -17807,6 +18281,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "直向六分之一（第 4 欄）"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vierde verticale zesde"
           }
         }
       }
@@ -18121,7 +18601,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fourths columns"
+            "value" : "Kwarten in kolommen"
           }
         },
         "nn" : {
@@ -18317,7 +18797,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gaps between windows"
+            "value" : "Ruimte tussen vensters"
           }
         },
         "nn" : {
@@ -18514,7 +18994,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Settings"
+            "value" : "Algemeen"
           }
         },
         "nn" : {
@@ -18907,7 +19387,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go to System Settings → Privacy & Security → Accessibility"
+            "value" : "Ga naar Systeeminstellingen → Privacy en beveiliging → Toegankelijkheid"
           }
         },
         "nn" : {
@@ -19075,6 +19555,12 @@
             "state" : "translated",
             "value" : "前往 系統設定 → 隱私權與安全性 → 裝置控制和資料取用"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ga naar Systeeminstellingen → Privacy en beveiliging → Apparaatbeheer en gegevenstoegang"
+          }
         }
       }
     },
@@ -19156,6 +19642,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "綠色按鈕會將視窗放到最大，而非進入全螢幕"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groene knop maximaliseert in plaats van schermvullend"
           }
         }
       }
@@ -19441,6 +19933,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "觸覺回饋"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haptische feedback"
           }
         }
       }
@@ -19749,7 +20247,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verberg het menubalk-pictogram"
+            "value" : "Verberg het menubalkpictogram"
           }
         },
         "nn" : {
@@ -20311,6 +20809,12 @@
             "state" : "translated",
             "value" : "按住任一修飾鍵或使用「視窗」選單，即可執行 macOS 預設行為。"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Houd een speciale toets ingedrukt of gebruik het Venster-menu voor het standaardgedrag van macOS"
+          }
         }
       }
     },
@@ -20405,6 +20909,12 @@
             "state" : "translated",
             "value" : "水平（左／右，%）"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horizontaal (L/R, %)"
+          }
         }
       }
     },
@@ -20487,6 +20997,12 @@
             "state" : "translated",
             "value" : "水平方向"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "horizontaal"
+          }
         }
       }
     },
@@ -20562,6 +21078,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "水平"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horizontaal"
           }
         }
       }
@@ -20644,6 +21166,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "將游標停留在視窗左上角附近，即可顯示列表。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Houd de aanwijzer boven de linkerbovenhoek van een venster om de lijst te tonen"
           }
         }
       }
@@ -20928,7 +21456,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "If the area is too small, recent apps will be hidden"
+            "value" : "Als het gebied te klein is, worden recente apps verborgen"
           }
         },
         "nn" : {
@@ -21771,6 +22299,12 @@
             "state" : "needs_review",
             "value" : "輸入"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importeer configuratie"
+          }
         }
       }
     },
@@ -21782,6 +22316,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sistem Ayarları'nda Gizlilik ve Güvenlik → Sistem ve Uygulama Koruması Geçersiz Kılma bölümüne gidin, + düğmesini tıklayın ve menüden Rectangle'ı seçin. Listede yoksa Uygulamalar klasörünüzden bulun."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ga in Systeeminstellingen naar Privacy en beveiliging → Opheffing systeem- en appbeveiliging, klik op + en kies Rectangle in het menu. Staat Rectangle er niet bij, zoek de app dan op in de map 'Apps'."
           }
         }
       }
@@ -21865,6 +22405,12 @@
             "state" : "translated",
             "value" : "在 Rectangle 選單中，啟用待辦模式。"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schakel in het Rectangle-menu de Todo-modus in."
+          }
         }
       }
     },
@@ -21947,6 +22493,12 @@
             "state" : "translated",
             "value" : "在 Rectangle 選單中，選擇\n「使用［應用程式］作為待辦應用程式」"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies in het Rectangle-menu\n'Gebruik [app] als Todo-app'"
+          }
         }
       }
     },
@@ -21956,6 +22508,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请在“系统与App保护覆盖”设置中允许 Rectangle 控制“%@”"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sta Rectangle in de instelling 'Opheffing systeem- en appbeveiliging' toe om %@ te bedienen"
           }
         }
       }
@@ -21974,6 +22532,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sekizde, dokuzda, on ikide ve on altıda birleri de ekle"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon ook achtsten, negenden, twaalfden en zestienden"
           }
         }
       }
@@ -22012,6 +22576,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "它不会读取、收集或传输您的任何数据。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle leest, verzamelt en verstuurt geen gegevens."
           }
         }
       }
@@ -22319,8 +22889,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Keep a chosen application visible on the right side of your primary screen at all times"
+            "state" : "translated",
+            "value" : "Houd een app naar keuze altijd zichtbaar aan de zijkant van uw hoofdbeeldscherm"
           }
         },
         "nn" : {
@@ -22476,6 +23046,12 @@
             "state" : "translated",
             "value" : "鍵盤快速鍵一律作用於目前使用中的視窗。"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toetscombinaties werken altijd op het actieve venster"
+          }
         }
       }
     },
@@ -22551,6 +23127,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "橫向螢幕貼齊區域"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uitlijnzones liggend"
           }
         }
       }
@@ -22645,6 +23227,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "增加寬度"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak breder"
           }
         }
       }
@@ -23240,6 +23828,12 @@
             "state" : "translated",
             "value" : "右側３／４"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laatste driekwart"
+          }
         }
       }
     },
@@ -23350,7 +23944,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Laatste tweederde deel"
+            "value" : "Laatste twee derde"
           }
         },
         "nn" : {
@@ -23518,6 +24112,12 @@
             "state" : "translated",
             "value" : "直向八分之一（第 8 欄）"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laatste verticale achtste"
+          }
         }
       }
     },
@@ -23593,6 +24193,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "直向六分之一（第 6 欄）"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laatste verticale zesde"
           }
         }
       }
@@ -23808,6 +24414,12 @@
             "state" : "translated",
             "value" : "Yerleşim Yardımcısı"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indelingshulp"
+          }
         }
       }
     },
@@ -23826,6 +24438,12 @@
             "state" : "translated",
             "value" : "Yerleşim Yardımcısı örneği"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorbeeld van indelingshulp"
+          }
         }
       }
     },
@@ -23843,6 +24461,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sahne Yöneticisi açıkken Yerleşim Yardımcısı kullanılamaz."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indelingshulp is niet beschikbaar als Stage Manager is ingeschakeld."
           }
         }
       }
@@ -23954,7 +24578,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Left"
+            "value" : "Linkerhelft"
           }
         },
         "nn" : {
@@ -24233,7 +24857,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Left or right side"
+            "value" : "Links of rechts"
           }
         },
         "nn" : {
@@ -24429,8 +25053,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Left side, top/bottom side near corners"
+            "state" : "translated",
+            "value" : "Links; boven/onder bij de hoeken"
           }
         },
         "nn" : {
@@ -24598,6 +25222,12 @@
             "state" : "translated",
             "value" : "淺色"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licht"
+          }
         }
       }
     },
@@ -24643,6 +25273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用 Liquid Glass 模糊预览背景"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liquid Glass voor vervaagd uitlijnvoorbeeld"
           }
         }
       }
@@ -24726,6 +25362,12 @@
             "state" : "translated",
             "value" : "中下排中左１／１６"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linksmidden middenonder zestiende"
+          }
         }
       }
     },
@@ -24807,6 +25449,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "中下排中右１／１６"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtsmidden middenonder zestiende"
           }
         }
       }
@@ -24890,6 +25538,12 @@
             "state" : "translated",
             "value" : "中下排左１／１６"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Links middenonder zestiende"
+          }
         }
       }
     },
@@ -24971,6 +25625,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "中下排右１／１６"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechts middenonder zestiende"
           }
         }
       }
@@ -25292,7 +25952,7 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Groter maken"
           }
         },
@@ -25489,8 +26149,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Maak kleiner"
+            "state" : "translated",
+            "value" : "Kleiner maken"
           }
         },
         "nn" : {
@@ -25692,7 +26352,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maximize"
+            "value" : "Maximaliseren"
           }
         },
         "nn" : {
@@ -26062,6 +26722,12 @@
             "state" : "translated",
             "value" : "最大化設定"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instellingen voor maximaliseren"
+          }
         }
       }
     },
@@ -26143,6 +26809,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每直欄最多視窗數"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximumaantal vensters per kolom"
           }
         }
       }
@@ -26226,6 +26898,12 @@
             "state" : "translated",
             "value" : "每橫列最多視窗數"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximumaantal vensters per rij"
+          }
         }
       }
     },
@@ -26296,6 +26974,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "中鍵"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Middelste muisknop"
           }
         }
       }
@@ -26379,6 +27063,12 @@
             "state" : "translated",
             "value" : "中排中左１／１２"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linksmidden midden twaalfde"
+          }
         }
       }
     },
@@ -26460,6 +27150,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正中１／９"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Midden negende"
           }
         }
       }
@@ -26543,6 +27239,12 @@
             "state" : "translated",
             "value" : "中排中右１／１２"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtsmidden midden twaalfde"
+          }
         }
       }
     },
@@ -26624,6 +27326,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "左中１／９"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Midden linkernegende"
           }
         }
       }
@@ -26707,6 +27415,12 @@
             "state" : "translated",
             "value" : "中排左１／１２"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Midden linkertwaalfde"
+          }
         }
       }
     },
@@ -26789,6 +27503,12 @@
             "state" : "translated",
             "value" : "右中１／９"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Midden rechternegende"
+          }
         }
       }
     },
@@ -26870,6 +27590,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "中排右１／１２"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Midden rechtertwaalfde"
           }
         }
       }
@@ -26964,6 +27690,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "中部１／３"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Middelste derde (rij)"
           }
         }
       }
@@ -27184,6 +27916,12 @@
             "state" : "translated",
             "value" : "Küçültülmüş"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geminimaliseerd"
+          }
         }
       }
     },
@@ -27267,6 +28005,12 @@
             "state" : "translated",
             "value" : "已達到視窗最小尺寸"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimale venstergrootte bereikt"
+          }
         }
       }
     },
@@ -27336,6 +28080,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "滑鼠按鈕快速鍵作用於游標下方的視窗。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muisknopcombinaties werken op het venster onder de aanwijzer"
           }
         }
       }
@@ -27447,7 +28197,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move cursor along with window across displays"
+            "value" : "Verplaats aanwijzer met venster mee naar ander scherm"
           }
         },
         "nn" : {
@@ -27738,6 +28488,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "将屏幕上的所有窗口移到屏幕左上角并保持原有大小，使其全部显示在窗口列表中"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verplaats alle vensters op het scherm naar de linkerbovenhoek met behoud van grootte, zodat de vensterlijst ze allemaal toont"
           }
         }
       }
@@ -28241,8 +28997,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "naar aangrenzend scherm verplaatsen bij zijacties"
+            "state" : "translated",
+            "value" : "Naar aangrenzend scherm verplaatsen bij acties aan de schermrand"
           }
         },
         "nn" : {
@@ -28438,8 +29194,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "naar aangrenzend scherm verplaatsen bij zijacties en grootte wisselen bij de laatste rand"
+            "state" : "translated",
+            "value" : "Naar aangrenzend scherm verplaatsen bij acties aan de schermrand en grootte wisselen bij de laatste rand"
           }
         },
         "nn" : {
@@ -28641,7 +29397,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Centreer"
+            "value" : "Centreren"
           }
         },
         "nn" : {
@@ -29160,6 +29916,12 @@
             "state" : "translated",
             "value" : "将窗口移到光标所在的显示器"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verplaats venster naar scherm met de aanwijzer"
+          }
         }
       }
     },
@@ -29171,6 +29933,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bir kısayol ya da menü kullandığınızda veya bir pencereyi ekranın kenarına sürüklediğinizde pencereleri taşır ve yeniden boyutlandırır."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verplaatst vensters en past hun grootte aan als u een sneltoets of het menu gebruikt, of een venster naar de rand van het scherm sleept."
           }
         }
       }
@@ -29479,7 +30247,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Volgende scherm"
+            "value" : "Volgend scherm"
           }
         },
         "nn" : {
@@ -29660,6 +30428,12 @@
             "state" : "translated",
             "value" : "九等分"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Negenden"
+          }
         }
       }
     },
@@ -29824,6 +30598,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "九等分（3×3）"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Negenden (3x3)"
           }
         }
       }
@@ -30046,6 +30826,12 @@
             "state" : "translated",
             "value" : "Notlar"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notities"
+          }
         }
       }
     },
@@ -30128,6 +30914,12 @@
             "state" : "translated",
             "value" : "視窗重疊時錯開位置"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschuif venster bij overlap"
+          }
         }
       }
     },
@@ -30203,6 +30995,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "僅堆疊大小相同的視窗"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tel alleen vensters van dezelfde grootte als gestapeld"
           }
         }
       }
@@ -30511,7 +31309,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open System Settings"
+            "value" : "Open Systeeminstellingen"
           }
         },
         "nn" : {
@@ -30904,7 +31702,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Other"
+            "value" : "Anders"
           }
         },
         "nn" : {
@@ -31494,7 +32292,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Please select your default shortcuts and behavior"
+            "value" : "Kies uw standaardsneltoetsen en -gedrag"
           }
         },
         "nn" : {
@@ -31661,6 +32459,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "直向螢幕貼齊區域"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uitlijnzones staand"
           }
         }
       }
@@ -31941,6 +32745,12 @@
             "state" : "translated",
             "value" : "跨顯示器移動時保持最大化狀態"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blijf gemaximaliseerd bij verplaatsen naar ander scherm"
+          }
         }
       }
     },
@@ -32022,6 +32832,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "半螢幕動作保留另一軸向的大小（類似 Windows）"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acties voor helften wijzigen alleen de breedte of de hoogte (zoals in Windows)"
           }
         }
       }
@@ -32196,6 +33012,12 @@
             "state" : "translated",
             "value" : "拖移時防止觸發「指揮中心」"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorkom dat Mission Control opent tijdens het slepen"
+          }
         }
       }
     },
@@ -32306,7 +33128,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vorige scherm"
+            "value" : "Vorig scherm"
           }
         },
         "nn" : {
@@ -32482,6 +33304,12 @@
           }
         },
         "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "px"
+          }
+        },
+        "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "px"
@@ -32694,6 +33522,12 @@
             "state" : "translated",
             "value" : "读取已打开窗口的位置和大小，以便了解它们所在的位置。部分功能会在您启用相应设置后显示窗口标题。"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leest de positie en grootte van geopende vensters om te weten waar ze staan. Sommige functies tonen venstertitels als u dat hebt ingesteld."
+          }
         }
       }
     },
@@ -32775,6 +33609,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最近使用過的應用程式區域"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebied voor recente apps"
           }
         }
       }
@@ -32886,7 +33726,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recommended"
+            "value" : "Aanbevolen"
           }
         },
         "nn" : {
@@ -33389,6 +34229,12 @@
             "state" : "translated",
             "value" : "Rectangle 未获授权控制“%@”"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle mag %@ niet bedienen"
+          }
         }
       }
     },
@@ -33596,6 +34442,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rectangle'ın diğer uygulamalarınızın pencerelerini taşıyıp yeniden boyutlandırabilmesi için izninize ihtiyacı var."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle heeft uw toestemming nodig om de vensters van uw andere apps te verplaatsen en van grootte te veranderen."
           }
         }
       }
@@ -34101,7 +34953,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reflow Todo"
+            "value" : "Vernieuw Todo-indeling"
           }
         },
         "nn" : {
@@ -34548,6 +35400,12 @@
             "state" : "translated",
             "value" : "貼齊頂部邊緣時移除頂部空隙"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen ruimte bovenaan bij uitlijnen tegen de bovenrand"
+          }
         }
       }
     },
@@ -34658,7 +35516,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Repeated commands"
+            "value" : "Herhaald commando"
           }
         },
         "nn" : {
@@ -34826,6 +35684,12 @@
             "state" : "translated",
             "value" : "重複「放到最大」時復原先前的大小與位置"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opnieuw maximaliseren zet vorige grootte en positie terug"
+          }
         }
       }
     },
@@ -34843,6 +35707,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Araştırma"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onderzoek"
           }
         }
       }
@@ -34925,6 +35795,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "半螢幕或角落快速鍵循環時一併調整相鄰視窗大小"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas aangrenzende vensters aan bij herhaalde zij- of hoekacties"
           }
         }
       }
@@ -35232,7 +36108,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standaard sneltoetsen herstellen"
+            "value" : "Standaard sneltoetsen en uitlijnzones herstellen"
           }
         },
         "nn" : {
@@ -35428,7 +36304,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Restore window size when unsnapped"
+            "value" : "Herstel venstergrootte als u een uitgelijnd venster wegsleept"
           }
         },
         "nn" : {
@@ -35820,8 +36696,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Right side, top/bottom side near corners"
+            "state" : "translated",
+            "value" : "Rechts; boven/onder bij de hoeken"
           }
         },
         "nn" : {
@@ -36120,6 +36996,12 @@
             "state" : "translated",
             "value" : "Ekran Kaydı izni, Yerleşim Yardımcısı'nın pencere küçük resimlerini göstermesini sağlar. İzin yoksa simgeler ve başlıklar kullanılır. Hiçbir görüntü kaydedilmez ve ses alınmaz."
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Met toegang tot schermopname kan de indelingshulp vensterminiaturen tonen. Anders worden symbolen en titels gebruikt. Er worden geen afbeeldingen bewaard en geen audio opgenomen."
+          }
         }
       }
     },
@@ -36404,6 +37286,12 @@
             "state" : "translated",
             "value" : "直向八分之一（第 2 欄）"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tweede verticale achtste"
+          }
         }
       }
     },
@@ -36479,6 +37367,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "直向六分之一（第 2 欄）"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tweede verticale zesde"
           }
         }
       }
@@ -37153,6 +38047,12 @@
             "state" : "translated",
             "value" : "直向八分之一（第 7 欄）"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zevende verticale achtste"
+          }
         }
       }
     },
@@ -37264,7 +38164,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keyboard Shortcuts"
+            "value" : "Sneltoetsen"
           }
         },
         "nn" : {
@@ -37425,6 +38325,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在選單中顯示*額外*快速鍵"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon sneltoetsen uit *Extra* in menu"
           }
         }
       }
@@ -37800,6 +38706,12 @@
             "state" : "translated",
             "value" : "游標停留時顯示堆疊視窗列表"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon lijst met gestapelde vensters bij aanwijzen"
+          }
         }
       }
     },
@@ -37817,6 +38729,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tutturma Bölgeleri için Yerleşim Yardımcısı'nı göster"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon indelingshulp bij uitlijnzones"
           }
         }
       }
@@ -37928,7 +38846,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show Todo Mode in menu"
+            "value" : "Toon Todo-modus in menu"
           }
         },
         "nn" : {
@@ -38090,6 +39008,12 @@
             "state" : "translated",
             "value" : "視窗無法縮小到所需大小時顯示警告"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon waarschuwing als vensters niet klein genoeg kunnen worden"
+          }
         }
       }
     },
@@ -38183,6 +39107,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "半螢幕分割比例"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verhouding zij- en hoekacties"
           }
         }
       }
@@ -38295,7 +39225,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sides"
+            "value" : "Zijkanten"
           }
         },
         "nn" : {
@@ -38470,6 +39400,12 @@
             "state" : "translated",
             "value" : "十六等分"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zestienden"
+          }
         }
       }
     },
@@ -38635,6 +39571,12 @@
             "state" : "translated",
             "value" : "十六等分（4×4）"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zestienden (4x4)"
+          }
         }
       }
     },
@@ -38716,6 +39658,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "直向八分之一（第 6 欄）"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zesde verticale achtste"
           }
         }
       }
@@ -39019,7 +39967,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Size"
+            "value" : "Grootte"
           }
         },
         "nn" : {
@@ -39193,6 +40141,12 @@
             "state" : "translated",
             "value" : "減少寬度"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maak smaller"
+          }
         }
       }
     },
@@ -39210,6 +40164,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bir pencereyi tutturun. Yanına geleceği pencereyi seçin."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lijn een venster uit. Kies wat ernaast komt te staan."
           }
         }
       }
@@ -39286,7 +40246,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Snap Areas"
+            "value" : "Uitlijnzones"
           }
         },
         "pt-BR" : {
@@ -39418,6 +40378,12 @@
             "state" : "translated",
             "value" : "到達螢幕邊緣前即貼齊"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lijn al uit voordat de schermrand is bereikt"
+          }
         }
       }
     },
@@ -39528,7 +40494,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Snap windows door te slepen"
+            "value" : "Lijn vensters uit door ze te slepen"
           }
         },
         "nn" : {
@@ -39872,7 +40838,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spectacle shortcuts are more likely to conflict with other shortcuts"
+            "value" : "Sneltoetsen van Spectacle botsen vaker met andere sneltoetsen"
           }
         },
         "nn" : {
@@ -39968,6 +40934,12 @@
             "state" : "translated",
             "value" : "堆叠所有窗口"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stapel alle vensters"
+          }
         }
       }
     },
@@ -39977,6 +40949,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "堆叠所有窗口"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stapel alle vensters"
           }
         }
       }
@@ -39988,6 +40966,12 @@
             "state" : "translated",
             "value" : "要堆叠此屏幕上的所有窗口吗？"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle vensters op dit scherm stapelen?"
+          }
         }
       }
     },
@@ -39997,6 +40981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "堆叠窗口"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stapel vensters"
           }
         }
       }
@@ -40080,6 +41070,12 @@
             "state" : "translated",
             "value" : "堆疊視窗"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestapelde vensters"
+          }
         }
       }
     },
@@ -40161,6 +41157,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "幕前調度"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stage Manager"
           }
         }
       }
@@ -40429,6 +41431,12 @@
             "state" : "translated",
             "value" : "半螢幕動作切換至另一側"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wissel van kant bij acties voor helften"
+          }
         }
       }
     },
@@ -40447,6 +41455,12 @@
             "state" : "translated",
             "value" : "Görevler"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taken"
+          }
         }
       }
     },
@@ -40462,6 +41476,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pencere yerleştirilemedi. Tekrar deneyin."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dat venster kon niet worden geplaatst. Probeer het opnieuw."
           }
         }
       }
@@ -40479,6 +41499,12 @@
             "state" : "translated",
             "value" : "Pencere geri getirilemedi. Tekrar deneyin."
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dat venster kon niet worden teruggezet. Probeer het opnieuw."
+          }
         }
       }
     },
@@ -40494,6 +41520,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pencere yanıt vermiyor. Tekrar deneyin."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dat venster reageert niet. Probeer het opnieuw."
           }
         }
       }
@@ -40779,6 +41811,12 @@
             "state" : "translated",
             "value" : "直向八分之一（第 3 欄）"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Derde verticale achtste"
+          }
         }
       }
     },
@@ -40854,6 +41892,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "直向六分之一（第 3 欄）"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Derde verticale zesde"
           }
         }
       }
@@ -40966,7 +42010,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thirds"
+            "value" : "Derden"
           }
         },
         "nn" : {
@@ -41156,7 +42200,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thirds, drag toward center for two thirds"
+            "value" : "Derden; sleep naar het midden voor twee derde"
           }
         },
         "nn" : {
@@ -41352,8 +42396,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Thirds, top/bottom side near corners"
+            "state" : "translated",
+            "value" : "Derden; boven/onder bij de hoeken"
           }
         },
         "nn" : {
@@ -41521,6 +42565,12 @@
             "state" : "translated",
             "value" : "這會留下少許空間，露出底下的視窗，搭配視窗間空隙使用效果最佳。"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zo blijft het onderliggende venster een beetje zichtbaar. Werkt het best met ruimte tussen vensters"
+          }
         }
       }
     },
@@ -41536,6 +42586,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Küçük resim yok"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen miniatuur beschikbaar"
           }
         }
       }
@@ -41631,6 +42687,12 @@
             "state" : "translated",
             "value" : "以直欄並排視窗"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naast elkaar plaatsen"
+          }
         }
       }
     },
@@ -41725,6 +42787,12 @@
             "state" : "translated",
             "value" : "以橫列並排視窗"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onder elkaar plaatsen"
+          }
         }
       }
     },
@@ -41806,6 +42874,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "以橫列／直欄並排視窗"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vensters onder/naast elkaar plaatsen"
           }
         }
       }
@@ -41889,6 +42963,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "視窗並排"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordenen"
           }
         }
       }
@@ -41997,6 +43077,12 @@
             "state" : "translated",
             "value" : "macOS 的視窗並排功能已停用"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vensterplaatsing in macOS is uitgeschakeld"
+          }
         }
       }
     },
@@ -42092,6 +43178,12 @@
             "state" : "translated",
             "value" : "Rectangle 的視窗並排功能已停用"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vensterplaatsing in Rectangle is uitgeschakeld"
+          }
         }
       }
     },
@@ -42186,6 +43278,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "若要調整 macOS 的視窗並排設定，請前往 系統設定 → 桌面與 Dock → 視窗"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ga naar Systeeminstellingen → Bureaublad en Dock → Vensters om vensterplaatsing in macOS aan te passen"
           }
         }
       }
@@ -42297,7 +43395,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "To let Rectangle manage the title bar double click functionality, you need to disable the corresponding macOS setting."
+            "value" : "Om Rectangle het dubbelklikken op de titelbalk te laten regelen, moet u de bijbehorende macOS-instelling uitschakelen."
           }
         },
         "nn" : {
@@ -42490,6 +43588,12 @@
             "state" : "translated",
             "value" : "若要重新啟用此功能，請前往 系統設定 → 桌面與 Dock → 視窗"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ga naar Systeeminstellingen → Bureaublad en Dock → Vensters om dit weer in te schakelen"
+          }
         }
       }
     },
@@ -42600,7 +43704,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todo application width"
+            "value" : "Breedte Todo-app"
           }
         },
         "nn" : {
@@ -42762,6 +43866,12 @@
             "state" : "translated",
             "value" : "待辦模式"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo-modus"
+          }
         }
       }
     },
@@ -42872,7 +43982,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todo side"
+            "value" : "Kant Todo-app"
           }
         },
         "nn" : {
@@ -43096,6 +44206,12 @@
             "state" : "needs_review",
             "value" : "左半"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Links"
+          }
         }
       }
     },
@@ -43207,8 +44323,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Rechterhelft"
+            "state" : "translated",
+            "value" : "Rechts"
           }
         },
         "nn" : {
@@ -43376,6 +44492,12 @@
             "state" : "translated",
             "value" : "切換堆疊視窗標記"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon/verberg badge voor gestapelde vensters"
+          }
         }
       }
     },
@@ -43486,7 +44608,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toggle Todo"
+            "value" : "Schakel Todo in/uit"
           }
         },
         "nn" : {
@@ -43653,6 +44775,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "切換視窗列表"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon/verberg vensterlijst"
           }
         }
       }
@@ -43932,6 +45060,12 @@
             "state" : "translated",
             "value" : "上排中左１／８"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linksmidden boven achtste"
+          }
         }
       }
     },
@@ -44109,6 +45243,12 @@
             "state" : "translated",
             "value" : "上排中左１／１６"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linksmidden boven zestiende"
+          }
         }
       }
     },
@@ -44190,6 +45330,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "上排中左１／１２"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linksmidden boven twaalfde"
           }
         }
       }
@@ -44273,6 +45419,12 @@
             "state" : "translated",
             "value" : "中上１／９"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Middenboven negende"
+          }
         }
       }
     },
@@ -44354,6 +45506,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "上排中右１／８"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtsmidden boven achtste"
           }
         }
       }
@@ -44532,6 +45690,12 @@
             "state" : "translated",
             "value" : "上排中右１／１６"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtsmidden boven zestiende"
+          }
         }
       }
     },
@@ -44613,6 +45777,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "上排中右１／１２"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtsmidden boven twaalfde"
           }
         }
       }
@@ -44910,6 +46080,12 @@
             "state" : "translated",
             "value" : "自角落則頂部⅛；放到最大"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bovenste achtsten vanuit hoeken; maximaliseer"
+          }
         }
       }
     },
@@ -45188,6 +46364,12 @@
             "state" : "translated",
             "value" : "上排左１／８"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linksboven achtste"
+          }
         }
       }
     },
@@ -45365,6 +46547,12 @@
             "state" : "translated",
             "value" : "左上１／９"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linksboven negende"
+          }
         }
       }
     },
@@ -45446,6 +46634,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "上排左１／１６"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linksboven zestiende"
           }
         }
       }
@@ -45725,6 +46919,12 @@
             "state" : "translated",
             "value" : "上排左１／１２"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linksboven twaalfde"
+          }
         }
       }
     },
@@ -46003,6 +47203,12 @@
             "state" : "translated",
             "value" : "上排右１／８"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtsboven achtste"
+          }
         }
       }
     },
@@ -46180,6 +47386,12 @@
             "state" : "translated",
             "value" : "右上１／９"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtsboven negende"
+          }
         }
       }
     },
@@ -46261,6 +47473,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "上排右１／１６"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtsboven zestiende"
           }
         }
       }
@@ -46540,6 +47758,12 @@
             "state" : "translated",
             "value" : "上排右１／１２"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtsboven twaalfde"
+          }
         }
       }
     },
@@ -46634,6 +47858,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS 的螢幕頂部邊緣並排功能現已停用"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vensterplaatsing via de bovenrand van het scherm is nu uitgeschakeld in macOS"
           }
         }
       }
@@ -46745,7 +47975,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Top sixths from corners; maximize"
+            "value" : "Bovenste zesden vanuit hoeken; maximaliseer"
           }
         },
         "nn" : {
@@ -46925,6 +48155,12 @@
             "state" : "translated",
             "value" : "頂部１／３"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bovenste derde"
+          }
         }
       }
     },
@@ -47018,6 +48254,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "頂部２／３"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bovenste twee derde"
           }
         }
       }
@@ -47202,6 +48444,12 @@
             "state" : "translated",
             "value" : "上半／下半"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boven/onder"
+          }
         }
       }
     },
@@ -47283,6 +48531,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "將多個顯示器視為一個"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behandel meerdere schermen als één"
           }
         }
       }
@@ -47468,6 +48722,12 @@
             "state" : "translated",
             "value" : "十二等分"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twaalfden"
+          }
         }
       }
     },
@@ -47537,6 +48797,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "十二等分（3×4）"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twaalfden (3x4)"
           }
         }
       }
@@ -48007,6 +49273,12 @@
             "state" : "translated",
             "value" : "有可用的更新項目⋯"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update beschikbaar…"
+          }
         }
       }
     },
@@ -48088,6 +49360,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "中上排中左１／１６"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linksmidden middenboven zestiende"
           }
         }
       }
@@ -48171,6 +49449,12 @@
             "state" : "translated",
             "value" : "中上排中右１／１６"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtsmidden middenboven zestiende"
+          }
         }
       }
     },
@@ -48253,6 +49537,12 @@
             "state" : "translated",
             "value" : "中上排左１／１６"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Links middenboven zestiende"
+          }
         }
       }
     },
@@ -48334,6 +49624,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "中上排右１／１６"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechts middenboven zestiende"
           }
         }
       }
@@ -48445,7 +49741,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use as Todo Window"
+            "value" : "Gebruik als Todo-venster"
           }
         },
         "nn" : {
@@ -48730,7 +50026,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use frontmost.app as Todo App"
+            "value" : "Gebruik frontmost.app als Todo-app"
           }
         },
         "nn" : {
@@ -48825,6 +50121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Simgeleri ve Başlıkları Kullan"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruik symbolen en titels"
           }
         }
       }
@@ -49104,7 +50406,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Version"
+            "value" : "Versie"
           }
         },
         "pt-BR" : {
@@ -49260,6 +50562,12 @@
             "state" : "translated",
             "value" : "垂直（上／下，%）"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verticaal (B/O, %)"
+          }
         }
       }
     },
@@ -49342,6 +50650,12 @@
             "state" : "translated",
             "value" : "垂直方向"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "verticaal"
+          }
         }
       }
     },
@@ -49417,6 +50731,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "垂直"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verticaal"
           }
         }
       }
@@ -49726,7 +51046,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "View Logging…"
+            "value" : "Bekijk logboek…"
           }
         },
         "nn" : {
@@ -49823,6 +51143,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pencereleri tutturmak için fare tıklamalarını ve sürüklemeleri izler. Bastığınız tuşlardan yalnızca tutturmayı iptal etmek için Esc'ye tepki verir. Yazdıklarınızı asla kaydetmez."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgt muisklikken en sleepbewegingen om vensters uit te lijnen. Van de toetsen die u indrukt, reageert Rectangle alleen op Esc, om het uitlijnen te annuleren. Wat u typt, wordt nooit vastgelegd."
           }
         }
       }
@@ -49934,7 +51260,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Welcome to Rectangle!"
+            "value" : "Welkom bij Rectangle!"
           }
         },
         "nn" : {
@@ -50229,6 +51555,12 @@
             "state" : "translated",
             "value" : "Rectangle bu erişimle ne yapar"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wat Rectangle met deze toegang doet"
+          }
         }
       }
     },
@@ -50240,6 +51572,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rectangle neler yapmaz"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wat Rectangle niet doet"
           }
         }
       }
@@ -50316,6 +51654,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "關閉時，將在適用的情況下保留視窗與螢幕邊緣的相對位置。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als dit uit staat, blijven vensters waar mogelijk tegen dezelfde schermranden liggen."
           }
         }
       }
@@ -50427,7 +51771,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als het menubalk-pictogram verborgen is, start u Rectangle opnieuw vanuit Finder om het menu te openen."
+            "value" : "Als het menubalkpictogram verborgen is, start u Rectangle opnieuw vanuit Finder om het menu te openen."
           }
         },
         "nn" : {
@@ -50595,6 +51939,12 @@
             "state" : "translated",
             "value" : "使用多個顯示器時，會將它們視為單一顯示器。需要在 系統設定 > 桌面與 Dock 中關閉「顯示器有單獨的空間」。"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behandelt meerdere schermen als één scherm. Hiervoor moet Systeeminstellingen > Bureaublad en Dock > 'Beeldschermen hebben afzonderlijke spaces' UIT staan."
+          }
         }
       }
     },
@@ -50705,7 +52055,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "While in Todo Mode, you can refresh the Todo Mode layout by selecting \"Reflow Todo\" in the Rectangle menu or executing the associated keyboard shortcut."
+            "value" : "In de Todo-modus kunt u de indeling vernieuwen door 'Vernieuw Todo-indeling' te kiezen in het Rectangle-menu of door de bijbehorende sneltoets te gebruiken."
           }
         },
         "nn" : {
@@ -50884,6 +52234,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "寬度增量（px）"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breedtestap (px)"
           }
         }
       }
@@ -51092,6 +52448,12 @@
             "state" : "translated",
             "value" : "无法访问窗口信息"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vensterinformatie niet toegankelijk"
+          }
         }
       }
     },
@@ -51107,6 +52469,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pencere küçük resimleri için Ekran Kaydı izni gerekir. Simgeler ve başlıklar yine de çalışır."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voor vensterminiaturen is toegang tot schermopname nodig. Symbolen en titels werken ook zonder."
           }
         }
       }
