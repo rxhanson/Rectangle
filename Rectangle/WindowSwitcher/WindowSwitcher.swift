@@ -230,7 +230,10 @@ final class WindowSwitcher {
 
     /// Switching between windows of the active app posts no activation, only a focus change in that app.
     private func frontAppChanged(_ app: NSRunningApplication?) {
-        guard tap != nil, let pid = app?.processIdentifier, pid != ProcessInfo.processInfo.processIdentifier else { return }
+        // Only apps with windows to switch to: menu bar utilities would cost Accessibility calls for nothing.
+        guard tap != nil, let app, app.activationPolicy == .regular,
+              app.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return }
+        let pid = app.processIdentifier
         noteFocus(in: pid)
         focusToken = focusChanges.observeWindowCreation(pid: pid, onReady: {}, onWindowCreated: { [weak self] window in
             guard let number = window.windowId, number != 0 else { return }
