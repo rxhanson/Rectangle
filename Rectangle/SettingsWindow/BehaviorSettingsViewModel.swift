@@ -115,6 +115,8 @@ final class BehaviorSettingsViewModel {
     
     var todoSidebarWidthUnit: TodoSidebarWidthUnit {
         didSet {
+            // On import, the saved width is already in the unit being loaded.
+            guard Defaults.todoSidebarWidthUnit.value != todoSidebarWidthUnit else { return }
             Defaults.todoSidebarWidthUnit.value = todoSidebarWidthUnit
             TodoManager.refreshTodoScreen()
             TodoManager.changeSidebarWidthUnit(to: todoSidebarWidthUnit)

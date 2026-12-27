@@ -78,6 +78,23 @@ final class TodoWindowPlacementTests: XCTestCase {
                         expected: CGRect(x: 1564, y: -1415, width: 996, height: 1345))
     }
 
+    func testSyncingTheTodoUnitAfterImportPreservesTheImportedWidth() {
+        let model = BehaviorSettingsViewModel()
+        let widths: [(Float, TodoSidebarWidthUnit)] = [(25, .pct), (400, .pixels)]
+        for (width, unit) in widths {
+            Defaults.todoSidebarWidth.load(from: CodableDefault(float: width))
+            Defaults.todoSidebarWidthUnit.load(from: CodableDefault(int: unit.rawValue))
+
+            // Mirror the two assignments in reloadFromDefaults without reloading unrelated settings.
+            model.todoSidebarWidth = Defaults.todoSidebarWidth.value
+            model.todoSidebarWidthUnit = Defaults.todoSidebarWidthUnit.value
+
+            XCTAssertEqual(model.todoSidebarWidth, width)
+            XCTAssertEqual(Defaults.todoSidebarWidth.value, width)
+            XCTAssertEqual(Defaults.todoSidebarWidthUnit.value, unit)
+        }
+    }
+
     private func assertPlacement(visibleFrame: CGRect, expected: CGRect, side: TodoSidebarSide = .right,
                                  file: StaticString = #filePath, line: UInt = #line) {
         Defaults.todoSidebarSide.value = side
