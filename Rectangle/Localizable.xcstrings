@@ -28921,6 +28921,38 @@
         }
       }
     },
+    "Move to Next Desktop" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移到下一个桌面"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移到下一個桌面"
+          }
+        }
+      }
+    },
+    "Move to Previous Desktop" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移到上一个桌面"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移到上一個桌面"
+          }
+        }
+      }
+    },
     "Move Up" : {
       "localizations" : {
         "ar" : {

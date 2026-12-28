@@ -71,6 +71,23 @@ class WindowManager {
         defer { if !handedOff { parameters.completion?() } }
         sizeConstraint.hideWarning()
 
+        if parameters.action == .previousDesktop || parameters.action == .nextDesktop {
+            let direction: DesktopDirection = parameters.action == .nextDesktop ? .next : .previous
+            // Only act on an actual focused window. Never use a frame match or
+            // the synthetic history id when passing a window to the window server.
+            guard let element = parameters.windowElement ?? AccessibilityElement.getFocusedWindowElement(),
+                  element.isWindow == true, element.isSystemDialog != true,
+                  element.isMinimized != true, element.isFullScreen != true,
+                  let id = element.windowId,
+                  DesktopMover.shared?.move(id, direction: direction, focus: {
+                      guard element.windowId == id else { return }
+                      element.raise()
+                      element.bringToFront(force: true)
+                  }) == true
+            else { return reject(parameters, reason: "Cannot move window to adjacent desktop") }
+            return
+        }
+
         guard let windowElement = parameters.windowElement ?? AccessibilityElement.getFrontWindowElement()
         else { return reject(parameters) }
 
