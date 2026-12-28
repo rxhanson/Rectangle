@@ -39,6 +39,46 @@ struct ScreenSelector {
 
     let screenDetection: ScreenDetection
     var history: CursorScreenHistory = .shared
+    var screensHaveSeparateSpaces: () -> Bool = { NSScreen.screensHaveSeparateSpaces }
+    var fallbackScreen: () -> NSScreen? = { NSScreen.main }
+
+    /// Whether cursor screen detection applies to an action from `source`.
+    /// When "Displays have separate Spaces" is disabled, macOS shows a single menu bar
+    /// on the primary display, so opening the menu always puts the cursor there rather
+    /// than on the display the user wants to resize on.
+    func usesCursorScreen(for source: ExecutionSource) -> Bool {
+        guard Defaults.useCursorScreenDetection.enabled else { return false }
+        if source == .menuItem && !screensHaveSeparateSpaces() {
+            return false
+        }
+        return true
+    }
+
+    /// The display whose orientation governs menu action previews for `frontmostWindow`.
+    func menuScreen(for frontmostWindow: AccessibilityElement?) -> NSScreen? {
+        if usesCursorScreen(for: .menuItem),
+           let cursorScreen = screenDetection.detectScreensAtCursor()?.currentScreen {
+            return cursorScreen
+        }
+        if let frontmostWindow,
+           let windowScreen = screenDetection.detectScreens(using: frontmostWindow)?.currentScreen {
+            return windowScreen
+        }
+        return fallbackScreen()
+    }
+
+    /// Whether orientation-aware actions executed from the status menu will use
+    /// portrait layout for `frontmostWindow`.
+    func menuUsesPortraitLayout(for frontmostWindow: AccessibilityElement?,
+                                combinedDisplayMode: Bool = Defaults.combinedDisplayMode.userEnabled) -> Bool {
+        if !screensHaveSeparateSpaces() && combinedDisplayMode {
+            let combinedFrame = screenDetection.availableScreens().reduce(CGRect.null) { $0.union($1.frame) }
+            if !combinedFrame.isNull {
+                return !combinedFrame.isLandscape
+            }
+        }
+        return menuScreen(for: frontmostWindow)?.frame.isLandscape == false
+    }
 
     /// The screens a move is calculated against, or nil when they can't be found.
     /// Records the press with cursor screen detection, so it must be called once per move.
@@ -55,15 +95,17 @@ struct ScreenSelector {
             return screens.map { ScreenSelection(usable: $0, source: sourceScreens) }
         }
 
-        return cursorSelection(for: parameters.action, windowId: windowId, sourceScreens: sourceScreens)
+        return cursorSelection(for: parameters.action, source: parameters.source,
+                               windowId: windowId, sourceScreens: sourceScreens)
             ?? ScreenSelection(usable: sourceScreens, source: sourceScreens)
     }
 
     /// The cursor's screens, or nil to use the window's own.
-    private func cursorSelection(for action: WindowAction, windowId: CGWindowID?,
+    private func cursorSelection(for action: WindowAction, source: ExecutionSource,
+                                 windowId: CGWindowID?,
                                  sourceScreens: UsableScreens) -> ScreenSelection? {
         // Display actions count from the window's display.
-        guard Defaults.useCursorScreenDetection.enabled,
+        guard usesCursorScreen(for: source),
               action.classification != .display,
               let cursorScreens = screenDetection.detectScreensAtCursor()
         else { return nil }
@@ -108,8 +150,8 @@ struct ScreenSelector {
 
     /// Pointing at another display makes a press a first press there, so it
     /// mustn't cycle the window on from its display as a repeated command.
-    func cursorChangedDisplay(for windowId: CGWindowID) -> Bool {
-        guard Defaults.useCursorScreenDetection.enabled,
+    func cursorChangedDisplay(for windowId: CGWindowID, source: ExecutionSource = .keyboardShortcut) -> Bool {
+        guard usesCursorScreen(for: source),
               let cursorScreen = screenDetection.detectScreensAtCursor()?.currentScreen
         else { return false }
         return history.changedDisplay(for: windowId, cursorScreenFrame: cursorScreen.frame)

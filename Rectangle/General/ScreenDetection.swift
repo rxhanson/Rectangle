@@ -4,7 +4,7 @@ import Cocoa
 
 class ScreenDetection {
 
-    private let availableScreens: () -> [NSScreen]
+    let availableScreens: () -> [NSScreen]
 
     init(screens: @escaping () -> [NSScreen] = { NSScreen.screens }) {
         availableScreens = screens

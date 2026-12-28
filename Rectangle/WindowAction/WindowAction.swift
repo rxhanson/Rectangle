@@ -1026,6 +1026,12 @@ enum WindowAction: Int, Codable {
         default: return nil
         }
     }
+
+    /// Whether this action's menu icon should rotate 90° clockwise on portrait displays
+    /// to match its `OrientationAware` portrait layout.
+    var rotatesMenuIconInPortrait: Bool {
+        classification == .thirds || category == .fourths || self == .centerHalf
+    }
 }
 
 enum SubWindowAction {
