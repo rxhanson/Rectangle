@@ -52,6 +52,11 @@ struct ScreenSelector {
         // cursor is. If that display isn't connected, the area is used on the window's display.
         if let setting = parameters.action.freeformRegion {
             guard let region = setting.typedValue else { return nil }
+            // Record the press so the next command isn't mistaken for a repeat.
+            if Defaults.useCursorScreenDetection.enabled,
+               let cursorScreen = screenDetection.detectScreensAtCursor()?.currentScreen {
+                recordPress(of: parameters.action, windowId: windowId, cursorScreenFrame: cursorScreen.frame)
+            }
             let destination = region.displayID.flatMap { id in
                 sourceScreens.screensOrdered.first { displayID($0) == id }
             }
@@ -85,10 +90,7 @@ struct ScreenSelector {
         let cursorChangedDisplay = history.changedDisplay(for: windowId, cursorScreenFrame: cursorScreenFrame)
         let isSameCommandAgain = windowId.map { history.actions[$0] == action } ?? false
 
-        if let windowId {
-            history.screenFrames[windowId] = cursorScreenFrame
-            history.actions[windowId] = action
-        }
+        recordPress(of: action, windowId: windowId, cursorScreenFrame: cursorScreenFrame)
 
         if !cursorChangedDisplay && isSameCommandAgain {
             // Until the cursor points elsewhere, pressing the same command again continues
@@ -103,6 +105,12 @@ struct ScreenSelector {
         // the cursor moved or repeats walked the window off that display.
         let forgetsLastAction = cursorChangedDisplay || sourceScreens.currentScreen != cursorScreens.currentScreen
         return ScreenSelection(usable: cursorScreens, source: sourceScreens, forgetsLastAction: forgetsLastAction)
+    }
+
+    private func recordPress(of action: WindowAction, windowId: CGWindowID?, cursorScreenFrame: CGRect) {
+        guard let windowId else { return }
+        history.screenFrames[windowId] = cursorScreenFrame
+        history.actions[windowId] = action
     }
 
     /// A window moved to the cursor's display was sent there by the cursor, so moving

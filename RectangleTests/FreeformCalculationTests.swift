@@ -97,7 +97,7 @@ final class FreeformScreenSelectionTests: XCTestCase {
     /// The window is on `windowScreen` and the cursor on `cursorScreen`.
     private final class TestScreenDetection: ScreenDetection {
         let screens: [NSScreen]
-        let windowScreen: NSScreen
+        var windowScreen: NSScreen
         let cursorScreen: NSScreen
 
         init(screens: [NSScreen], windowScreen: NSScreen, cursorScreen: NSScreen) {
@@ -168,6 +168,34 @@ final class FreeformScreenSelectionTests: XCTestCase {
     func testIgnoresTheDisplayUnderTheCursor() throws {
         let selection = try XCTUnwrap(try selection(areaOn: leftID, cursorOn: right, cursorDetection: true))
         XCTAssertTrue(selection.usable.currentScreen === left)
+    }
+
+    /// Left Half, a Freeform preset on another display, then Left Half again: the last press
+    /// isn't a repeat, so it goes to the cursor's display like the first one.
+    func testACommandAfterAPresetStartsOnTheCursorsDisplay() throws {
+        let setting = try XCTUnwrap(WindowAction.freeformOne.freeformRegion)
+        let saved = (setting.typedValue, Defaults.useCursorScreenDetection.enabled)
+        defer {
+            setting.typedValue = saved.0
+            Defaults.useCursorScreenDetection.enabled = saved.1
+        }
+        setting.typedValue = try XCTUnwrap(FreeformRegion(rect: CGRect(x: 0, y: 0, width: 400, height: 300),
+                                                          in: CGRect(x: 0, y: 0, width: 800, height: 600),
+                                                          displayID: rightID))
+        Defaults.useCursorScreenDetection.enabled = true
+
+        let detection = TestScreenDetection(screens: [left, right], windowScreen: left, cursorScreen: left)
+        var selector = ScreenSelector(screenDetection: detection, history: CursorScreenHistory())
+        let ids = [ObjectIdentifier(left): leftID, ObjectIdentifier(right): rightID]
+        selector.displayID = { ids[ObjectIdentifier($0)] }
+        let window = AccessibilityElement(AXUIElementCreateSystemWide())
+
+        for (action, destination) in [(WindowAction.leftHalf, left), (.freeformOne, right), (.leftHalf, left)] {
+            let selection = try XCTUnwrap(selector.screens(for: window, windowId: 987_021,
+                                                           parameters: ExecutionParameters(action)))
+            XCTAssertTrue(selection.usable.currentScreen === destination, action.name)
+            detection.windowScreen = selection.usable.currentScreen
+        }
     }
 
     func testDoesNothingUntilAnAreaIsSelected() throws {
