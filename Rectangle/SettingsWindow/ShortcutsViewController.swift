@@ -261,6 +261,7 @@ class ShortcutsViewController: NSViewController {
     private let shortcutRecordingObserver = ShortcutRecordingObserver()
     let freeformSelection: FreeformSelectionController
     private var allowAnyShortcutObserver: NSObjectProtocol?
+    private var configImportObserver: NSObjectProtocol?
     private var lastGroupToggleTime: TimeInterval = 0
     
     private var rootItems: [CategoryGroup] = []
@@ -330,6 +331,9 @@ class ShortcutsViewController: NSViewController {
         }
         
         subscribeToAllowAnyShortcutToggle()
+        configImportObserver = Notification.Name.configImported.onPost { [weak self] _ in
+            self?.refreshFreeformIcons()
+        }
     }
     
     override func viewWillAppear() {
@@ -347,16 +351,16 @@ class ShortcutsViewController: NSViewController {
         freeformSelection.begin(from: window, title: title, current: setting.typedValue) { [weak self, shortcutRecordingObserver] region in
             if let region {
                 setting.typedValue = region
-                self?.refreshIcon(for: action)
+                self?.refreshFreeformIcons()
             }
             shortcutRecordingObserver.setSelectingArea(false)
         }
     }
 
-    /// Shows the new area in the row's icon. Rows made later get it from `configure`.
-    private func refreshIcon(for action: WindowAction) {
+    /// Shows the current areas in the rows' icons. Rows made later get them from `configure`.
+    private func refreshFreeformIcons() {
         for row in 0..<outlineView.numberOfRows {
-            guard (outlineView.item(atRow: row) as? ShortcutItem)?.action == action,
+            guard let action = (outlineView.item(atRow: row) as? ShortcutItem)?.action, action.freeformRegion != nil,
                   let cell = outlineView.view(atColumn: 0, row: row, makeIfNecessary: false) as? ShortcutActionCellView
             else { continue }
             cell.iconImageView.image = action.image
@@ -403,6 +407,9 @@ class ShortcutsViewController: NSViewController {
     deinit {
         freeformSelection.cancel()
         if let observer = allowAnyShortcutObserver {
+            NotificationCenter.default.removeObserver(observer)
+        }
+        if let observer = configImportObserver {
             NotificationCenter.default.removeObserver(observer)
         }
     }
