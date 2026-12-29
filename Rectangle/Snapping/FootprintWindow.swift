@@ -136,7 +136,6 @@ class FootprintWindow: NSWindow {
     private var destination = CGRect.zero
     private var geometryGeneration = UUID()
     private var moving = false
-    private var geometryAnimation: WindowFrameAnimation?
     private var geometryTimer: Timer?
     private var foregroundWindowID: CGWindowID?
     private var foregroundProcessID: pid_t?
@@ -260,28 +259,30 @@ class FootprintWindow: NSWindow {
         if duration > 0 {
             // Keep the surface, live material, outline and shadow on the same
             // geometry at every frame, including material-owned child views.
-            let animation = WindowFrameAnimation(from: displayedRect, to: rect,
-                startTime: CACurrentMediaTime(), duration: duration,
-                curve: WindowPreviewDeceleration.value,
-                write: { [weak self] frame, _ in
-                    guard let self, self.geometryGeneration == generation else { return false }
-                    self.applyGeometry(frame, duration: 0)
-                    return true
-                }, cleanup: {}, completion: { [weak self] frame in
-                    guard let self, self.geometryGeneration == generation else { return }
-                    self.applyGeometry(frame, duration: 0)
-                    arrived()
-                })
-            geometryAnimation = animation
+            let origin = displayedRect
+            let startedAt = CACurrentMediaTime()
             let rate = max(60, screen?.maximumFramesPerSecond ?? 60)
             let timer = Timer(timeInterval: 1 / Double(rate), repeats: true) { [weak self] timer in
-                guard let self, let animation = self.geometryAnimation else { timer.invalidate(); return }
-                animation.tick(at: CACurrentMediaTime())
-                if animation.isFinished {
+                guard let self, self.geometryGeneration == generation else {
+                    timer.invalidate()
+                    return
+                }
+                let progress = min(1, max(0, (CACurrentMediaTime() - startedAt) / duration))
+                if progress >= 1 {
                     timer.invalidate()
                     self.geometryTimer = nil
-                    self.geometryAnimation = nil
+                    self.applyGeometry(rect, duration: 0)
+                    arrived()
+                    return
                 }
+                let t = WindowPreviewDeceleration.value(at: progress)
+                let frame = CGRect(
+                    x: origin.minX + (rect.minX - origin.minX) * t,
+                    y: origin.minY + (rect.minY - origin.minY) * t,
+                    width: origin.width + (rect.width - origin.width) * t,
+                    height: origin.height + (rect.height - origin.height) * t
+                )
+                self.applyGeometry(frame, duration: 0)
             }
             geometryTimer = timer
             RunLoop.main.add(timer, forMode: .common)
@@ -327,8 +328,6 @@ class FootprintWindow: NSWindow {
     private func cancelGeometry() {
         geometryTimer?.invalidate()
         geometryTimer = nil
-        geometryAnimation?.cancel()
-        geometryAnimation = nil
     }
 
     func showPreview(in rect: CGRect, from origin: CGPoint?, duration: TimeInterval,

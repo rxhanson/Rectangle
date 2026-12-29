@@ -11,9 +11,9 @@ enum DiagnosticTrace {
     private static let path = ProcessInfo.processInfo.environment["RECTANGLE_ANIMATION_TRACE_PATH"]
     static var enabled: Bool { !(path ?? "").isEmpty }
     private static let queue = DispatchQueue(label: "Rectangle.diagnostics", qos: .utility)
-    static func event(_ name: String, fields: [String: Any] = [:]) {
+    static func event(_ name: String, fields: @autoclosure () -> [String: Any] = [:]) {
         guard let path, !path.isEmpty else { return }
-        var record = fields
+        var record = fields()
         record["event"] = name
         record["uptime"] = ProcessInfo.processInfo.systemUptime
         record["timestamp"] = Date().timeIntervalSince1970
