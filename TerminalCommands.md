@@ -333,7 +333,9 @@ defaults write com.knollsoft.Rectangle verticalSixthsCycleTwelfths -bool true
 
 ## Freeform positions
 
-The four Freeform commands move the window to an area you choose. Select the area with the Select button beside each of them in the "Extra" section of the Shortcuts settings. The shortcuts can be set there, or via CLI.
+The four Freeform commands move the window to an area you choose. Select the area with the dashed rectangle button beside each of them in the "Extra" section of the Shortcuts settings.
+
+These commands are hidden in the settings until one of them has a shortcut or an area. Set a shortcut for any of them via CLI and restart Rectangle to show all four. After that, the shortcuts can also be set in the settings.
 
 The key codes are:
 

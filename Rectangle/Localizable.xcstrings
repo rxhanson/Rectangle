@@ -36719,22 +36719,6 @@
         }
       }
     },
-    "Select" : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вибрати"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "选择"
-          }
-        }
-      }
-    },
     "Select All" : {
       "extractionState" : "manual",
       "localizations" : {

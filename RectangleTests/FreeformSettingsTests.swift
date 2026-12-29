@@ -10,6 +10,14 @@ final class FreeformSettingsTests: XCTestCase {
     private let displayID = UUID()
     private let workArea = CGRect(x: 0, y: 0, width: 1000, height: 675)
 
+    /// The rows are hidden until a preset is configured, so give one a shortcut.
+    override func setUp() async throws {
+        let key = WindowAction.freeformFour.name
+        let saved = UserDefaults.standard.object(forKey: key)
+        addTeardownBlock { UserDefaults.standard.set(saved, forKey: key) }
+        UserDefaults.standard.set(["keyCode": 21, "modifierFlags": 1_966_080], forKey: key)
+    }
+
     private func makeSettings() -> (ShortcutsViewController, NSWindow) {
         let display = FreeformSelectionDisplay(frame: CGRect(x: 0, y: 0, width: 1000, height: 700),
                                                workArea: workArea, id: displayID)

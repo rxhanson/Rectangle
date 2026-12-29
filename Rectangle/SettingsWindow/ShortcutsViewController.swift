@@ -110,7 +110,7 @@ final class ShortcutActionCellView: NSTableCellView {
     let titleLabel = NSTextField(labelWithString: "")
     let shortcutView = WindowActionShortcutView()
     let popoverButton = PopoverButton()
-    let selectButton = NSButton(title: String(localized: "Select"), target: nil, action: nil)
+    let selectButton = NSButton()
     private var selectArea: (() -> Void)?
     
     private var shortcutTrailingConstraint: NSLayoutConstraint?
@@ -151,7 +151,8 @@ final class ShortcutActionCellView: NSTableCellView {
         selectButton.translatesAutoresizingMaskIntoConstraints = false
         selectButton.bezelStyle = .rounded
         selectButton.controlSize = .small
-        selectButton.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+        selectButton.image = NSImage(systemSymbolName: "rectangle.dashed", accessibilityDescription: nil)
+        selectButton.imagePosition = .imageOnly
         selectButton.target = self
         selectButton.action = #selector(selectFreeformArea)
         selectButton.isHidden = true
@@ -262,6 +263,7 @@ class ShortcutsViewController: NSViewController {
     let freeformSelection: FreeformSelectionController
     private var allowAnyShortcutObserver: NSObjectProtocol?
     private var configImportObserver: NSObjectProtocol?
+    private var showsFreeform = false
     private var lastGroupToggleTime: TimeInterval = 0
     
     private var rootItems: [CategoryGroup] = []
@@ -332,7 +334,7 @@ class ShortcutsViewController: NSViewController {
         
         subscribeToAllowAnyShortcutToggle()
         configImportObserver = Notification.Name.configImported.onPost { [weak self] _ in
-            self?.refreshFreeformIcons()
+            self?.updateFreeformRows()
         }
     }
     
@@ -367,7 +369,23 @@ class ShortcutsViewController: NSViewController {
         }
     }
     
+    private static let freeformActions: [WindowAction] = [.freeformOne, .freeformTwo, .freeformThree, .freeformFour]
+
+    /// The Freeform rows are hidden until any of them has an area or a shortcut.
+    private static var isFreeformConfigured: Bool {
+        freeformActions.contains { $0.freeformRegion?.typedValue != nil || ShortcutCycle.shortcut(for: $0) != nil }
+    }
+
+    /// An imported config can change the areas, and whether the rows are shown at all.
+    private func updateFreeformRows() {
+        guard showsFreeform != Self.isFreeformConfigured else { return refreshFreeformIcons() }
+        setupGroups()
+        outlineView.reloadData()
+        outlineView.expandItem(nil, expandChildren: true)
+    }
+
     private func setupGroups() {
+        showsFreeform = Self.isFreeformConfigured
         let standardCategories: [ShortcutCategory] = [
             ShortcutCategory(actions: [.leftHalf, .rightHalf, .centerHalf, .topHalf, .bottomHalf]),
             ShortcutCategory(actions: [.topLeft, .topRight, .bottomLeft, .bottomRight]),
@@ -386,15 +404,17 @@ class ShortcutsViewController: NSViewController {
             ShortcutCategory(actions: [.moveLeft, .moveRight, .moveUp, .moveDown])
         ]
         
-        let extraCategories: [ShortcutCategory] = [
+        var extraCategories: [ShortcutCategory] = [
             ShortcutCategory(actions: [.tileRows, .tileColumns]),
             ShortcutCategory(actions: [.largerWidth, .smallerWidth]),
             ShortcutCategory(actions: [.topVerticalThird, .middleVerticalThird, .bottomVerticalThird, .topVerticalTwoThirds, .bottomVerticalTwoThirds]),
             ShortcutCategory(actions: [.firstVerticalSixth, .secondVerticalSixth, .thirdVerticalSixth, .fourthVerticalSixth, .fifthVerticalSixth, .lastVerticalSixth]),
             ShortcutCategory(actions: [.topLeftEighth, .topCenterLeftEighth, .topCenterRightEighth, .topRightEighth, .bottomLeftEighth, .bottomCenterLeftEighth, .bottomCenterRightEighth, .bottomRightEighth]),
-            ShortcutCategory(actions: [.topLeftNinth, .topLeftTwelfth, .topLeftSixteenth]),
-            ShortcutCategory(actions: [.freeformOne, .freeformTwo, .freeformThree, .freeformFour])
+            ShortcutCategory(actions: [.topLeftNinth, .topLeftTwelfth, .topLeftSixteenth])
         ]
+        if showsFreeform {
+            extraCategories.append(ShortcutCategory(actions: Self.freeformActions))
+        }
         
         let extraGroup = CategoryGroup(title: String(localized: "Extra"), categories: extraCategories, isCollapsible: true)
         
