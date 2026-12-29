@@ -17,9 +17,9 @@ class Logger {
         logging = true
     }
     
-    static func log(_ string: String) {
+    static func log(_ string: @autoclosure () -> String) {
         if logging {
-            logWindowController?.append(string)
+            logWindowController?.append(string())
         }
     }
 }

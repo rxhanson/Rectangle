@@ -122,8 +122,8 @@ class AccessibilityElement {
         }
         set {
             guard let newValue = newValue else { return }
-            wrappedElement.setValue(.position, newValue)
-            Logger.log("AX position proposed: \(newValue.debugDescription), result: \(position?.debugDescription ?? "N/A")")
+            writePosition(newValue)
+            Logger.log("AX position proposed: \(newValue.debugDescription), result: \(self.position?.debugDescription ?? "N/A")")
         }
     }
     
@@ -141,9 +141,17 @@ class AccessibilityElement {
         }
         set {
             guard let newValue = newValue else { return }
-            wrappedElement.setValue(.size, newValue)
-            Logger.log("AX sizing proposed: \(newValue.debugDescription), result: \(size?.debugDescription ?? "N/A")")
+            writeSize(newValue)
+            Logger.log("AX sizing proposed: \(newValue.debugDescription), result: \(self.size?.debugDescription ?? "N/A")")
         }
+    }
+
+    func writePosition(_ point: CGPoint) {
+        wrappedElement.setValue(.position, point)
+    }
+
+    func writeSize(_ size: CGSize) {
+        wrappedElement.setValue(.size, size)
     }
 
     var minimumSize: CGSize? {
@@ -167,54 +175,67 @@ class AccessibilityElement {
         }
     }
 
-    /// A move can release a size restriction imposed by the old screen or Dock edge.
-    /// An unconfirmed size refusal may be transient until the window moves on-screen.
+    /// Predicts constrained alignment before mutating, writes size and position back-to-back
+    /// without inter-write AX readbacks, then verifies placement once inside a single adjustment scope.
     func setImmediateFrame(_ target: CGRect, from before: CGRect, sizeFirst: Bool,
                            placement: ImmediateWindowPlacement? = nil) {
         guard !before.isNull, before != target else { return }
+        let needsSize = before.size != target.size
+        let isShrinking = needsSize && placement != nil
+            && (target.width < before.width - 1 || target.height < before.height - 1)
+        let shrinkingMinimumSize = isShrinking ? minimumSize : nil
+
+        var predictedOrigin = target.origin
+        if let placement, let minSize = shrinkingMinimumSize {
+            let predictedSize = CGSize(width: max(target.width, minSize.width),
+                                       height: max(target.height, minSize.height))
+            if (abs(predictedSize.width - target.width) > 1 || abs(predictedSize.height - target.height) > 1),
+               predictedSize.width <= placement.screenFrame.width,
+               predictedSize.height <= placement.screenFrame.height {
+                predictedOrigin = placement.frame(for: target, actualSize: predictedSize).origin
+            }
+        }
+
         performFrameAdjustment {
-            if sizeFirst, before.size != target.size {
-                size = target.size
-                let resized = self.frame
-                guard !resized.isNull else {
-                    position = target.origin
-                    size = target.size
-                    return
-                }
-                // Keep the accepted size on-screen while moving to the requested edge.
-                let placedSize = CGSize(width: max(resized.width, target.width),
-                                        height: max(resized.height, target.height))
-                var destination = target.origin
-                if let placement, placedSize.width <= placement.screenFrame.width,
-                   placedSize.height <= placement.screenFrame.height {
-                    destination = placement.frame(for: target, actualSize: placedSize).origin
-                }
-                if resized.origin != destination {
-                    position = destination
-                    if abs(resized.width - target.width) > 1 || abs(resized.height - target.height) > 1 {
-                        let minimum = minimumSize ?? .zero
+            if sizeFirst {
+                if needsSize { writeSize(target.size) }
+                if before.origin != predictedOrigin { writePosition(predictedOrigin) }
+            } else {
+                if before.origin != predictedOrigin { writePosition(predictedOrigin) }
+                if needsSize { writeSize(target.size) }
+            }
+
+            if needsSize, let placement {
+                var achieved = self.frame
+                if !achieved.isNull {
+                    if sizeFirst,
+                       abs(achieved.width - target.width) > 1 || abs(achieved.height - target.height) > 1 {
+                        let minimum = shrinkingMinimumSize ?? minimumSize ?? .zero
                         let feasibleSize = CGSize(width: max(target.width, minimum.width),
                                                   height: max(target.height, minimum.height))
-                        if let currentSize = size,
-                           abs(currentSize.width - feasibleSize.width) > 1 || abs(currentSize.height - feasibleSize.height) > 1 {
-                            size = feasibleSize
-                            let settled = self.frame
-                            if !settled.isNull, let placement, settled.width <= placement.screenFrame.width,
-                               settled.height <= placement.screenFrame.height {
-                                let origin = placement.frame(for: target, actualSize: settled.size).origin
-                                if settled.origin != origin { position = origin }
-                            }
+                        if abs(achieved.width - feasibleSize.width) > 1 || abs(achieved.height - feasibleSize.height) > 1 {
+                            writeSize(feasibleSize)
+                            achieved = self.frame
+                        }
+                    }
+                    if !achieved.isNull,
+                       achieved.width <= placement.screenFrame.width,
+                       achieved.height <= placement.screenFrame.height {
+                        let aligned = placement.frame(for: target, actualSize: achieved.size)
+                        if abs(aligned.minX - achieved.minX) > 1 || abs(aligned.minY - achieved.minY) > 1 {
+                            writePosition(aligned.origin)
                         }
                     }
                 }
-            } else {
-                if before.origin != target.origin { position = target.origin }
-                if before.size != target.size { size = target.size }
             }
+        }
+
+        if Logger.logging {
+            Logger.log("AX immediate frame proposed: \(target.debugDescription), result: \(self.frame.debugDescription)")
         }
     }
 
-    private func performFrameAdjustment(_ adjustment: () -> Void) {
+    func performFrameAdjustment(_ adjustment: () -> Void) {
         let appElement = applicationElement
         let builtInAssistiveTechnologyEnabled = NSWorkspace.shared.isVoiceOverEnabled
             || NSWorkspace.shared.isSwitchControlEnabled
