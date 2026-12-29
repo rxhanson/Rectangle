@@ -213,6 +213,17 @@ struct BehaviorSettingsView: View {
                                 .font(.caption)
                                 .foregroundColor(.secondary)
                         }
+                        Divider()
+                        VStack(alignment: .leading, spacing: 4) {
+                            HStack {
+                                Text("Stack all windows")
+                                Spacer()
+                                windowActionShortcutView(.stackAll)
+                            }
+                            Text("Move every window on the screen to its top-left corner, keeping their sizes, so the window list shows them all")
+                                .font(.caption)
+                                .foregroundColor(.secondary)
+                        }
                     }
                     .padding(.top, 4)
                     .padding(.leading, 12)
@@ -314,7 +325,8 @@ struct BehaviorSettingsView: View {
                                         Text(TodoSidebarSide.left.title).tag(TodoSidebarSide.left)
                                         Text(TodoSidebarSide.right.title).tag(TodoSidebarSide.right)
                                     }
-                                    .frame(width: 90)
+                                    .labelsHidden()
+                                    .fixedSize()
                                 }
                                 
                                 HStack {
@@ -389,6 +401,8 @@ struct BehaviorSettingsView: View {
                 }
             }
             
+            LayoutHelperSettingsSection()
+
             // MARK: - Extras
             Section {
                 CustomDisclosureGroup {
@@ -396,6 +410,8 @@ struct BehaviorSettingsView: View {
                         Divider()
                         Toggle("Animate windows", isOn: $viewModel.experimentalAnimations)
                         Toggle("Preserve side axis size for half actions, similar to Windows", isOn: $viewModel.halvesPreserveOtherAxisSize)
+                        Toggle("Fit remaining space on side actions", isOn: $viewModel.fitBesideSnappedWindows)
+                            .accessibilityIdentifier("fitBesideSnappedWindows")
                         Toggle("Show warning when windows cannot be resized small enough", isOn: $viewModel.showMinimumWindowSizeWarning)
                         Toggle("Show *Extra* shortcuts in menu", isOn: $viewModel.showAdditionalSizesInMenu)
                         VStack(alignment: .leading, spacing: 2) {

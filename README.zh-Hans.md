@@ -257,7 +257,7 @@ Rectangle 的界面刻意保持简洁。如果想添加「键盘快捷键」标�
 
 ### 本地化
 
-如果想为本地化做贡献，所有翻译都保存在 Main.strings 中。
+如果想参与翻译，请在 Xcode 中打开 [Localizable.xcstrings](Rectangle/Localizable.xcstrings) 和 [Main.xcstrings](Rectangle/mul.lproj/Main.xcstrings)。有些字符串（如「Corners」）会同时出现在这两个文件中。
 
 欢迎提交拉取请求，添加新的本地化或改进现有本地化。
 

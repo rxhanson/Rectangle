@@ -51,6 +51,7 @@ The preferences window is purposefully slim, but there's a lot that can be modif
 - [Offset cycling position when overlapping another window](#offset-cycling-position-when-overlapping-another-window)
 - [Move windows that can't fill the snap area to the edge](#move-windows-that-cant-fill-the-snap-area-to-the-edge)
 - [Apps using native resize during window animations](#apps-using-native-resize-during-window-animations)
+- [Hide the Layout Helper close button](#hide-the-layout-helper-close-button)
 
 ## Keyboard Shortcuts
 
@@ -131,7 +132,7 @@ defaults write com.knollsoft.Rectangle halvesPreserveOtherAxisSize -bool true
 
 ## Adjust macOS Ventura Stage Manager size
 
-By default, the Stage Manager area will be set to 190, if enabled.
+By default, Rectangle leaves 190 points for Stage Manager on each display that has recent apps.
 
 ```bash
 defaults write com.knollsoft.Rectangle stageSize -float <VALUE>
@@ -143,6 +144,14 @@ To set it to a proportion of your screen's width, set it to a value between 0 an
 defaults write com.knollsoft.Rectangle stageSize -float <VALUE_BETWEEN_0_AND_1>
 ```
 
+To keep that space on every display even when the recent apps strip is empty, enable this option and restart Rectangle.
+
+```bash
+defaults write com.knollsoft.Rectangle reserveStageSpaceWhenEmpty -bool true
+```
+
+This applies only while Stage Manager is on and macOS is set to show recent apps. Set the option to `false` to return to the default behavior.
+
 ## Make Center respect the Stage Manager strip
 
 By default, Center and the extra centering with prominence command ignore the Stage Manager strip and center the window on the full width of the screen, even while the other actions leave room for the strip. Enable this to have those two commands leave room for it too:
@@ -151,7 +160,7 @@ By default, Center and the extra centering with prominence command ignore the St
 defaults write com.knollsoft.Rectangle alwaysAccountForStage -bool true
 ```
 
-This only affects those two commands. Like every other action, they only leave room for the strip while it is actually showing with windows in it, so this is not a way to keep a permanent gap on that side of the screen; for that, see [Setting gaps at the screen edges](#setting-gaps-at-the-screen-edges).
+This only affects those two commands. When enabled, they follow the [same Stage Manager settings](#adjust-macos-ventura-stage-manager-size) as other actions. To keep a gap even when Stage Manager is off, see [Setting gaps at the screen edges](#setting-gaps-at-the-screen-edges).
 
 ## Enable Todo Mode
 
@@ -704,7 +713,7 @@ defaults write com.knollsoft.Rectangle missionControlDraggingDisallowedDuration 
 
 ## Change the behavior of double-click window title bar
 
-To change the action ([list](https://github.com/rxhanson/Rectangle/blob/master/Rectangle/WindowAction.swift)):
+To change the action ([list](https://github.com/rxhanson/Rectangle/blob/main/Rectangle/WindowAction/WindowAction.swift)):
 
 ```bash
 defaults write com.knollsoft.Rectangle doubleClickTitleBar -int <ACTION_ID + 1>
@@ -829,4 +838,32 @@ The default list contains IINA (`com.colliderli.iina`). You can configure this l
 
 ```bash
 defaults write com.knollsoft.Rectangle directAnimationNativeResizeApps -string "[\"com.colliderli.iina\", \"org.videolan.vlc\"]"
+```
+
+## Hide the Layout Helper close button
+
+When Layout Helper is enabled, its window chooser shows a close button in the corner. The chooser can always be dismissed with Escape or by clicking outside it, so the button can be hidden:
+
+```bash
+defaults write com.knollsoft.Rectangle layoutHelperCloseButton -bool false
+```
+
+Restart Rectangle after changing this preference. To restore the default:
+
+```bash
+defaults delete com.knollsoft.Rectangle layoutHelperCloseButton
+```
+
+## Show Layout Helper for URL scheme actions
+
+By default, Layout Helper ignores `rectangle://execute-action` URL triggers so scripted workflows do not unexpectedly open the window chooser. When Layout Helper is enabled, you can opt in to showing it for URL scheme actions:
+
+```bash
+defaults write com.knollsoft.Rectangle layoutHelperUrl -bool true
+```
+
+Restart Rectangle after changing this preference. To restore the default:
+
+```bash
+defaults delete com.knollsoft.Rectangle layoutHelperUrl
 ```

@@ -33,6 +33,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var prevActiveApp: NSRunningApplication?
     private var additionalSizeMenuItems: [NSMenuItem] = []
     private var dynamicMenuItemCount: Int = 0
+    private let appNotAllowedMenuItem = NSMenuItem(title: String(localized: "Window Information Inaccessible"), action: #selector(showAppNotAllowed), keyEquivalent: "")
+    private let appNotAllowedSeparator = NSMenuItem.separator()
 
     @IBOutlet weak var mainStatusMenu: NSMenu!
     @IBOutlet weak var unauthorizedMenu: NSMenu!
@@ -72,6 +74,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         
         mainStatusMenu.autoenablesItems = false
         addMenuIcons()
+        addAppNotAllowedMenuItem()
         addWindowActionMenuItems()
 
         NotificationCenter.default.addObserver(self, selector: #selector(rebuildMenu), name: .showAdditionalSizesInMenuChanged, object: nil)
@@ -83,10 +86,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         Notification.Name.configImported.onPost(using: { _ in
             self.checkAutoCheckForUpdates()
             self.statusItem.refreshVisibility()
-            self.applicationToggle.reloadFromDefaults()
-            self.shortcutManager.reloadFromDefaults()
-            self.snappingManager.reloadFromDefaults()
-            self.initializeTodo(false)
+            self.reloadWindowManagementAfterImport()
         })
         
         Notification.Name.todoMenuToggled.onPost(using: { _ in
@@ -137,16 +137,53 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    private func addAppNotAllowedMenuItem() {
+        appNotAllowedMenuItem.target = self
+        if #available(macOS 11, *) {
+            appNotAllowedMenuItem.image = NSImage(systemSymbolName: "exclamationmark.triangle", accessibilityDescription: nil)
+        }
+        if #available(macOS 27.0, *) {
+            appNotAllowedMenuItem.preferredImageVisibility = .visible
+        }
+        appNotAllowedMenuItem.isHidden = true
+        appNotAllowedSeparator.isHidden = true
+        mainStatusMenu.insertItem(appNotAllowedMenuItem, at: 0)
+        mainStatusMenu.insertItem(appNotAllowedSeparator, at: 1)
+    }
+
+    @objc private func showAppNotAllowed(sender: NSMenuItem) {
+        guard let app = sender.representedObject as? NSRunningApplication else { return }
+        AppControlAccess.showNotAllowedAlert(for: app)
+    }
+
     func checkAutoCheckForUpdates() {
         updaterController.updater.automaticallyChecksForUpdates = Defaults.SUEnableAutomaticChecks.enabled
     }
+
+    func reloadWindowManagementAfterImport() {
+        // Preferences can import before Accessibility is granted. The managers
+        // will read those settings when accessibilityTrusted() creates them.
+        guard let applicationToggle, let shortcutManager, let snappingManager else { return }
+        applicationToggle.reloadFromDefaults()
+        shortcutManager.reloadFromDefaults()
+        snappingManager.reloadFromDefaults()
+        LayoutHelperManager.refreshMonitoring()
+        initializeTodo(false)
+    }
     
+    /// The first provider with a delegate handles a move, so fitting beside a snapped window
+    /// takes priority over cooperative resize moving the neighbor.
+    static func moveDelegateProviders() -> [WindowManagerDelegateProvider] {
+        [SnappedWindowFitProvider(), CooperativeResizeDelegateProvider(windowHistory: windowHistory)]
+    }
+
     func accessibilityTrusted() {
         self.windowCalculationFactory = WindowCalculationFactory()
-        self.windowManager = WindowManager()
+        self.windowManager = WindowManager(delegateProviders: Self.moveDelegateProviders())
         self.shortcutManager = ShortcutManager(windowManager: windowManager)
         self.applicationToggle = ApplicationToggle(shortcutManager: shortcutManager)
         self.snappingManager = SnappingManager()
+        LayoutHelperManager.refreshMonitoring()
         self.stackBadgeManager = StackBadgeManager()
         self.titleBarManager = TitleBarManager()
         self.greenButtonManager = GreenButtonManager()
@@ -306,6 +343,11 @@ extension AppDelegate: NSMenuDelegate {
             updateTodoModeMenuItems(menu: menu)
             return
         }
+
+        let appNotAllowed = AppControlAccess.frontmostAppNotAllowed()
+        appNotAllowedMenuItem.representedObject = appNotAllowed
+        appNotAllowedMenuItem.isHidden = appNotAllowed == nil
+        appNotAllowedSeparator.isHidden = appNotAllowed == nil
         
         if let frontAppName = ApplicationToggle.frontAppName {
             let ignoreString = String(localized: "Ignore frontmost.app")
@@ -375,7 +417,8 @@ extension AppDelegate: NSMenuDelegate {
                                   showAllActions: Bool = Defaults.showAllActionsInMenu.userEnabled) {
         let additionalSizeCategories: Set<WindowActionCategory> = [.eighths, .ninths, .twelfths, .sixteenths, .tiling]
         let submenuOnlyWhenAdditional: Set<WindowActionCategory> = [.thirds, .size]
-        var menuIndex = 0
+        let firstIndex = mainStatusMenu.index(of: appNotAllowedSeparator) + 1
+        var menuIndex = firstIndex
         var categoryMenus: [CategoryMenu] = []
         for action in WindowAction.active {
             guard !action.excludedFromMenu, let displayName = action.displayName else { continue }
@@ -389,7 +432,7 @@ extension AppDelegate: NSMenuDelegate {
                 if submenuOnlyWhenAdditional.contains(category) && !showAdditional {
                     // Fall through to flat item handling below
                 } else {
-                    if menuIndex != 0 && action.firstInGroup {
+                    if menuIndex != firstIndex && action.firstInGroup {
                         let menu = NSMenu(title: category.displayName)
                         menu.autoenablesItems = false
                         categoryMenus.append(CategoryMenu(menu: menu, category: category))
@@ -401,7 +444,7 @@ extension AppDelegate: NSMenuDelegate {
 
             // Flat item - suppress extra separator for almostMaximize when Size is not a submenu
             let showSeparator = action.firstInGroup && !(action == .almostMaximize && !showAdditional)
-            if menuIndex != 0 && showSeparator {
+            if menuIndex != firstIndex && showSeparator {
                 mainStatusMenu.insertItem(NSMenuItem.separator(), at: menuIndex)
                 menuIndex += 1
             }
@@ -432,13 +475,14 @@ extension AppDelegate: NSMenuDelegate {
         menuIndex += 1
         addTodoModeMenuItems(startingIndex: menuIndex)
         // Track total dynamic items: window actions + separators + todo items (4 items + 1 separator)
-        dynamicMenuItemCount = menuIndex + 5
+        dynamicMenuItemCount = menuIndex - firstIndex + 5
     }
 
     @objc func rebuildMenu() {
         // Remove all dynamically added items
+        let firstIndex = mainStatusMenu.index(of: appNotAllowedSeparator) + 1
         for _ in 0..<dynamicMenuItemCount {
-            mainStatusMenu.removeItem(at: 0)
+            mainStatusMenu.removeItem(at: firstIndex)
         }
         dynamicMenuItemCount = 0
         additionalSizeMenuItems.removeAll()

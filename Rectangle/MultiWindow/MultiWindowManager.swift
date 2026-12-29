@@ -48,6 +48,16 @@ class MultiWindowManager {
         case .cycleStackedWindowsBackward:
             StackCycleManager.cycle(forward: false, windowElement: parameters.windowElement, windowIsFocused: !parameters.preservesFocus)
             return true
+        case .stackAll:
+            // Taken before the alert: once it is up, Rectangle is frontmost.
+            let target = parameters.windowElement ?? AccessibilityElement.getFrontWindowElement()
+            if restoreStackedWindowsOnScreen(windowElement: target) {
+                return true
+            }
+            if confirmStackAll() {
+                stackAllWindowsOnScreen(windowElement: target)
+            }
+            return true
         default:
             return false
         }
@@ -361,6 +371,91 @@ class MultiWindowManager {
         for (ind, w) in windows.enumerated() {
             cascadeWindow(w, screenFrame: screenFrame, delta: delta, index: ind)
         }
+    }
+
+    /// Moves every window on the screen to its top-left corner, keeping each
+    /// window's size, so they form one stack the stacked-window list can show.
+    /// The stack is in the list's alphabetical order with the first name on
+    /// top, so taking the top window off always uncovers the next name in the
+    /// list. Windows are raised last name first, which leaves the first on top.
+    /// Each window's history records the stack and where it came from, which
+    /// is what lets a second run, or Restore, put it back.
+    static func stackAllWindowsOnScreen(windowElement: AccessibilityElement? = nil) {
+        guard let (screens, windows) = allWindowsOnScreen(windowElement: windowElement) else {
+            return
+        }
+        let history = AppDelegate.windowHistory
+        let screenFrame = screens.currentScreen.adjustedVisibleFrame().screenFlipped
+        for w in Array(stackOrder(windows).reversed()) {
+            let original = w.frame
+            var rect = original
+            rect.origin = screenFrame.origin
+            rect.size.width = min(rect.size.width, screenFrame.size.width)
+            rect.size.height = min(rect.size.height, screenFrame.size.height)
+            w.setFrame(rect)
+            w.bringToFront()
+            guard let id = w.windowId else { continue }
+            if history.restoreRects[id] == nil || history.lastRectangleActions[id]?.rect != original {
+                history.restoreRects[id] = original
+            }
+            // Read back: an app can adjust the frame it was given, and the
+            // restore has to recognise the window where it actually is.
+            history.recordAction(windowId: id, resultingRect: w.frame, action: .stackAll,
+                                 subAction: nil, incrementCount: false)
+        }
+    }
+
+    /// The repeat of Stack All: windows on this screen whose last action is
+    /// still that stack, and that have not moved since, go back to their
+    /// restore frames. A window moved, resized or opened since is left alone.
+    /// Each restored window is recorded with the stackAllRestore sub-action,
+    /// so the run after this one stacks again. Returns false when no window is
+    /// still stacked, so the caller stacks instead.
+    static func restoreStackedWindowsOnScreen(windowElement: AccessibilityElement? = nil) -> Bool {
+        guard let (_, windows) = allWindowsOnScreen(windowElement: windowElement) else {
+            return false
+        }
+        let history = AppDelegate.windowHistory
+        let stillStacked = windows.compactMap { w -> (AccessibilityElement, CGWindowID, CGRect)? in
+            guard let id = w.windowId,
+                  let last = history.lastRectangleActions[id],
+                  last.action == .stackAll, last.subAction == nil,
+                  framesMatch(w.frame, last.rect, tolerance: 2),
+                  let restoreRect = history.restoreRects[id]
+            else { return nil }
+            return (w, id, restoreRect)
+        }
+        guard !stillStacked.isEmpty else { return false }
+        for (w, id, restoreRect) in stillStacked {
+            w.setFrame(restoreRect)
+            history.recordAction(windowId: id, resultingRect: w.frame, action: .stackAll,
+                                 subAction: .stackAllRestore, incrementCount: false)
+        }
+        return true
+    }
+
+    /// Stacking every window on a screen moves a lot at once, so it asks
+    /// first. Running Stack All again puts the pile back, and the alert says so.
+    private static func confirmStackAll() -> Bool {
+        AlertUtil.suppressibleAlert(
+            question: String(localized: "Stack all windows on this screen?"),
+            text: String(localized: "Every window on this screen moves to its top-left corner, in alphabetical order. Run Stack All Windows again to put them back; any window you move in the meantime stays where you put it."),
+            confirmText: String(localized: "Stack Windows"),
+            suppressedBy: Defaults.stackAllSkipConfirmation)
+    }
+
+    /// Windows in the stacked-window list's order: by list title, Finder's
+    /// name sort, window id breaking ties.
+    static func stackOrder(_ windows: [AccessibilityElement]) -> [AccessibilityElement] {
+        let keyed = windows.map { w -> (AccessibilityElement, String, CGWindowID) in
+            let appName = w.pid.flatMap { NSRunningApplication(processIdentifier: $0)?.localizedName }
+            return (w, StackBadgeStackedWindow.listTitle(w.title, processName: appName), w.windowId ?? 0)
+        }
+        return keyed.sorted { lhs, rhs in
+            let comparison = lhs.1.localizedStandardCompare(rhs.1)
+            if comparison != .orderedSame { return comparison == .orderedAscending }
+            return lhs.2 < rhs.2
+        }.map { $0.0 }
     }
 
     private struct CascadeActiveAppParameters {

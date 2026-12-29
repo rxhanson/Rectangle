@@ -207,9 +207,10 @@ class EnhancedUITests: XCTestCase {
 
 @MainActor
 final class TitleBarTabButtonPressSchedulingTests: XCTestCase {
-    private func mouseEvent(_ type: CGEventType, window: CGWindowID = 42) throws -> NSEvent {
+    private func mouseEvent(_ type: CGEventType, window: CGWindowID = 42,
+                            location: CGPoint = CGPoint(x: 20, y: 20)) throws -> NSEvent {
         let event = try XCTUnwrap(CGEvent(mouseEventSource: nil, mouseType: type,
-                                        mouseCursorPosition: CGPoint(x: 20, y: 20), mouseButton: .left))
+                                        mouseCursorPosition: location, mouseButton: .left))
         event.setIntegerValueField(.mouseEventClickState, value: 1)
         event.setIntegerValueField(.mouseEventWindowUnderMousePointerThatCanHandleThisEvent, value: Int64(window))
         return try XCTUnwrap(NSEvent(cgEvent: event))
@@ -220,13 +221,13 @@ final class TitleBarTabButtonPressSchedulingTests: XCTestCase {
         let key = DispatchSpecificKey<Bool>()
         worker.setSpecific(key: key, value: true)
         let lookedUp = expectation(description: "owner resolved off input thread")
-        let press = TitleBarTabButtonPress(worker: worker) { window in
+        let press = TitleBarTabButtonPress(worker: worker, applicationForClick: { window, _ in
             XCTAssertEqual(window, 42)
             XCTAssertEqual(DispatchQueue.getSpecific(key: key), true)
             XCTAssertFalse(Thread.isMainThread)
             lookedUp.fulfill()
             return nil
-        }
+        })
         press.handle(try mouseEvent(.leftMouseDown)) { XCTFail("mouse-down must not perform an action") }
         wait(for: [lookedUp], timeout: 1)
         press.stop()
@@ -234,12 +235,12 @@ final class TitleBarTabButtonPressSchedulingTests: XCTestCase {
 
     func testDragCancelsQueuedLookupBeforeItContactsWindowServer() throws {
         let worker = DispatchQueue(label: "titlebar-test-drag")
-        let press = TitleBarTabButtonPress(worker: worker) { _ in
+        let press = TitleBarTabButtonPress(worker: worker, applicationForClick: { _, _ in
             XCTFail("cancelled click must not resolve or hit-test its window")
             return nil
-        }
+        })
         let down = try mouseEvent(.leftMouseDown)
-        let drag = try mouseEvent(.leftMouseDragged)
+        let drag = try mouseEvent(.leftMouseDragged, location: CGPoint(x: 40, y: 20))
         worker.suspend()
         press.handle(down) {}
         press.handle(drag) {}
@@ -250,14 +251,30 @@ final class TitleBarTabButtonPressSchedulingTests: XCTestCase {
         press.stop()
     }
 
+    func testRapidClicksCapInFlightLookups() throws {
+        let worker = DispatchQueue(label: "titlebar-test-cap")
+        let lookedUp = expectation(description: "lookups capped")
+        lookedUp.expectedFulfillmentCount = 4
+        lookedUp.assertForOverFulfill = true
+        let press = TitleBarTabButtonPress(worker: worker, applicationForClick: { _, _ in
+            lookedUp.fulfill()
+            return nil
+        })
+        worker.suspend()
+        for _ in 0..<6 { press.handle(try mouseEvent(.leftMouseDown)) {} }
+        worker.resume()
+        wait(for: [lookedUp], timeout: 1)
+        press.stop()
+    }
+
     func testNewClickSkipsOldLookupAndResolvesTheNewEventWindow() throws {
         let worker = DispatchQueue(label: "titlebar-test-replacement")
         let lookedUp = expectation(description: "only replacement click resolved")
-        let press = TitleBarTabButtonPress(worker: worker) { window in
+        let press = TitleBarTabButtonPress(worker: worker, applicationForClick: { window, _ in
             XCTAssertEqual(window, 43)
             lookedUp.fulfill()
             return nil
-        }
+        })
         let oldDown = try mouseEvent(.leftMouseDown)
         let newDown = try mouseEvent(.leftMouseDown, window: 43)
         worker.suspend()
@@ -287,6 +304,24 @@ final class TitleBarHitTestApplicationTests: XCTestCase {
         XCTAssertNil(TitleBarManager.hitTestApplication(window: 0))
         XCTAssertNil(TitleBarManager.hitTestApplication(window: CGWindowID.max))
     }
+
+    func testInspectionBandIsRelativeToTheWindowTop() {
+        let windows = [
+            CGRect(x: 0, y: 25, width: 800, height: 600),        // top left of the main display
+            CGRect(x: 1200, y: 700, width: 700, height: 400),    // bottom right quadrant
+            CGRect(x: -1500, y: -1000, width: 1200, height: 800) // display above and left
+        ]
+        for window in windows {
+            XCTAssertTrue(TitleBarManager.isWithinTitleBarInspectionBand(
+                point: CGPoint(x: window.midX, y: window.minY + 20), windowBounds: window), "\(window)")
+            XCTAssertTrue(TitleBarManager.isWithinTitleBarInspectionBand(
+                point: CGPoint(x: window.midX, y: window.minY + 120), windowBounds: window), "\(window)")
+            XCTAssertFalse(TitleBarManager.isWithinTitleBarInspectionBand(
+                point: CGPoint(x: window.midX, y: window.minY + 121), windowBounds: window), "\(window)")
+            XCTAssertFalse(TitleBarManager.isWithinTitleBarInspectionBand(
+                point: CGPoint(x: window.midX, y: window.minY - 5), windowBounds: window), "\(window)")
+        }
+    }
 }
 
 class TitleBarClickSequenceTests: XCTestCase {
@@ -296,24 +331,20 @@ class TitleBarClickSequenceTests: XCTestCase {
         return sequence
     }
 
-    func testNotificationHandledAfterMouseUpStillVetoesTabClose() throws {
+    func testAlreadyClassifiedTitleBarCompletesSynchronously() throws {
         let sequence = startedSequence()
-        sequence.mouseDown(window: 42, point: CGPoint(x: 20, y: 20), time: 1.1, count: 2, interval: 0.5)
+        let read = try XCTUnwrap(sequence.beginRead())
+        sequence.endRead(read, positive: false)
         var result: Bool?
-        let click = try XCTUnwrap(sequence.finish(window: 42) { result = $0 })
-        let read = try XCTUnwrap(sequence.beginRead(at: 1.11, interval: 0.5))
-        sequence.endRead(read, positive: true)
-        XCTAssertNil(result)
-        sequence.settle(click)
-        XCTAssertEqual(result, true)
+        XCTAssertNil(sequence.finish(window: 42) { result = $0 })
+        XCTAssertEqual(result, false)
     }
 
     func testDecisionWaitsForClassificationStartedBeforeMouseUp() throws {
         let sequence = startedSequence()
-        let read = try XCTUnwrap(sequence.beginRead(at: 1.01, interval: 0.5))
+        let read = try XCTUnwrap(sequence.beginRead())
         var result: Bool?
-        let click = try XCTUnwrap(sequence.finish(window: 42) { result = $0 })
-        sequence.settle(click)
+        XCTAssertNotNil(sequence.finish(window: 42) { result = $0 })
         XCTAssertNil(result)
         sequence.endRead(read, positive: true)
         XCTAssertEqual(result, true)
@@ -321,46 +352,45 @@ class TitleBarClickSequenceTests: XCTestCase {
 
     func testOrdinaryTitleBarClickRunsOnceAfterNegativeClassification() throws {
         let sequence = startedSequence()
-        let read = try XCTUnwrap(sequence.beginRead(at: 1.01, interval: 0.5))
+        let read = try XCTUnwrap(sequence.beginRead())
         var results: [Bool] = []
         let click = try XCTUnwrap(sequence.finish(window: 42) { results.append($0) })
-        sequence.settle(click)
         sequence.endRead(read, positive: false)
-        sequence.settle(click, timedOut: true)
+        sequence.timeout(click)
         XCTAssertEqual(results, [false])
     }
 
     func testTimeoutDoesNotBlockTitleBarOrApplyLateResult() throws {
         let sequence = startedSequence()
-        let read = try XCTUnwrap(sequence.beginRead(at: 1.01, interval: 0.5))
+        let read = try XCTUnwrap(sequence.beginRead())
         var results: [Bool] = []
         let click = try XCTUnwrap(sequence.finish(window: 42) { results.append($0) })
-        sequence.settle(click, timedOut: true)
+        sequence.timeout(click)
         sequence.endRead(read, positive: true)
         XCTAssertEqual(results, [false])
     }
 
     func testNewClickCancelsOldDecisionAndIgnoresOldClassification() throws {
         let sequence = startedSequence()
-        let read = try XCTUnwrap(sequence.beginRead(at: 1.01, interval: 0.5))
+        let read = try XCTUnwrap(sequence.beginRead())
         var oldResult: Bool?
         let old = try XCTUnwrap(sequence.finish(window: 42) { oldResult = $0 })
         sequence.mouseDown(window: 43, point: .zero, time: 2, count: 1, interval: 0.5)
         sequence.endRead(read, positive: true)
-        sequence.settle(old, timedOut: true)
+        sequence.timeout(old)
         XCTAssertNil(oldResult)
         var result: Bool?
-        let click = try XCTUnwrap(sequence.finish(window: 43) { result = $0 })
-        sequence.settle(click)
+        sequence.finish(window: 43) { result = $0 }
         XCTAssertEqual(result, false)
     }
 
     func testResetCancelsPendingAction() throws {
         let sequence = startedSequence()
         var result: Bool?
+        _ = try XCTUnwrap(sequence.beginRead())
         let click = try XCTUnwrap(sequence.finish(window: 42) { result = $0 })
         sequence.reset()
-        sequence.settle(click, timedOut: true)
+        sequence.timeout(click)
         XCTAssertNil(result)
     }
 
@@ -368,7 +398,96 @@ class TitleBarClickSequenceTests: XCTestCase {
         for (window, time) in [(CGWindowID(43), 1.1), (CGWindowID(42), 1.6)] {
             let sequence = startedSequence()
             sequence.mouseDown(window: window, point: .zero, time: time, count: 2, interval: 0.5)
-            XCTAssertNil(sequence.beginRead(at: time, interval: 0.5))
+            XCTAssertNil(sequence.beginRead())
+        }
+    }
+
+    func testRapidClicksOnExposedTitleBarStaySuppressedAfterClickCountResets() throws {
+        let sequence = startedSequence()
+        sequence.endRead(try XCTUnwrap(sequence.beginRead()), positive: true)
+
+        // Closing the tab exposes the title bar. A small drift restarts clickCount.
+        let point = CGPoint(x: 25, y: 20)
+        sequence.mouseDown(window: 42, point: point, time: 1.1, count: 1, interval: 0.5)
+        sequence.mouseDown(window: 42, point: point, time: 1.2, count: 2, interval: 0.5)
+        var veto: Bool?
+        sequence.finish(window: 42) { veto = $0 }
+        XCTAssertEqual(veto, true)
+
+        sequence.mouseDown(window: 42, point: point, time: 2.0, count: 1, interval: 0.5)
+        sequence.mouseDown(window: 42, point: point, time: 2.1, count: 2, interval: 0.5)
+        sequence.finish(window: 42) { veto = $0 }
+        XCTAssertEqual(veto, false)
+    }
+
+    func testLateTabHitStillVetoesTheNextDoubleClickInTheSameBurst() throws {
+        let sequence = startedSequence()
+        let firstRead = try XCTUnwrap(sequence.beginRead())
+        let point = CGPoint(x: 25, y: 20)
+        sequence.mouseDown(window: 42, point: point, time: 1.1, count: 1, interval: 0.5)
+        sequence.mouseDown(window: 42, point: point, time: 1.2, count: 2, interval: 0.5)
+        var veto: Bool?
+        sequence.finish(window: 42) { veto = $0 }
+        XCTAssertNil(veto)
+
+        sequence.endRead(firstRead, positive: true)
+        XCTAssertEqual(veto, true)
+    }
+
+    func testChromeOverlayOnlySuppressesPointsOnTabs() {
+        let parent = AXUIElementCreateApplication(101)
+        let overlay = AXUIElementCreateApplication(102)
+        let group = AXUIElementCreateApplication(103)
+        let tab = AXUIElementCreateApplication(104)
+        var frame = CGRect(x: 140, y: 50, width: 250, height: 40)
+        func value(_ element: AXUIElement, _ attribute: String) -> CFTypeRef? {
+            switch attribute {
+            case "AXChildren" where CFEqual(element, parent): return [group, overlay] as CFArray
+            case "AXChildren" where CFEqual(element, group): return [tab] as CFArray
+            case "AXRole" where CFEqual(element, group): return kAXTabGroupRole as CFString
+            case "AXRole" where CFEqual(element, tab): return kAXRadioButtonRole as CFString
+            case "AXFrame" where CFEqual(element, tab): return AXValueCreate(.cgRect, &frame)
+            default: return nil
+            }
+        }
+        XCTAssertTrue(TitleBarManager.hitsTabOverlay(overlay, parent: parent, at: CGPoint(x: 365, y: 70), value: value))
+        XCTAssertFalse(TitleBarManager.hitsTabOverlay(overlay, parent: parent, at: CGPoint(x: 410, y: 70), value: value))
+        XCTAssertFalse(TitleBarManager.isInteractiveTitleBarRoleChain(["AXGroup", "AXWebArea"], hitsTab: true))
+    }
+
+    func testChromeOverlaySearchesTabsWithoutReadingEveryFrame() {
+        let parent = AXUIElementCreateApplication(101)
+        let overlay = AXUIElementCreateApplication(102)
+        let group = AXUIElementCreateApplication(103)
+        let tabs = (0..<64).map { AXUIElementCreateApplication(pid_t(200 + $0)) }
+        for layout in ["ltr", "rtl", "vertical"] {
+            var frameReads = 0
+            func frame(of index: Int) -> CGRect {
+                let slot = CGFloat(layout == "rtl" ? tabs.count - 1 - index : index)
+                return layout == "vertical"
+                    ? CGRect(x: 0, y: 50 + slot * 30, width: 200, height: 28)
+                    : CGRect(x: 100 + slot * 30, y: 50, width: 28, height: 40)
+            }
+            func value(_ element: AXUIElement, _ attribute: String) -> CFTypeRef? {
+                if CFEqual(element, parent), attribute == "AXChildren" { return [group, overlay] as CFArray }
+                if CFEqual(element, group) {
+                    return attribute == "AXChildren" ? tabs as CFArray : kAXTabGroupRole as CFString
+                }
+                guard let index = tabs.firstIndex(where: { CFEqual($0, element) }) else { return nil }
+                if attribute == "AXRole" { return kAXRadioButtonRole as CFString }
+                frameReads += 1
+                var rect = frame(of: index)
+                return AXValueCreate(.cgRect, &rect)
+            }
+            for index in [0, 17, 41, 63] {
+                let tab = frame(of: index)
+                frameReads = 0
+                XCTAssertTrue(TitleBarManager.hitsTabOverlay(overlay, parent: parent,
+                                                             at: CGPoint(x: tab.midX, y: tab.midY), value: value), layout)
+                XCTAssertLessThanOrEqual(frameReads, 9, layout)
+                let gap = layout == "vertical" ? CGPoint(x: tab.midX, y: tab.maxY + 1) : CGPoint(x: tab.maxX + 1, y: tab.midY)
+                XCTAssertFalse(TitleBarManager.hitsTabOverlay(overlay, parent: parent, at: gap, value: value), layout)
+            }
         }
     }
 }

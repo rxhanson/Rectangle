@@ -13,7 +13,13 @@ class Defaults {
     static let selectedCycleSizes = CycleSizesDefault()
     static let cycleSizesIsChanged = BoolDefault(key: "cycleSizesIsChanged")
     static let cornerCycleExpansionAxis = IntEnumDefault<CornerCycleExpansionMode>(key: "cornerCycleExpansionAxis", defaultValue: .horizontal)
+    static let layoutHelper = OptionalBoolDefault(key: "layoutHelper")
+    static let layoutHelperKeyboard = BoolDefault(key: "layoutHelperKeyboard")
+    static let layoutHelperUrl = BoolDefault(key: "layoutHelperUrl")
+    static let layoutHelperCloseButton = BoolDefault(key: "layoutHelperCloseButton", defaultValue: true)
+    static let layoutHelperDenseGrids = BoolDefault(key: "layoutHelperDenseGrids")
     static let cooperativeCornerResize = BoolDefault(key: "cooperativeCornerResize")
+    static let fitBesideSnappedWindows = BoolDefault(key: "fitBesideSnappedWindows")
     static let experimentalWindowAnimations = BoolDefault(key: "experimentalWindowAnimations")
     static let showMinimumWindowSizeWarning = OptionalBoolDefault(key: "showMinimumWindowSizeWarning")
     static let allowAnyShortcut = BoolDefault(key: "allowAnyShortcut")
@@ -70,10 +76,11 @@ class Defaults {
         }
         return footprintAlpha.value
     }
-    static let footprintBorderWidth = FloatDefault(key: "footprintBorderWidth", defaultValue: 2)
+    static let footprintBorderWidth = DoubleDefault(key: "footprintBorderWidth", defaultValue: 2)
     static let footprintFade = OptionalBoolDefault(key: "footprintFade")
     static let footprintColor = JSONDefault<CodableColor>(key: "footprintColor")
     static let footprintBlur = BoolDefault(key: "footprintBlur")
+    static let blurMaterial = BlurMaterialPreference()
     static let blurAppearance = IntEnumDefault<BlurAppearance>(key: "blurAppearance", defaultValue: .system)
 
     static let SUEnableAutomaticChecks = BoolDefault(key: "SUEnableAutomaticChecks")
@@ -113,6 +120,7 @@ class Defaults {
     static let cascadeAllDeltaSize = FloatDefault(key: "cascadeAllDeltaSize", defaultValue: 30)
     static let sixthsSnapArea = OptionalBoolDefault(key: "sixthsSnapArea")
     static let stageSize = FloatDefault(key: "stageSize", defaultValue: 190)
+    static let reserveStageSpaceWhenEmpty = BoolDefault(key: "reserveStageSpaceWhenEmpty")
     static let dragFromStage = OptionalBoolDefault(key: "dragFromStage")
     static let alwaysAccountForStage = OptionalBoolDefault(key: "alwaysAccountForStage")
     static let landscapeSnapAreas = JSONDefault<[Directional:SnapAreaConfig]>(key: "landscapeSnapAreas")
@@ -143,8 +151,10 @@ class Defaults {
     static let ignoreShortcutsInMissionControl = BoolDefault(key: "ignoreShortcutsInMissionControl", defaultValue: true)
     static let newWindowAction = StringDefault(key: "newWindowAction")
     static let wasWelcomeDisplayed = BoolDefault(key: "wasWelcomeDisplayed")
+    static let stackAllSkipConfirmation = BoolDefault(key: "stackAllSkipConfirmation")
     static var array: [Default] = [
         launchOnLogin,
+        stackAllSkipConfirmation,
         disabledApps,
         hideMenuBarIcon,
         alternateDefaultShortcuts,
@@ -155,6 +165,12 @@ class Defaults {
         cycleSizesIsChanged,
         cornerCycleExpansionAxis,
         cooperativeCornerResize,
+        fitBesideSnappedWindows,
+        layoutHelper,
+        layoutHelperKeyboard,
+        layoutHelperUrl,
+        layoutHelperCloseButton,
+        layoutHelperDenseGrids,
         experimentalWindowAnimations,
         allowAnyShortcut,
         windowSnapping,
@@ -180,6 +196,7 @@ class Defaults {
         sizeOffset,
         widthStepSize,
         unsnapRestore,
+        unsnapRestoreFromSizeChange,
         curtainChangeSize,
         smallerShrinksMaximizedHeight,
         relaunchOpensMenu,
@@ -199,6 +216,7 @@ class Defaults {
         footprintFade,
         footprintColor,
         footprintBlur,
+        blurMaterial,
         blurAppearance,
         SUEnableAutomaticChecks,
         todo,
@@ -232,6 +250,7 @@ class Defaults {
         cascadeAllDeltaSize,
         sixthsSnapArea,
         stageSize,
+        reserveStageSpaceWhenEmpty,
         dragFromStage,
         alwaysAccountForStage,
         landscapeSnapAreas,
@@ -540,6 +559,7 @@ class IntDefault: Default {
 class JSONDefault<T: Codable>: StringDefault {
     
     private var typeInitialized = false
+    private let fallbackValue: T?
     
     var typedValue: T? {
         didSet {
@@ -550,17 +570,16 @@ class JSONDefault<T: Codable>: StringDefault {
     }
     
     override init(key: String) {
+        fallbackValue = nil
         super.init(key: key)
         loadFromJSON()
         typeInitialized = true
     }
     
     init(key: String, defaultValue: T) {
+        fallbackValue = defaultValue
         super.init(key: key)
         loadFromJSON()
-        if typedValue == nil {
-            typedValue = defaultValue
-        }
     }
     
     override func load(from codable: CodableDefault) {
@@ -573,10 +592,9 @@ class JSONDefault<T: Codable>: StringDefault {
     }
     
     private func loadFromJSON() {
-        guard let jsonString = value else { return }
-        let decoder = JSONDecoder()
-        guard let jsonData = jsonString.data(using: .utf8) else { return }
-        typedValue = try? decoder.decode(T.self, from: jsonData)
+        let decodedValue = value.flatMap { $0.data(using: .utf8) }
+            .flatMap { try? JSONDecoder().decode(T.self, from: $0) }
+        typedValue = decodedValue ?? fallbackValue
     }
     
     private func saveToJSON(_ obj: T?) {

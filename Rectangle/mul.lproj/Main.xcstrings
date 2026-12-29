@@ -335,6 +335,12 @@
             "value" : "Nedre"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alçalt"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -489,6 +495,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anpassa verktygsfältet…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Araç Çubuğunu Özelleştir…"
           }
         },
         "uk" : {
@@ -842,7 +854,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "При повторе перемещения или изменения размеров до трети или половины окна оно будет перемещено на следующий экран вместо изменения размеров."
+            "value" : "При повторе перемещения или изменения размеров до трети или половины окна оно будет перемещено на следующий дисплей вместо изменения размеров."
           }
         },
         "sk" : {
@@ -855,6 +867,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Om du upprepar drag eller halva åtgärder, kommer fönstret att flyttas till nästa skärm i stället för 1/2-, 2/3- och 1/3-storlek."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taşıma veya yan işlemlerini tekrarlarsanız pencere 1/2, 2/3 ve 1/3 boyutları yerine sonraki ekrana taşınır."
           }
         },
         "uk" : {
@@ -1013,6 +1031,12 @@
             "value" : "Höja"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yükselt"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1167,6 +1191,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Transformationer"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dönüştürmeler"
           }
         },
         "uk" : {
@@ -1325,6 +1355,12 @@
             "value" : "Stavning"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazım"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1481,6 +1517,12 @@
             "value" : "Använd standard"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varsayılanı Kullan"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1635,6 +1677,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tal"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konuşma"
           }
         },
         "uk" : {
@@ -2024,7 +2072,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перейти до повноекранного режиму"
+            "value" : "Увійти до повноекранного режиму"
           }
         },
         "vi" : {
@@ -2198,7 +2246,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выход из Rectangle"
+            "value" : "Завершить Rectangle"
           }
         },
         "sk" : {
@@ -2222,7 +2270,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вийти з Rectangle"
+            "value" : "Завершити Rectangle"
           }
         },
         "vi" : {
@@ -2396,7 +2444,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "О Rectangle"
+            "value" : "О приложении «Rectangle»"
           }
         },
         "sk" : {
@@ -2420,7 +2468,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Про Rectangle"
+            "value" : "Про програму «Rectangle»"
           }
         },
         "vi" : {
@@ -2594,7 +2642,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Редактировать"
+            "value" : "Правка"
           }
         },
         "sk" : {
@@ -2618,7 +2666,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Редагувати"
+            "value" : "Редагування"
           }
         },
         "vi" : {
@@ -2781,6 +2829,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kopiera stil"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stili Kopyala"
           }
         },
         "uk" : {
@@ -3137,6 +3191,12 @@
             "value" : "Skrivriktning"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazma Yönü"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3291,6 +3351,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Substitutioner"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değiştirmeler"
           }
         },
         "uk" : {
@@ -3449,6 +3515,12 @@
             "value" : "Smart kopiera/klistra in"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akıllı Kopyala/Yapıştır"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3605,6 +3677,12 @@
             "value" : "Dra åt"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sıkılaştır"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3759,6 +3837,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Automatiskt rättstavning"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazımı Otomatik Olarak Düzelt"
           }
         },
         "uk" : {
@@ -3926,7 +4010,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выход из Rectangle"
+            "value" : "Завершить Rectangle"
           }
         },
         "sk" : {
@@ -3950,7 +4034,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вийти з Rectangle"
+            "value" : "Завершити Rectangle"
           }
         },
         "vi" : {
@@ -4115,6 +4199,12 @@
             "value" : "Använd standard"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varsayılanı Kullan"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4184,6 +4274,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estilo de animação"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стиль анимации"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canlandırma stili"
           }
         },
         "uk" : {
@@ -4340,6 +4442,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skriv ut…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazdır…"
           }
         },
         "uk" : {
@@ -4696,6 +4804,12 @@
             "value" : "Typsnitt"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5050,6 +5164,12 @@
             "value" : "\tVänster till höger"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\tSoldan Sağa"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5204,6 +5324,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Visa färger"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renkleri Göster"
           }
         },
         "uk" : {
@@ -5389,7 +5515,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "File"
+            "value" : "Dosya"
           }
         },
         "uk" : {
@@ -5475,6 +5601,18 @@
             "value" : "Aparência do desfoque"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оформление размытия"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulanıklık görünümü"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5544,6 +5682,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desfocar pré-visualização"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Размытый предпросмотр"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulanıklık önizlemesi"
           }
         },
         "uk" : {
@@ -5735,7 +5885,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Налаштування…"
+            "value" : "Параметри…"
           }
         },
         "vi" : {
@@ -5909,7 +6059,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Использовать выбранное для поиска"
+            "value" : "Найти выбранное"
           }
         },
         "sk" : {
@@ -5927,13 +6077,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use Selection for Find"
+            "value" : "Bul İçin Seçimi Kullan"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Використовувати виділення для пошуку"
+            "value" : "Використати вибране для пошуку"
           }
         },
         "vi" : {
@@ -6098,6 +6248,12 @@
             "value" : "Spara som…"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Farklı Kaydet…"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6252,6 +6408,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Transformationer"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dönüştürmeler"
           }
         },
         "uk" : {
@@ -6425,7 +6587,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не авторизован для управления компьютером"
+            "value" : "Нет доступа к управлению окнами"
           }
         },
         "sk" : {
@@ -6449,7 +6611,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не авторизовано для керування вашим комп’ютером"
+            "value" : "Немає доступу до керування вікнами"
           }
         },
         "vi" : {
@@ -6614,6 +6776,12 @@
             "value" : "Använd ingen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiçbirini Kullanma"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6691,16 +6859,28 @@
             "value" : "Conflito com a organização lado a lado do macOS"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS и Rectangle мешают друг другу"
+          }
+        },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konflikt s umiestnením dlaždíc v macOS"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS döşeme özelliğiyle çakışma"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Конфлікт із розкладанням вікон macOS"
+            "value" : "macOS і Rectangle заважають одне одному"
           }
         },
         "vi" : {
@@ -7037,6 +7217,12 @@
             "value" : "Markerade"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçim"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7191,6 +7377,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Smarta länkar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akıllı Bağlantılar"
           }
         },
         "uk" : {
@@ -7349,6 +7541,12 @@
             "value" : "Text"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metin"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7503,6 +7701,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ändra till gemener"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Küçük Harf Yap"
           }
         },
         "uk" : {
@@ -7670,7 +7874,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Игнорировать frontmost.app"
+            "value" : "Выключить для frontmost.app"
           }
         },
         "sk" : {
@@ -7694,7 +7898,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ігнорувати frontmost.app"
+            "value" : "Вимкнути для frontmost.app"
           }
         },
         "vi" : {
@@ -7774,6 +7978,18 @@
             "value" : "Escuro"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Темное"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koyu"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7843,6 +8059,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Redimensionamento direto"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прямое изменение размера"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doğrudan yeniden boyutlandırma"
           }
         },
         "uk" : {
@@ -7922,10 +8150,22 @@
             "value" : "Desativar no macOS"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключить в macOS"
+          }
+        },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vypnúť v macOS"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS'ta kapat"
           }
         },
         "uk" : {
@@ -8005,10 +8245,22 @@
             "value" : "Desativar no Rectangle"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключить в Rectangle"
+          }
+        },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vypnúť v Rectangle"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle'da kapat"
           }
         },
         "uk" : {
@@ -8088,10 +8340,22 @@
             "value" : "Ignorar"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрыть"
+          }
+        },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zatvoriť"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapat"
           }
         },
         "uk" : {
@@ -8553,16 +8817,28 @@
             "value" : "A organização lado a lado ao arrastar para a borda da tela está ativada no Rectangle e no macOS."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оба раскладывают окна, когда Вы перетягиваете их к краю экрана. Оставьте что-то одно."
+          }
+        },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Potiahnutie na okraj obrazovky je zapnuté v Rectangle aj macOS."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekran kenarına sürükleyerek döşeme hem Rectangle'da hem macOS'ta açık."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкладання вікон перетягуванням до краю екрана увімкнено і в Rectangle, і в macOS."
+            "value" : "Обидва розкладають вікна, коли ви перетягуєте їх до краю екрана. Залиште щось одне."
           }
         },
         "vi" : {
@@ -8913,6 +9189,12 @@
             "value" : "Stavning och grammatik"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazım ve Dilbilgisi"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9181,10 +9463,22 @@
             "value" : "Oitavos"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/8 экрана"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sekizde bir"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Восьмі"
+            "value" : "1/8 екрана"
           }
         },
         "vi" : {
@@ -9261,13 +9555,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дополнительные горячие клавиши"
+            "value" : "Дополнительные сочетания клавиш"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ek Kısayollar"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Додаткові комбінації клавіш"
+            "value" : "Додаткові клавіатурні скорочення"
           }
         },
         "vi" : {
@@ -9429,7 +9729,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Помощь"
+            "value" : "Справка"
           }
         },
         "sk" : {
@@ -9618,6 +9918,12 @@
             "value" : "Text"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metin"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9772,6 +10078,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Substitutioner"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değiştirmeler"
           }
         },
         "uk" : {
@@ -9939,7 +10251,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rectangle Справка"
+            "value" : "Справка Rectangle"
           }
         },
         "sk" : {
@@ -9963,7 +10275,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Довідка по Rectangle"
+            "value" : "Довідка Rectangle"
           }
         },
         "vi" : {
@@ -10041,6 +10353,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seguir o sistema"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как в системе"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistemi Takip Et"
           }
         },
         "uk" : {
@@ -10389,6 +10713,12 @@
             "value" : "Fetstil"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalın"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10543,6 +10873,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Format"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biçim"
           }
         },
         "uk" : {
@@ -10710,7 +11046,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "О программе"
+            "value" : "О приложении"
           }
         },
         "sk" : {
@@ -10899,6 +11235,12 @@
             "value" : "Typsnitt"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11053,6 +11395,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Använd standard"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varsayılanı Kullan"
           }
         },
         "uk" : {
@@ -11220,7 +11568,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вставка"
+            "value" : "Вставить"
           }
         },
         "sk" : {
@@ -11409,6 +11757,12 @@
             "value" : "Skrivriktning"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazma Yönü"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11574,7 +11928,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Просмотр"
+            "value" : "Вид"
           }
         },
         "sk" : {
@@ -11598,7 +11952,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вигляд"
+            "value" : "Перегляд"
           }
         },
         "vi" : {
@@ -11763,6 +12117,12 @@
             "value" : "Visa stavning och grammatik"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazım ve Dilbilgisini Göster"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11917,6 +12277,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Textbyte"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metin Değiştirme"
           }
         },
         "uk" : {
@@ -12084,7 +12450,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Проверить обновления…"
+            "value" : "Проверить наличие обновлений…"
           }
         },
         "sk" : {
@@ -12108,7 +12474,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перевірити оновлення…"
+            "value" : "Перевірити наявність оновлень…"
           }
         },
         "vi" : {
@@ -12271,6 +12637,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Smarta citat"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akıllı Tırnak İşaretleri"
           }
         },
         "uk" : {
@@ -12438,7 +12810,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Просмотр"
+            "value" : "Вид"
           }
         },
         "sk" : {
@@ -12462,7 +12834,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вигляд"
+            "value" : "Перегляд"
           }
         },
         "vi" : {
@@ -12625,6 +12997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kontrollera dokument nu"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belgeyi Şimdi Denetle"
           }
         },
         "uk" : {
@@ -12981,6 +13359,12 @@
             "value" : "Index"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alt Simge"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13135,6 +13519,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mindre"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha Küçük"
           }
         },
         "uk" : {
@@ -13491,6 +13881,12 @@
             "value" : "Baslinje"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taban Çizgisi"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13645,6 +14041,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Justera"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İki Yana Yasla"
           }
         },
         "uk" : {
@@ -13803,6 +14205,12 @@
             "value" : "Använd ingen"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiçbirini Kullanma"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13959,6 +14367,12 @@
             "value" : "Kerning"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Harf Aralığı"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14113,6 +14527,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "\tHöger till vänster"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\tSağdan Sola"
           }
         },
         "uk" : {
@@ -14280,7 +14700,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "О Rectangle"
+            "value" : "О приложении"
           }
         },
         "sk" : {
@@ -14469,6 +14889,12 @@
             "value" : "Format"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biçim"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14616,13 +15042,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вернуть к сохранённому"
+            "value" : "Вернуть к сохраненному"
           }
         },
         "sv-SE" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Återgå till sparad"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydedilmiş Olana Döndür"
           }
         },
         "uk" : {
@@ -14790,7 +15222,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показать всё"
+            "value" : "Показать все"
           }
         },
         "sk" : {
@@ -14814,7 +15246,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показати все"
+            "value" : "Показати всі"
           }
         },
         "vi" : {
@@ -14979,6 +15411,12 @@
             "value" : "Visa sidofältet"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kenar Çubuğunu Göster"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15062,10 +15500,16 @@
             "value" : "Увеличить ширину"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha Geniş"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Більша ширина"
+            "value" : "Збільшити ширину"
           }
         },
         "vi" : {
@@ -15218,6 +15662,12 @@
             "value" : "\tVänster till höger"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\tSoldan Sağa"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15365,13 +15815,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вынести всё вперёд"
+            "value" : "Вынести все вперед"
           }
         },
         "sv-SE" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ta fram allt"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tümünü Öne Getir"
           }
         },
         "uk" : {
@@ -15443,6 +15899,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Claro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Светлое"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açık"
           }
         },
         "uk" : {
@@ -15599,6 +16067,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Klistra in linjal"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cetveli Yapıştır"
           }
         },
         "uk" : {
@@ -15764,7 +16238,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Максимизировать"
+            "value" : "Развернуть"
           }
         },
         "sk" : {
@@ -15788,7 +16262,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Максимізувати"
+            "value" : "Розгорнути"
           }
         },
         "vi" : {
@@ -15953,6 +16427,12 @@
             "value" : "Kontrollera grammatik med stavning"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dilbilgisini Yazımla Birlikte Denetle"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16107,6 +16587,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kopiera linjal"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cetveli Kopyala"
           }
         },
         "uk" : {
@@ -16363,10 +16849,22 @@
             "value" : "Nonos"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/9 экрана"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokuzda bir"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дев'яті"
+            "value" : "1/9 екрана"
           }
         },
         "vi" : {
@@ -16717,6 +17215,12 @@
             "value" : "\tStandard"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\tVarsayılan"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16871,6 +17375,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ligaturer"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitişik Harfler"
           }
         },
         "uk" : {
@@ -17056,7 +17566,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "View Logging…"
+            "value" : "Günlüğü Görüntüle…"
           }
         },
         "uk" : {
@@ -17227,6 +17737,12 @@
             "value" : "Baslinje"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taban Çizgisi"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17383,6 +17899,12 @@
             "value" : "Öppna senaste"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son Kullanılanı Aç"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17537,6 +18059,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lossa"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gevşet"
           }
         },
         "uk" : {
@@ -18086,7 +18614,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Найти предыдущий"
+            "value" : "Найти ранее"
           }
         },
         "sk" : {
@@ -18290,7 +18818,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Минимизировать"
+            "value" : "Убрать в Dock"
           }
         },
         "sk" : {
@@ -18477,6 +19005,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sluta prata"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konuşmayı Durdur"
           }
         },
         "uk" : {
@@ -18833,6 +19367,12 @@
             "value" : "Större"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha Büyük"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19187,6 +19727,12 @@
             "value" : "Visa typsnitt"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fontları Göster"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19352,7 +19898,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Найти дальше"
+            "value" : "Найти далее"
           }
         },
         "sk" : {
@@ -19541,6 +20087,12 @@
             "value" : "Sidinställningar…"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sayfa Düzeni…"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19695,6 +20247,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zoom"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Büyüt/Küçült"
           }
         },
         "uk" : {
@@ -19853,6 +20411,12 @@
             "value" : "\tHöger till vänster"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\tSağdan Sola"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20007,6 +20571,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kontrollera stavningen medan du skriver"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazarken Yazımı Denetle"
           }
         },
         "uk" : {
@@ -20165,6 +20735,12 @@
             "value" : "Smarta bindestreck"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akıllı Tireler"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20319,6 +20895,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Upphöjd"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üst Simge"
           }
         },
         "uk" : {
@@ -20486,7 +21068,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите всё"
+            "value" : "Выбрать все"
           }
         },
         "sk" : {
@@ -20504,13 +21086,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select All"
+            "value" : "Tümünü Seç"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виділити все"
+            "value" : "Вибрати все"
           }
         },
         "vi" : {
@@ -20702,13 +21284,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jump to Selection"
+            "value" : "Seçime Git"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перейти до виділеного"
+            "value" : "Перейти до вибраного"
           }
         },
         "vi" : {
@@ -20868,7 +21450,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Половинки"
+            "value" : "Половины"
           }
         },
         "sk" : {
@@ -20971,10 +21553,22 @@
             "value" : "Dezesseis avos"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/16 экрана"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On altıda bir"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Шістнадцяті"
+            "value" : "1/16 екрана"
           }
         },
         "vi" : {
@@ -21122,7 +21716,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Шестые"
+            "value" : "1/6 экрана"
           }
         },
         "sk" : {
@@ -21146,7 +21740,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Шості"
+            "value" : "1/6 екрана"
           }
         },
         "vi" : {
@@ -21422,10 +22016,16 @@
             "value" : "Уменьшить ширину"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha Dar"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Менша ширина"
+            "value" : "Зменшити ширину"
           }
         },
         "vi" : {
@@ -21576,6 +22176,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Visa verktygsfältet"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Araç Çubuğunu Göster"
           }
         },
         "uk" : {
@@ -21732,6 +22338,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bläddra mellan skärmarna med upprepade vänster- eller högerkommandon"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sol veya sağ komutları tekrarlandığında ekranlar arasında geçiş yap"
           }
         },
         "uk" : {
@@ -22199,10 +22811,22 @@
             "value" : "Organizar em colunas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все окна столбцами"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sütunlara Döşe"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкласти стовпцями"
+            "value" : "Усі вікна стовпцями"
           }
         },
         "zh-Hans" : {
@@ -22276,10 +22900,22 @@
             "value" : "Organizar em linhas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все окна рядами"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satırlara Döşe"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкласти рядками"
+            "value" : "Усі вікна рядами"
           }
         },
         "zh-Hans" : {
@@ -22341,10 +22977,22 @@
             "value" : "Lado a lado"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разложить все окна"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Döşeme"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкладання вікон"
+            "value" : "Розкласти всі вікна"
           }
         },
         "zh-Hans" : {
@@ -22412,16 +23060,28 @@
             "value" : "A organização lado a lado do macOS foi desativada"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS больше не раскладывает окна у краев экрана"
+          }
+        },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Umiestnenie dlaždíc v macOS bolo vypnuté"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS'ta döşeme kapatıldı"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкладання вікон у macOS вимкнено"
+            "value" : "macOS більше не розкладає вікна біля країв екрана"
           }
         },
         "vi" : {
@@ -22489,10 +23149,22 @@
             "value" : "A organização lado a lado do Rectangle foi desativada"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle больше не раскладывает окна у краев экрана"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle'da döşeme kapatıldı"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкладання вікон у Rectangle вимкнено"
+            "value" : "Rectangle більше не розкладає вікна біля країв екрана"
           }
         },
         "vi" : {
@@ -22645,6 +23317,12 @@
             "value" : "Kerning"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Harf Aralığı"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22716,10 +23394,22 @@
             "value" : "Para ajustar a organização lado a lado do macOS, acesse Ajustes do Sistema → Mesa e Dock → Janelas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Окна-плитки в macOS можно настроить здесь: Системные настройки → Рабочий стол и Dock → Окна"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS döşemesini ayarlamak için Sistem Ayarları → Masaüstü ve Dock → Pencereler bölümüne gidin"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Щоб налаштувати розкладання вікон macOS, перейдіть до Системні параметри → Робочий стіл і Dock → Вікна"
+            "value" : "Закріплення вікон у macOS можна налаштувати тут: Системні параметри → Робочий стіл і Dock → Вікна"
           }
         },
         "vi" : {
@@ -22793,16 +23483,28 @@
             "value" : "Para reativá-la, acesse Ajustes do Sistema → Mesa e Dock → Janelas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы включить снова, откройте Системные настройки → Рабочий стол и Dock → Окна"
+          }
+        },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pre opätovné povolenie, prejdi do Systémové nastavenia → Plocha a Dock → Okná"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden açmak için Sistem Ayarları → Masaüstü ve Dock → Pencereler bölümüne gidin"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Щоб увімкнути його знову, перейдіть до Системні параметри → Робочий стіл і Dock → Вікна"
+            "value" : "Щоб увімкнути знову, відкрийте Системні параметри → Робочий стіл і Dock → Вікна"
           }
         },
         "vi" : {
@@ -22870,10 +23572,22 @@
             "value" : "A organização lado a lado na borda superior da tela foi desativada no macOS"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS больше не раскладывает окна у верхнего края экрана"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS'ta üst ekran kenarına döşeme artık kapalı"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розкладання вікон біля верхнього краю екрана в macOS тепер вимкнено"
+            "value" : "macOS більше не розкладає вікна біля верхнього краю екрана"
           }
         },
         "vi" : {
@@ -22945,6 +23659,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lados superior/inferior"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Верхняя/нижняя половины"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üst/alt kenarlar"
           }
         },
         "uk" : {
@@ -23103,6 +23829,12 @@
             "value" : "Datadetektorer"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veri Algılayıcılar"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23173,10 +23905,22 @@
             "value" : "Duodécimos"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1/12 экрана"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On ikide bir"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дванадцяті"
+            "value" : "1/12 екрана"
           }
         },
         "vi" : {
@@ -23327,6 +24071,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Öppna senaste"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son Kullanılanı Aç"
           }
         },
         "uk" : {
@@ -23485,6 +24235,12 @@
             "value" : "Kapitalisera"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baş Harfleri Büyüt"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23554,6 +24310,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atualização disponível…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступно обновление…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncelleme Var…"
           }
         },
         "uk" : {
@@ -23937,7 +24705,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cut"
+            "value" : "Kes"
           }
         },
         "uk" : {
@@ -24117,7 +24885,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скрыть другое"
+            "value" : "Скрыть остальные"
           }
         },
         "sk" : {
@@ -24135,13 +24903,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hide Others"
+            "value" : "Diğerlerini Gizle"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сховати інші"
+            "value" : "Сховати решту"
           }
         },
         "vi" : {
@@ -24321,7 +25089,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Авторизовать…"
+            "value" : "Разрешить доступ…"
           }
         },
         "sk" : {
@@ -24345,7 +25113,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Авторизувати…"
+            "value" : "Надати доступ…"
           }
         },
         "vi" : {
@@ -24516,6 +25284,12 @@
             "value" : "Mitten"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ortala"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24670,6 +25444,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kursiv"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İtalik"
           }
         },
         "uk" : {
@@ -24828,6 +25608,12 @@
             "value" : "Klistra in stil"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stili Yapıştır"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24984,6 +25770,12 @@
             "value" : "Visa linjal"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cetveli Göster"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25131,13 +25923,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сделать всё в верхнем регистре"
+            "value" : "Сделать все в верхнем регистре"
           }
         },
         "sv-SE" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ändra till versaler"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Büyük Harf Yap"
           }
         },
         "uk" : {
@@ -25296,6 +26094,12 @@
             "value" : "Rensa menyn"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menüyü Temizle"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25450,6 +26254,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ligaturer"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitişik Harfler"
           }
         },
         "uk" : {
@@ -25617,7 +26427,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Редактировать"
+            "value" : "Правка"
           }
         },
         "sk" : {
@@ -25635,13 +26445,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Edit"
+            "value" : "Düzen"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Редагувати"
+            "value" : "Редагування"
           }
         },
         "vi" : {
@@ -25833,7 +26643,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New"
+            "value" : "Yeni"
           }
         },
         "uk" : {
@@ -26004,6 +26814,12 @@
             "value" : "Anpassa höger"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağa Hizala"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26169,7 +26985,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вставить и соотнести стили"
+            "value" : "Вставить и согласовать стиль"
           }
         },
         "sk" : {
@@ -26187,13 +27003,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paste and Match Style"
+            "value" : "Yapıştır ve Stili Eşleştir"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вставити зі збереженням стилю"
+            "value" : "Вставити і допасувати стиль"
           }
         },
         "vi" : {
@@ -26282,13 +27098,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Шаг ширины (px)"
+            "value" : "Менять ширину на (px)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genişlik Adımı (px)"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Крок ширини (пкс)"
+            "value" : "Змінювати ширину на (пкс)"
           }
         },
         "vi" : {
@@ -26357,6 +27179,18 @@
             "value" : "Não é possível reduzir mais a janela.\nAs janelas podem se sobrepor."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удается уменьшить окно.\nОкна могут перекрываться."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pencere daha fazla küçültülemiyor.\nPencereler çakışabilir."
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26423,10 +27257,22 @@
             "value" : "Tamanho mínimo da janela atingido"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это окно нельзя сделать меньше"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En küçük pencere boyutuna ulaşıldı"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Досягнуто мінімального розміру вікна"
+            "value" : "Це вікно не можна зробити меншим"
           }
         },
         "zh-Hans" : {
@@ -26582,7 +27428,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Помощь"
+            "value" : "Справка"
           }
         },
         "sk" : {
@@ -26771,6 +27617,12 @@
             "value" : "Understrykning"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altı Çizili"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -26936,7 +27788,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Копировать"
+            "value" : "Скопировать"
           }
         },
         "sk" : {
@@ -26954,13 +27806,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copy"
+            "value" : "Kopyala"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Копіювати"
+            "value" : "Скопіювати"
           }
         },
         "vi" : {
@@ -27116,13 +27968,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Использовать всё"
+            "value" : "Использовать все"
           }
         },
         "sv-SE" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Använd alla"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tümünü Kullan"
           }
         },
         "uk" : {
@@ -27273,6 +28131,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tal"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konuşma"
           }
         },
         "uk" : {
@@ -27458,7 +28322,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Find…"
+            "value" : "Bul…"
           }
         },
         "uk" : {
@@ -27656,7 +28520,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Find and Replace…"
+            "value" : "Bul ve Değiştir…"
           }
         },
         "uk" : {
@@ -27821,6 +28685,12 @@
             "value" : "\tStandard"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\tVarsayılan"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27975,6 +28845,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Börja tala"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konuşmaya Başla"
           }
         },
         "uk" : {
@@ -28141,7 +29017,7 @@
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Настройки…"
           }
         },
@@ -28159,14 +29035,14 @@
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tercihler…"
+            "state" : "translated",
+            "value" : "Ayarlar…"
           }
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Налаштування…"
+            "state" : "translated",
+            "value" : "Параметри…"
           }
         },
         "vi" : {
@@ -28334,7 +29210,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выход из Rectangle"
+            "value" : "Завершить Rectangle"
           }
         },
         "sk" : {
@@ -28358,7 +29234,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вийти з Rectangle"
+            "value" : "Завершити Rectangle"
           }
         },
         "vi" : {
@@ -28517,6 +29393,12 @@
             "value" : "Visa substitutioner"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değiştirmeleri Göster"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28673,6 +29555,12 @@
             "value" : "Justera vänster"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sola Hizala"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28824,6 +29712,12 @@
           }
         },
         "sv-SE" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paragraf"
+          }
+        },
+        "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paragraf"
