@@ -250,7 +250,7 @@ class StackBadgeManager {
             dismiss()
             return
         }
-        let delay = TimeInterval(max(0, Defaults.stackListLeaveDelay.value))
+        let delay = max(0, Defaults.stackListLeaveDelay.value)
         if ProcessInfo.processInfo.systemUptime - leftAt >= delay {
             dismiss()
         }

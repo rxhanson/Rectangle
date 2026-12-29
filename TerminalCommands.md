@@ -811,6 +811,12 @@ When multiple windows are stacked at the same grid position, resting the cursor 
 defaults write com.knollsoft.Rectangle stackBadge -bool true
 ```
 
+The list stays open for 1 second after the cursor leaves it, so slipping off and back keeps it up; a click anywhere off the list closes it at once. To change the delay in seconds (`0` closes it as soon as the cursor leaves):
+
+```bash
+defaults write com.knollsoft.Rectangle stackListLeaveDelay -float 0.5
+```
+
 ## Move windows that can't fill the snap area to the edge
 
 Some windows can't be resized to fill a snap area — either because they're a fixed size, or because they're resizable but have a maximum size or a fixed aspect ratio (FaceTime is a common example). By default such a window aligns to the snap area's screen edge(s): a right-half snap anchors flush right, a corner snap anchors into the corner, and the window stays centered on any axis it can't fill. To choose a different behavior:
