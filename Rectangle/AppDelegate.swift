@@ -26,6 +26,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var titleBarManager: TitleBarManager!
     private var greenButtonManager: GreenButtonManager!
     private var newWindowActionManager: NewWindowActionManager!
+    private var tiledWindowRaiser: TiledWindowRaiser!
     
     private var settingsWindowController: NSWindowController?
     
@@ -188,6 +189,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         self.titleBarManager = TitleBarManager()
         self.greenButtonManager = GreenButtonManager()
         self.newWindowActionManager = NewWindowActionManager()
+        self.tiledWindowRaiser = TiledWindowRaiser(windowHistory: Self.windowHistory)
         self.initializeTodo()
         checkForProblematicApps()
         MacTilingDefaults.checkForBuiltInTiling(skipIfAlreadyNotified: true)

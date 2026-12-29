@@ -381,6 +381,12 @@ final class AccessibilityWindowCreationObserver: WindowCreationObserving {
     private static let attachAttempts = 6
 
     private let worker = DispatchQueue(label: "com.knollsoft.Rectangle.new-window-action", qos: .utility)
+    private let notification: String
+
+    /// Delivers `notification` of the application instead of window creation, for example a focus change.
+    init(notification: String = kAXWindowCreatedNotification) {
+        self.notification = notification
+    }
 
     func observeWindowCreation(pid: pid_t,
                                onReady: @escaping () -> Void,
@@ -398,10 +404,11 @@ final class AccessibilityWindowCreationObserver: WindowCreationObserving {
                         onReady: @escaping () -> Void, onFailed: @escaping () -> Void) {
         worker.async { [weak self, weak token] in
             guard let self, let token else { return }
+            let notification = self.notification
             func giveUp(_ error: AXError) {
                 DispatchQueue.main.async { [weak token] in
                     guard token != nil else { return }
-                    Logger.log("Unable to observe new windows of pid \(pid) (AXError \(error.rawValue))")
+                    Logger.log("Unable to observe \(notification) of pid \(pid) (AXError \(error.rawValue))")
                     onFailed()
                 }
             }
@@ -415,7 +422,7 @@ final class AccessibilityWindowCreationObserver: WindowCreationObserving {
             guard created == .success, let observer else { return giveUp(created) }
             let application = AXUIElementCreateApplication(pid)
             AXUIElementSetMessagingTimeout(application, Self.attachTimeout)
-            let result = AXObserverAddNotification(observer, application, kAXWindowCreatedNotification as CFString,
+            let result = AXObserverAddNotification(observer, application, notification as CFString,
                                                    Unmanaged.passUnretained(token).toOpaque())
             guard result == .success else {
                 // A newly launched application may not have an accessibility server yet.
