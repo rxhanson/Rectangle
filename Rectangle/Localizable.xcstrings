@@ -203,6 +203,12 @@
     "“Override System Protections” would let Rectangle control the windows of all your apps." : {
       "comment" : "A note after the macOS 27.3+ System & App Protection Override steps.",
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“सिस्टम सुरक्षा ओवरराइड करें” चुनने पर Rectangle आपके सभी ऐप की विंडो नियंत्रित कर सकेगा।"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -277,6 +283,12 @@
     },
     "%@: drag to select an area. Hold Space to move it, press Esc to cancel." : {
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: जगह चुनने के लिए ड्रैग करें। चुनी हुई जगह को खिसकाने के लिए Space दबाए रखें और रद्द करने के लिए Esc दबाएँ।"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3114,6 +3126,12 @@
             "value" : "Mostrar también con atajos de teclado y comandos del menú"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कीबोर्ड शॉर्टकट और मेन्यू कमांड के लिए भी दिखाएँ"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4060,6 +4078,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "según la orientación de la pantalla"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डिस्प्ले की दिशा के अनुसार"
           }
         },
         "pt-BR" : {
@@ -9551,6 +9575,12 @@
     "Click “Choose Apps”." : {
       "comment" : "Step 2 in the macOS 27.3+ System & App Protection Override process.",
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“ऐप चुनें” पर क्लिक करें।"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9562,6 +9592,12 @@
     "Click + to add the apps whose windows you want Rectangle to move and resize, then click Done." : {
       "comment" : "Step 3 in the macOS 27.3+ System & App Protection Override process.",
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+ पर क्लिक करके वे ऐप जोड़ें जिनकी विंडो आप Rectangle से खिसकाना चाहते हैं या जिनका आकार बदलना चाहते हैं। फिर “पूर्ण” पर क्लिक करें।"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9772,6 +9808,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los comandos usan la pantalla donde está el cursor en lugar de la de la ventana."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कमांड उस डिस्प्ले पर लागू होते हैं जिस पर कर्सर है, भले ही विंडो किसी दूसरे डिस्प्ले पर हो।"
           }
         },
         "ja" : {
@@ -10676,6 +10718,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ventana actual"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मौजूदा विंडो"
           }
         },
         "tr" : {
@@ -13067,6 +13115,12 @@
             "value" : "Descartar (Esc)"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बंद करें (Escape)"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13087,6 +13141,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Descartar el asistente de distribución"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लेआउट हेल्पर बंद करें"
           }
         },
         "tr" : {
@@ -13493,6 +13553,12 @@
     },
     "Don't ask again" : {
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दोबारा न पूछें"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13711,6 +13777,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arrastra Notas al borde izquierdo y luego elige Investigación en el asistente de distribución para ocupar el lado derecho."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नोट्स को बाएँ किनारे तक ड्रैग करें। फिर दायाँ हिस्सा भरने के लिए लेआउट हेल्पर में शोध चुनें।"
           }
         },
         "tr" : {
@@ -14136,6 +14208,12 @@
             "value" : "Activa Rectangle en Ajustes del Sistema → Privacidad y seguridad → Grabación de pantalla y audio del sistema."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिस्टम सेटिंग → गोपनीयता और सुरक्षा → स्क्रीन और सिस्टम ऑडियो रिकॉर्डिंग में Rectangle सक्षम करें।"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14356,6 +14434,12 @@
             "value" : "Activa la grabación de pantalla para Rectangle"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle के लिए स्क्रीन रिकॉर्डिंग सक्षम करें"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14562,6 +14646,12 @@
             "value" : "Activar miniaturas de ventanas"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विंडो के थंबनेल सक्षम करें"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14584,6 +14674,12 @@
             "value" : "¿Activar las miniaturas de ventanas?"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विंडो के थंबनेल सक्षम करें?"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14604,6 +14700,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Activar miniaturas de ventanas…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विंडो के थंबनेल सक्षम करें…"
           }
         },
         "tr" : {
@@ -14819,6 +14921,12 @@
     },
     "Every window on this screen moves to its top-left corner, in alphabetical order. Run Stack All Windows again to put them back; any window you move in the meantime stays where you put it." : {
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस स्क्रीन की सभी विंडो वर्णक्रम में स्क्रीन के ऊपरी बाएँ कोने में चली जाएँगी। उन्हें वापस लाने के लिए “सभी विंडो स्टैक करें” फिर से चलाएँ। इस बीच आप जिस विंडो को भी खिसकाएँगे, वह वहीं रहेगी जहाँ आपने उसे रखा है।"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17563,6 +17671,12 @@
             "value" : "Ocupar el espacio restante en las acciones laterales"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आधी स्क्रीन की क्रियाओं में बची हुई जगह भरें"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18294,6 +18408,12 @@
     },
     "Freeform 1" : {
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़्रीफ़ॉर्म 1"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18310,6 +18430,12 @@
     },
     "Freeform 2" : {
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़्रीफ़ॉर्म 2"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18326,6 +18452,12 @@
     },
     "Freeform 3" : {
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़्रीफ़ॉर्म 3"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18342,6 +18474,12 @@
     },
     "Freeform 4" : {
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़्रीफ़ॉर्म 4"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21924,6 +22062,12 @@
       "comment" : "Step 1 description for macOS 27.3 and later.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिस्टम सेटिंग में गोपनीयता और सुरक्षा → सिस्टम और ऐप सुरक्षा ओवरराइड पर जाएँ। + पर क्लिक करें और मेन्यू से Rectangle चुनें। अगर यह वहाँ नहीं है, तो इसे ऐप्लिकेशन फ़ोल्डर में खोजें।"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22104,6 +22248,12 @@
     },
     "In the System & App Protection Override setting, allow Rectangle to control %@" : {
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिस्टम और ऐप सुरक्षा ओवरराइड सेटिंग में Rectangle को %@ पर नियंत्रण की अनुमति दें"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -22120,6 +22270,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Incluir octavos, novenos, doceavos y dieciseisavos"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8, 9, 12 और 16 हिस्सों वाले ग्रिड भी दिखाएँ"
           }
         },
         "tr" : {
@@ -22178,6 +22334,12 @@
       "comment" : "Description of the data that Rectangle does not collect.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह आपका डेटा न पढ़ता है, न इकट्ठा करता है और न ही कहीं भेजता है।"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23973,6 +24135,12 @@
             "value" : "Asistente de distribución"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लेआउट हेल्पर"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -23997,6 +24165,12 @@
             "value" : "Ejemplo del asistente de distribución"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लेआउट हेल्पर का उदाहरण"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -24019,6 +24193,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El asistente de distribución no está disponible mientras el Organizador visual está activado."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्टेज मैनेजर सक्षम होने पर लेआउट हेल्पर उपलब्ध नहीं होता।"
           }
         },
         "tr" : {
@@ -24801,6 +24981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Liquid Glass para la huella de ventana desenfocada"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "धुंधले पूर्वावलोकन के लिए Liquid Glass"
           }
         },
         "pt-BR" : {
@@ -27373,6 +27559,12 @@
             "value" : "Minimizada"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मिनिमाइज़ की गई"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27934,6 +28126,12 @@
     },
     "Move every window on the screen to its top-left corner, keeping their sizes, so the window list shows them all" : {
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस स्क्रीन की सभी विंडो का आकार बदले बिना उन्हें ऊपरी बाएँ कोने में ले जाएँ, ताकि वे सभी विंडो की सूची में दिखें"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28399,7 +28597,7 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "आधी स्क्रीन की क्रियाओं में बगल वाले डिस्प्ले पर मूव करें"
           }
         },
@@ -28596,7 +28794,7 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "आधी स्क्रीन की क्रियाओं में बगल वाले डिस्प्ले पर मूव करें और आख़िरी किनारे पर आकार बारी-बारी से बदलें"
           }
         },
@@ -29325,6 +29523,12 @@
             "value" : "Mover la ventana a la pantalla donde está el cursor"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विंडो को उस डिस्प्ले पर ले जाएँ जहाँ कर्सर है"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29367,6 +29571,12 @@
       "comment" : "Description of the accessibility feature that moves and resizes windows.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जब आप शॉर्टकट या मेन्यू का उपयोग करते हैं या विंडो को स्क्रीन के किनारे तक ड्रैग करते हैं, तो यह विंडो को खिसकाता है और उसका आकार बदलता है।"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30245,6 +30455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notas"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नोट्स"
           }
         },
         "tr" : {
@@ -32901,6 +33117,12 @@
     "Reads the position and size of open windows so it knows where they are. Some features show window titles if configured." : {
       "comment" : "Accessibility description for a usage row.",
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खुली विंडो की जगह और आकार की जानकारी पढ़ता है। कुछ फ़ीचर में सेटिंग के अनुसार विंडो के शीर्षक भी दिखते हैं।"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33602,6 +33824,12 @@
     },
     "Rectangle isn't allowed to control %@" : {
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle को %@ पर नियंत्रण की अनुमति नहीं है"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -33810,6 +34038,12 @@
       "comment" : "A description of the accessibility permission.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके दूसरे ऐप की विंडो खिसकाने और उनका आकार बदलने के लिए Rectangle को आपकी अनुमति चाहिए।"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -35061,6 +35295,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Investigación"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शोध"
           }
         },
         "tr" : {
@@ -36345,6 +36585,12 @@
             "value" : "El acceso a la grabación de pantalla permite que el asistente de distribución muestre miniaturas de las ventanas. Si no, usa iconos y títulos. No se guardan imágenes ni se captura audio."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्क्रीन रिकॉर्डिंग की अनुमति मिलने पर लेआउट हेल्पर विंडो के थंबनेल दिखा सकता है। अनुमति के बिना यह आइकॉन और शीर्षक दिखाता है। कोई इमेज सेव नहीं होती और कोई ऑडियो रिकॉर्ड नहीं होता।"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -36918,6 +37164,12 @@
     },
     "Select the area on screen for %@" : {
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ के लिए स्क्रीन पर जगह चुनें"
+          }
+        },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
@@ -38063,6 +38315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar el asistente de distribución con las áreas de ajuste"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्नैप एरिया के लिए लेआउट हेल्पर दिखाएँ"
           }
         },
         "tr" : {
@@ -39464,6 +39722,12 @@
             "value" : "Ajusta una ventana. Elige su vecina."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक विंडो स्नैप करें। उसके बगल में रखने के लिए दूसरी विंडो चुनें।"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -40227,6 +40491,12 @@
     },
     "Stack all windows" : {
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी विंडो स्टैक करें"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -40237,6 +40507,12 @@
     },
     "Stack All Windows" : {
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी विंडो स्टैक करें"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -40247,6 +40523,12 @@
     },
     "Stack all windows on this screen?" : {
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस स्क्रीन की सभी विंडो स्टैक करें?"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -40257,6 +40539,12 @@
     },
     "Stack Windows" : {
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विंडो स्टैक करें"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -40706,6 +40994,12 @@
             "value" : "Tareas"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "काम"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -40726,6 +41020,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo colocar esa ventana. Inténtalo de nuevo."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उस विंडो को वहाँ नहीं रखा जा सका। फिर से कोशिश करें।"
           }
         },
         "tr" : {
@@ -40750,6 +41050,12 @@
             "value" : "No se pudo restaurar esa ventana. Inténtalo de nuevo."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उस विंडो को रीस्टोर नहीं किया जा सका। फिर से कोशिश करें।"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -40770,6 +41076,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esa ventana no responde. Inténtalo de nuevo."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वह विंडो प्रतिक्रिया नहीं दे रही है। फिर से कोशिश करें।"
           }
         },
         "tr" : {
@@ -41818,6 +42130,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Miniatura no disponible"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "थंबनेल उपलब्ध नहीं है"
           }
         },
         "tr" : {
@@ -43303,8 +43621,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "बायाँ"
+            "state" : "translated",
+            "value" : "बाईं ओर"
           }
         },
         "it" : {
@@ -43459,8 +43777,8 @@
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "दायाँ"
+            "state" : "translated",
+            "value" : "दाईं ओर"
           }
         },
         "id" : {
@@ -49115,6 +49433,12 @@
             "value" : "Usar iconos y títulos"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आइकॉन और शीर्षक दिखाएँ"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -50119,6 +50443,12 @@
       "comment" : "Accessibility description of the cursorarrow.motionlines symbol.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विंडो स्नैप करने के लिए यह माउस के क्लिक और ड्रैग पर नज़र रखता है। कीबोर्ड पर यह सिर्फ़ Esc पर प्रतिक्रिया देता है, ताकि आप स्नैप रद्द कर सकें। आप जो टाइप करते हैं, उसे यह कभी रिकॉर्ड नहीं करता।"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -50530,6 +50860,12 @@
       "comment" : "A heading for the accessibility usage information.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस अनुमति से Rectangle क्या करता है"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -50548,6 +50884,12 @@
       "comment" : "A heading for the list of things that Rectangle doesn't do.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle क्या नहीं करता"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51405,6 +51747,12 @@
     },
     "Window Information Inaccessible" : {
       "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विंडो की जानकारी उपलब्ध नहीं है"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51419,6 +51767,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Las miniaturas de ventanas necesitan acceso a la grabación de pantalla. Los iconos y títulos siguen funcionando."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विंडो के थंबनेल के लिए स्क्रीन रिकॉर्डिंग की अनुमति चाहिए। आइकॉन और शीर्षक फिर भी दिखेंगे।"
           }
         },
         "tr" : {
