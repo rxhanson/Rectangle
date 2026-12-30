@@ -94,7 +94,35 @@ To un-ignore an app that you have selected to ignore, simply bring that app fron
 
 Open the URL `rectangle://execute-action?name=[name]`. Do not activate Rectangle if possible.
 
-Available values for `[name]`: `left-half`, `right-half`, `center-half`, `top-half`, `bottom-half`, `top-left`, `top-right`, `bottom-left`, `bottom-right`, `first-third`, `center-third`, `last-third`, `first-two-thirds`, `last-two-thirds`, `maximize`, `almost-maximize`, `maximize-height`, `smaller`, `larger`, `center`, `center-prominently`, `restore`, `next-display`, `previous-display`, `move-left`, `move-right`, `move-up`, `move-down`, `first-fourth`, `second-fourth`, `third-fourth`, `last-fourth`, `first-three-fourths`, `last-three-fourths`, `top-left-sixth`, `top-center-sixth`, `top-right-sixth`, `bottom-left-sixth`, `bottom-center-sixth`, `bottom-right-sixth`, `specified`, `reverse-all`, `top-left-ninth`, `top-center-ninth`, `top-right-ninth`, `middle-left-ninth`, `middle-center-ninth`, `middle-right-ninth`, `bottom-left-ninth`, `bottom-center-ninth`, `bottom-right-ninth`, `top-left-third`, `top-right-third`, `bottom-left-third`, `bottom-right-third`, `top-left-eighth`, `top-center-left-eighth`, `top-center-right-eighth`, `top-right-eighth`, `bottom-left-eighth`, `bottom-center-left-eighth`, `bottom-center-right-eighth`, `bottom-right-eighth`, `tile-all`, `tile-rows`, `tile-columns`, `cascade-all`, `cascade-active-app`, `cycle-stacked-windows`, `cycle-stacked-windows-backward`
+Available values for `[name]`:
+
+- `left-half`, `right-half`, `center-half`, `top-half`, `bottom-half`, `top-left`
+- `top-right`, `bottom-left`, `bottom-right`, `first-third`, `center-third`, `last-third`
+- `first-two-thirds`, `center-two-thirds`, `last-two-thirds`, `top-vertical-third`, `middle-vertical-third`, `bottom-vertical-third`
+- `top-vertical-two-thirds`, `bottom-vertical-two-thirds`, `maximize`, `almost-maximize`, `maximize-height`, `larger`
+- `smaller`, `larger-width`, `smaller-width`, `larger-height`, `smaller-height`, `center`
+- `center-prominently`, `restore`, `next-display`, `previous-display`, `move-left`, `move-right`
+- `move-up`, `move-down`, `first-fourth`, `second-fourth`, `third-fourth`, `last-fourth`
+- `first-three-fourths`, `center-three-fourths`, `last-three-fourths`, `top-left-sixth`, `top-center-sixth`, `top-right-sixth`
+- `bottom-left-sixth`, `bottom-center-sixth`, `bottom-right-sixth`, `specified`, `reverse-all`, `top-left-third`
+- `top-right-third`, `bottom-left-third`, `bottom-right-third`, `top-left-eighth`, `top-center-left-eighth`, `top-center-right-eighth`
+- `top-right-eighth`, `bottom-left-eighth`, `bottom-center-left-eighth`, `bottom-center-right-eighth`, `bottom-right-eighth`, `first-vertical-eighth`
+- `second-vertical-eighth`, `third-vertical-eighth`, `fourth-vertical-eighth`, `fifth-vertical-eighth`, `sixth-vertical-eighth`, `seventh-vertical-eighth`
+- `last-vertical-eighth`, `first-vertical-sixth`, `second-vertical-sixth`, `third-vertical-sixth`, `fourth-vertical-sixth`, `fifth-vertical-sixth`
+- `last-vertical-sixth`, `top-left-ninth`, `top-center-ninth`, `top-right-ninth`, `middle-left-ninth`, `middle-center-ninth`
+- `middle-right-ninth`, `bottom-left-ninth`, `bottom-center-ninth`, `bottom-right-ninth`, `top-left-twelfth`, `top-center-left-twelfth`
+- `top-center-right-twelfth`, `top-right-twelfth`, `middle-left-twelfth`, `middle-center-left-twelfth`, `middle-center-right-twelfth`, `middle-right-twelfth`
+- `bottom-left-twelfth`, `bottom-center-left-twelfth`, `bottom-center-right-twelfth`, `bottom-right-twelfth`, `top-left-sixteenth`, `top-center-left-sixteenth`
+- `top-center-right-sixteenth`, `top-right-sixteenth`, `upper-middle-left-sixteenth`, `upper-middle-center-left-sixteenth`, `upper-middle-center-right-sixteenth`, `upper-middle-right-sixteenth`
+- `lower-middle-left-sixteenth`, `lower-middle-center-left-sixteenth`, `lower-middle-center-right-sixteenth`, `lower-middle-right-sixteenth`, `bottom-left-sixteenth`, `bottom-center-left-sixteenth`
+- `bottom-center-right-sixteenth`, `bottom-right-sixteenth`, `double-height-up`, `double-height-down`, `double-width-left`, `double-width-right`
+- `halve-height-up`, `halve-height-down`, `halve-width-left`, `halve-width-right`, `tile-all`, `tile-rows`
+- `tile-columns`, `cascade-all`, `stack-all`, `left-todo`, `right-todo`, `cascade-active-app`
+- `tile-active-app`, `display-one`, `display-two`, `display-three`, `display-four`, `display-five`
+- `display-six`, `display-seven`, `display-eight`, `display-nine`, `cycle-stacked-windows`, `cycle-stacked-windows-backward`
+- `freeform-one`, `freeform-two`, `freeform-three`, `freeform-four`
+
+The aliases `left-side`, `right-side`, `bottom-side`, `top-side`, and `center-section` are also supported.
 
 Example, from a shell: `open -g "rectangle://execute-action?name=left-half"`
 
