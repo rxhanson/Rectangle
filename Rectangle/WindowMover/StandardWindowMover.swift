@@ -5,7 +5,8 @@ import Foundation
 class StandardWindowMover: WindowMover {
     func moveWindow(toRect rect: CGRect, resultParameters: ResultParameters) {
         let windowElement = resultParameters.windowElement
-        let before = windowElement.frame
+        let axBefore = windowElement.frame
+        let before = windowElement.reconciledFrame(from: axBefore)
         if before.isNull { return }
         let target = rect.screenFlipped
         let bounds = resultParameters.visibleFrameOfScreen.screenFlipped
@@ -18,7 +19,22 @@ class StandardWindowMover: WindowMover {
                 for: resultParameters.calcResult.initialRect.screenFlipped, in: bounds) : nil,
             constrainToScreen: !(resultParameters.action.allowedToExtendOutsideCurrentScreenArea && !NSScreen.screensHaveSeparateSpaces),
             gap: CGFloat(Defaults.gapSize.value))
-        windowElement.setImmediateFrame(target, from: before, sizeFirst: sizeFirst, placement: placement)
+        let effectiveBefore = Self.effectiveBeforeFrame(reconciled: before, accessibility: axBefore, target: target)
+        windowElement.setImmediateFrame(target, from: effectiveBefore, sizeFirst: sizeFirst, placement: placement)
+    }
+
+    /// When Accessibility was stale relative to WindowServer, preserve whichever component
+    /// still differs from `target` so `setImmediateFrame` writes it through AX and resyncs
+    /// the app instead of skipping an apparently unchanged origin or size.
+    static func effectiveBeforeFrame(reconciled: CGRect, accessibility: CGRect, target: CGRect) -> CGRect {
+        guard reconciled != accessibility, !accessibility.isNull else { return reconciled }
+        let origin = reconciled.origin == target.origin && accessibility.origin != target.origin
+            ? accessibility.origin
+            : reconciled.origin
+        let size = reconciled.size == target.size && accessibility.size != target.size
+            ? accessibility.size
+            : reconciled.size
+        return CGRect(origin: origin, size: size)
     }
     
     private func shouldAdjustSizeFirst(_ action: WindowAction, screenFrame: CGRect) -> Bool {

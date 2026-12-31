@@ -137,7 +137,7 @@ class WindowManager {
         let sourceScreens = screens.source
 
         let pendingDestination = windowAnimator.destination(for: windowElement)
-        let currentWindowRect = pendingDestination ?? windowElement.frame
+        let currentWindowRect = pendingDestination ?? windowElement.reconciledFrame
 
         var lastRectangleAction = reconcileHistory(windowId: windowId, currentWindowRect: currentWindowRect,
                                                    updateRestoreRect: parameters.updateRestoreRect)
@@ -419,7 +419,7 @@ class WindowManager {
     /// - Returns: The rect of the window after applying the window action
     func apply(result: ResultParameters) -> CGRect {
         let newRect = result.calcResult.rect
-        if !result.windowElement.frame.screenFlipped.equalTo(newRect) {
+        if !result.windowElement.reconciledFrame.screenFlipped.equalTo(newRect) {
             moveWindow(toRect: newRect, result: result)
         }
         return result.windowElement.frame

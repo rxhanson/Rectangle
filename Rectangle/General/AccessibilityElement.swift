@@ -155,6 +155,50 @@ class AccessibilityElement {
         guard let position = position, let size = size else { return .null }
         return .init(origin: position, size: size)
     }
+
+    /// When a desktop (Space) is moved to another display in Mission Control, an app can
+    /// keep reporting its old display's frame through Accessibility while WindowServer
+    /// already reports the window's live bounds on the new display (#2037).
+    ///
+    /// For window elements with a valid `CGWindowID`, reconciles the Accessibility frame
+    /// with WindowServer bounds so screen detection and window calculations use the live
+    /// display and frame. Non-window elements and windows without valid WindowServer bounds
+    /// safely fall back to the Accessibility frame.
+    var reconciledFrame: CGRect {
+        reconciledFrame(from: frame)
+    }
+
+    func reconciledFrame(from accessibilityFrame: CGRect) -> CGRect {
+        guard accessibilityFrame.isValidWindowFrame,
+              let windowId = windowId,
+              windowId != kCGNullWindowID,
+              isWindow == true || isStandardWindow == true else {
+            return accessibilityFrame
+        }
+        return Self.reconciledWindowFrame(accessibilityFrame: accessibilityFrame,
+                                          serverFrame: windowServerFrame(for: windowId))
+    }
+
+    func windowServerFrame(for windowId: CGWindowID) -> CGRect? {
+        WindowUtil.getWindowFrame(id: windowId)
+    }
+
+    /// Returns `serverFrame` when both frames are valid and disagree beyond `tolerance`,
+    /// otherwise keeps `accessibilityFrame`. Both frames use top-left (Quartz/AX) coordinates.
+    static func reconciledWindowFrame(accessibilityFrame: CGRect,
+                                      serverFrame: CGRect?,
+                                      tolerance: CGFloat = 5) -> CGRect {
+        guard accessibilityFrame.isValidWindowFrame,
+              let serverFrame,
+              serverFrame.isValidWindowFrame,
+              serverFrame.size.width > 0,
+              serverFrame.size.height > 0 else {
+            return accessibilityFrame
+        }
+        return accessibilityFrame.isNear(serverFrame, tolerance: tolerance)
+            ? accessibilityFrame
+            : serverFrame
+    }
     
     /// The Accessebility API only allows size & position adjustments individually.
     /// To handle moving to different displays, we have to adjust the size then the position, then the size again since macOS will enforce sizes that fit on the current display.
@@ -633,6 +677,10 @@ class StageWindowAccessibilityElement: AccessibilityElement {
         let frame = super.frame
         guard !frame.isNull, let windowId = windowId, let info = WindowUtil.getWindowList(ids: [windowId]).first else { return frame }
         return .init(origin: info.frame.origin, size: frame.size)
+    }
+
+    override func reconciledFrame(from accessibilityFrame: CGRect) -> CGRect {
+        accessibilityFrame
     }
     
     override var windowId: CGWindowID? {
