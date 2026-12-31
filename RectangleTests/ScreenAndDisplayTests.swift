@@ -1564,3 +1564,289 @@ final class CursorScreenDetectionExecutionTests: XCTestCase {
         }
     }
 }
+
+final class StaleAccessibilityFrameReconciliationTests: XCTestCase {
+    private var savedDefaults: [(Default, CodableDefault)] = []
+    private var savedActions = [CGWindowID: RectangleAction]()
+    private var savedRestoreRects = [CGWindowID: CGRect]()
+    private var savedLogging = false
+
+    private let builtIn = TestScreen(frame: CGRect(x: 0, y: 0, width: 1512, height: 982))
+    private let external = TestScreen(frame: CGRect(x: -3840, y: 0, width: 3840, height: 2160))
+    private let windowId: CGWindowID = 2037
+
+    override func setUp() {
+        super.setUp()
+        let settings: [(Default, CodableDefault)] = [
+            (Defaults.useCursorScreenDetection, CodableDefault(bool: false)),
+            (Defaults.experimentalWindowAnimations, CodableDefault(bool: false)),
+            (Defaults.cooperativeCornerResize, CodableDefault(bool: false)),
+            (Defaults.gapSize, CodableDefault(float: 0)),
+            (Defaults.stageSize, CodableDefault(float: 0)),
+            (Defaults.screenEdgeGapLeft, CodableDefault(float: 0)),
+            (Defaults.screenEdgeGapRight, CodableDefault(float: 0)),
+            (Defaults.screenEdgeGapTop, CodableDefault(float: 0)),
+            (Defaults.screenEdgeGapBottom, CodableDefault(float: 0)),
+            (Defaults.screenEdgeGapTopNotch, CodableDefault(float: -1)),
+            (Defaults.combinedDisplayMode, CodableDefault(int: 2)),
+            (Defaults.todo, CodableDefault(int: 2))
+        ]
+        savedDefaults = settings.map { ($0.0, $0.0.toCodable()) }
+        settings.forEach { $0.0.load(from: $0.1) }
+        savedActions = AppDelegate.windowHistory.lastRectangleActions
+        savedRestoreRects = AppDelegate.windowHistory.restoreRects
+        AppDelegate.windowHistory.lastRectangleActions.removeValue(forKey: windowId)
+        AppDelegate.windowHistory.restoreRects.removeValue(forKey: windowId)
+        savedLogging = Logger.logging
+        Logger.logging = false
+    }
+
+    override func tearDown() {
+        savedDefaults.forEach { $0.0.load(from: $0.1) }
+        AppDelegate.windowHistory.lastRectangleActions = savedActions
+        AppDelegate.windowHistory.restoreRects = savedRestoreRects
+        Logger.logging = savedLogging
+        super.tearDown()
+    }
+
+    func testReconciledWindowFrameKeepsAccessibilityFrameWhenEqual() {
+        let frame = CGRect(x: 100, y: 120, width: 800, height: 600)
+        XCTAssertEqual(
+            AccessibilityElement.reconciledWindowFrame(accessibilityFrame: frame, serverFrame: frame),
+            frame
+        )
+    }
+
+    func testReconciledWindowFrameKeepsAccessibilityFrameWithinTolerance() {
+        let ax = CGRect(x: 100, y: 120, width: 800, height: 600)
+        let server = CGRect(x: 103, y: 118, width: 802, height: 597)
+        XCTAssertEqual(
+            AccessibilityElement.reconciledWindowFrame(accessibilityFrame: ax, serverFrame: server, tolerance: 5),
+            ax
+        )
+    }
+
+    func testReconciledWindowFrameUsesServerFrameWhenStaleAfterDesktopMove() {
+        // Real-world measurements from #2037 (top-left Quartz coordinates).
+        let staleAXA = CGRect(x: -4999, y: -2108, width: 3796, height: 2086)
+        let serverA = CGRect(x: 22, y: -779, width: 3796, height: 2086)
+        XCTAssertEqual(
+            AccessibilityElement.reconciledWindowFrame(accessibilityFrame: staleAXA, serverFrame: serverA),
+            serverA
+        )
+
+        let staleAXB = CGRect(x: 22, y: 39, width: 995, height: 1246)
+        let serverB = CGRect(x: -4999, y: -1731, width: 995, height: 1246)
+        XCTAssertEqual(
+            AccessibilityElement.reconciledWindowFrame(accessibilityFrame: staleAXB, serverFrame: serverB),
+            serverB
+        )
+    }
+
+    func testReconciledWindowFrameFallsBackToAccessibilityWhenServerFrameMissingOrInvalid() {
+        let ax = CGRect(x: 100, y: 120, width: 800, height: 600)
+        let invalidServerFrames: [CGRect?] = [
+            nil,
+            .null,
+            .infinite,
+            CGRect(x: 200, y: 200, width: 0, height: 600),
+            CGRect(x: 200, y: 200, width: 800, height: 0),
+            CGRect(x: 200, y: 200, width: -100, height: 600)
+        ]
+
+        for server in invalidServerFrames {
+            XCTAssertEqual(
+                AccessibilityElement.reconciledWindowFrame(accessibilityFrame: ax, serverFrame: server),
+                ax
+            )
+        }
+    }
+
+    func testReconciledWindowFramePreservesInvalidAccessibilityFrame() {
+        let server = CGRect(x: 100, y: 120, width: 800, height: 600)
+        XCTAssertTrue(
+            AccessibilityElement.reconciledWindowFrame(accessibilityFrame: .null, serverFrame: server).isNull
+        )
+        XCTAssertEqual(
+            AccessibilityElement.reconciledWindowFrame(accessibilityFrame: .zero, serverFrame: server),
+            .zero
+        )
+    }
+
+    func testReconciledFrameOnlyAppliesToWindowsWithValidWindowId() {
+        let staleAX = CGRect(x: -3000, y: 100, width: 1000, height: 700)
+        let server = CGRect(x: 100, y: 100, width: 1000, height: 700)
+
+        let nonWindow = StaleAXWindow(axFrame: staleAX, serverFrame: server, windowId: windowId, isWindow: false, isStandardWindow: false)
+        XCTAssertEqual(nonWindow.reconciledFrame, staleAX)
+        XCTAssertEqual(nonWindow.serverFrameLookups, 0)
+
+        let missingId = StaleAXWindow(axFrame: staleAX, serverFrame: server, windowId: nil, isWindow: true)
+        XCTAssertEqual(missingId.reconciledFrame, staleAX)
+        XCTAssertEqual(missingId.serverFrameLookups, 0)
+
+        let nullId = StaleAXWindow(axFrame: staleAX, serverFrame: server, windowId: kCGNullWindowID, isWindow: true)
+        XCTAssertEqual(nullId.reconciledFrame, staleAX)
+        XCTAssertEqual(nullId.serverFrameLookups, 0)
+
+        let standardWindowSubroleOnly = StaleAXWindow(axFrame: staleAX, serverFrame: server, windowId: windowId, isWindow: false, isStandardWindow: true)
+        XCTAssertEqual(standardWindowSubroleOnly.reconciledFrame, server)
+        XCTAssertEqual(standardWindowSubroleOnly.serverFrameLookups, 1)
+
+        let normalWindow = StaleAXWindow(axFrame: staleAX, serverFrame: server, windowId: windowId, isWindow: true)
+        XCTAssertEqual(normalWindow.reconciledFrame, server)
+        XCTAssertEqual(normalWindow.serverFrameLookups, 1)
+    }
+
+    func testScreenDetectionUsesReconciledServerFrameAfterDesktopMove() {
+        let detection = ScreenDetection(screens: { [self.builtIn, self.external] })
+        let axOnExternal = CGRect(x: -3700, y: 200, width: 1200, height: 800).screenFlipped
+        let serverOnBuiltIn = CGRect(x: 100, y: 100, width: 1200, height: 800).screenFlipped
+
+        let movedToBuiltIn = StaleAXWindow(axFrame: axOnExternal, serverFrame: serverOnBuiltIn, windowId: windowId)
+        XCTAssertEqual(detection.detectScreens(using: movedToBuiltIn)?.currentScreen, builtIn)
+
+        let movedToExternal = StaleAXWindow(axFrame: serverOnBuiltIn, serverFrame: axOnExternal, windowId: windowId)
+        XCTAssertEqual(detection.detectScreens(using: movedToExternal)?.currentScreen, external)
+    }
+
+    func testMaximizeUsesNewDisplayWhenAccessibilityFrameIsStale() {
+        let detection = ScreenDetection(screens: { [self.builtIn, self.external] })
+        let manager = TestWindowManager(screenDetection: detection)
+
+        let axOnExternal = CGRect(x: -3700, y: 200, width: 2400, height: 1400).screenFlipped
+        let serverOnBuiltIn = CGRect(x: 100, y: 100, width: 900, height: 600).screenFlipped
+        let window = StaleAXWindow(axFrame: axOnExternal, serverFrame: serverOnBuiltIn, windowId: windowId)
+
+        manager.execute(ExecutionParameters(.maximize, windowElement: window, windowId: windowId))
+
+        XCTAssertEqual(window.frame, builtIn.adjustedVisibleFrame().screenFlipped)
+    }
+
+    func testLargerUsesReconciledFrameInsteadOfStaleExternalSize() {
+        let detection = ScreenDetection(screens: { [self.builtIn, self.external] })
+        let manager = TestWindowManager(screenDetection: detection)
+
+        let axOnExternal = CGRect(x: -3700, y: 200, width: 3200, height: 1800).screenFlipped
+        let serverOnBuiltIn = CGRect(x: 300, y: 200, width: 700, height: 500).screenFlipped
+        let window = StaleAXWindow(axFrame: axOnExternal, serverFrame: serverOnBuiltIn, windowId: windowId)
+
+        manager.execute(ExecutionParameters(.larger, windowElement: window, windowId: windowId))
+
+        let resultAppKit = window.frame.screenFlipped
+        XCTAssertTrue(builtIn.frame.contains(resultAppKit))
+        XCTAssertGreaterThan(resultAppKit.width, 700)
+        XCTAssertLessThan(resultAppKit.width, 1512)
+        XCTAssertGreaterThan(resultAppKit.height, 500)
+        XCTAssertLessThan(resultAppKit.height, 982)
+    }
+
+    func testActionStillMovesWindowWhenTargetMatchesStaleAccessibilityFrame() {
+        let detection = ScreenDetection(screens: { [self.builtIn, self.external] })
+        let manager = TestWindowManager(screenDetection: detection)
+
+        let externalMaximized = external.adjustedVisibleFrame().screenFlipped
+        let serverOnBuiltIn = CGRect(x: 100, y: 100, width: 800, height: 600).screenFlipped
+        let window = StaleAXWindow(axFrame: externalMaximized, serverFrame: serverOnBuiltIn, windowId: windowId)
+
+        manager.execute(ExecutionParameters(.maximize, screen: external, windowElement: window, windowId: windowId))
+
+        XCTAssertEqual(window.setFrameCount, 1)
+        XCTAssertEqual(window.frame, externalMaximized)
+    }
+
+    func testEffectiveBeforeFrameResyncsStaleAccessibilityOriginOrSize() {
+        let normal = CGRect(x: 100, y: 100, width: 800, height: 600)
+        let targetSameOrigin = CGRect(x: 100, y: 100, width: 1000, height: 600)
+        XCTAssertEqual(
+            StandardWindowMover.effectiveBeforeFrame(reconciled: normal, accessibility: normal, target: targetSameOrigin),
+            normal
+        )
+
+        let staleAX = CGRect(x: -3000, y: -500, width: 800, height: 600)
+        let effectiveOrigin = StandardWindowMover.effectiveBeforeFrame(
+            reconciled: normal, accessibility: staleAX, target: targetSameOrigin
+        )
+        XCTAssertEqual(effectiveOrigin.origin, staleAX.origin)
+        XCTAssertEqual(effectiveOrigin.size, normal.size)
+
+        let targetSameSize = CGRect(x: 200, y: 200, width: 800, height: 600)
+        let staleAXSize = CGRect(x: -3000, y: -500, width: 1200, height: 900)
+        let effectiveSize = StandardWindowMover.effectiveBeforeFrame(
+            reconciled: normal, accessibility: staleAXSize, target: targetSameSize
+        )
+        XCTAssertEqual(effectiveSize.origin, normal.origin)
+        XCTAssertEqual(effectiveSize.size, staleAXSize.size)
+    }
+
+    private final class TestScreen: NSScreen {
+        private let testFrame: CGRect
+
+        init(frame: CGRect) {
+            testFrame = frame
+            super.init()
+        }
+
+        override var frame: NSRect { testFrame }
+        override var visibleFrame: NSRect { testFrame }
+        override var safeAreaInsets: NSEdgeInsets { NSEdgeInsetsZero }
+        override var hash: Int { ObjectIdentifier(self).hashValue }
+        override func isEqual(_ object: Any?) -> Bool { (object as AnyObject?) === self }
+    }
+
+    private final class StaleAXWindow: AccessibilityElement {
+        private var currentAXFrame: CGRect
+        private var currentServerFrame: CGRect?
+        private let stubWindowId: CGWindowID?
+        private let stubIsWindow: Bool?
+        private let stubIsStandardWindow: Bool?
+        private(set) var serverFrameLookups = 0
+        private(set) var setFrameCount = 0
+
+        init(axFrame: CGRect, serverFrame: CGRect?, windowId: CGWindowID?,
+             isWindow: Bool? = true, isStandardWindow: Bool? = true) {
+            currentAXFrame = axFrame
+            currentServerFrame = serverFrame
+            stubWindowId = windowId
+            stubIsWindow = isWindow
+            stubIsStandardWindow = isStandardWindow
+            super.init(AXUIElementCreateSystemWide())
+        }
+
+        override var frame: CGRect { currentAXFrame }
+        override var windowId: CGWindowID? { stubWindowId }
+        override var isWindow: Bool? { stubIsWindow }
+        override var isStandardWindow: Bool? { stubIsStandardWindow }
+        override var isSheet: Bool? { false }
+        override var isSystemDialog: Bool? { false }
+        override var minimumSize: CGSize? { nil }
+        override func getWindowId() -> CGWindowID? { stubWindowId }
+        override func isResizable() -> Bool { true }
+        override func bringToFront(force: Bool = false) {}
+
+        override func windowServerFrame(for windowId: CGWindowID) -> CGRect? {
+            serverFrameLookups += 1
+            return currentServerFrame
+        }
+
+        override func setImmediateFrame(_ target: CGRect, from before: CGRect, sizeFirst: Bool,
+                                        placement: ImmediateWindowPlacement? = nil) {
+            guard !before.isNull, before != target else { return }
+            setFrameCount += 1
+            currentAXFrame = target
+            currentServerFrame = target
+        }
+
+        override func setFrame(_ frame: CGRect, adjustSizeFirst: Bool = true, adjustPosition: Bool = true) {
+            setFrameCount += 1
+            currentAXFrame = frame
+            currentServerFrame = frame
+        }
+    }
+
+    private final class TestWindowManager: WindowManager {
+        override func windowMovedAcrossDisplays(windowElement: AccessibilityElement, windowId: CGWindowID?,
+                                                resultingRect: CGRect, destination: NSScreen, preservesFocus: Bool) {}
+        override func postProcess(result: ResultParameters, resultingRect: CGRect, incrementCount: Bool = true) {}
+    }
+}

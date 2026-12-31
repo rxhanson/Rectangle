@@ -320,8 +320,8 @@ final class WindowAnimator {
 extension AccessibilityElement {
     /// Where the window is settling: a running animation's destination, or its current frame.
     /// Decisions based on the window's position use this, so that they aren't thrown off
-    /// by a frame partway through an animation.
-    var logicalFrame: CGRect { WindowAnimator.shared.destination(for: self) ?? frame }
+    /// by a frame partway through an animation or a stale Accessibility frame after a Space move.
+    var logicalFrame: CGRect { WindowAnimator.shared.destination(for: self) ?? reconciledFrame }
 
     /// Whether moves of this window animate. Rectangle's own windows, such as Settings, never do:
     /// the animator writes frames through Accessibility off the main thread, and for our own
