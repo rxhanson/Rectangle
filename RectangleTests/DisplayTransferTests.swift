@@ -216,3 +216,87 @@ final class DisplayTransferTests: XCTestCase {
         }
     }
 }
+
+/// A maximized window moved to a specific display ends up like one moved with Next Display.
+final class SpecificDisplayMaximizeTests: XCTestCase {
+    private let laptop = RepeatedMaximizeTestScreen(frame: CGRect(x: 0, y: 0, width: 1512, height: 945))
+    private let external = RepeatedMaximizeTestScreen(frame: CGRect(x: 1512, y: -235, width: 2560, height: 1415))
+    private var savedDefaults: [(Default, CodableDefault)] = []
+
+    override func setUp() {
+        super.setUp()
+        let optional = [Defaults.autoMaximize, Defaults.centerAcrossDisplays,
+                        Defaults.attemptMatchOnNextPrevDisplay, Defaults.applyGapsToMaximize]
+        savedDefaults = (optional + [Defaults.gapSize, Defaults.skipGapTopEdge] as [Default]).map { ($0, $0.toCodable()) }
+        optional.forEach { $0.enabled = nil }
+        Defaults.gapSize.value = 0
+        Defaults.skipGapTopEdge.enabled = false
+    }
+
+    override func tearDown() {
+        savedDefaults.forEach { $0.load(from: $1) }
+        super.tearDown()
+    }
+
+    private func move(_ window: CGRect, from source: NSScreen, with action: WindowAction,
+                      lastAction: WindowAction? = .maximize) throws -> WindowCalculationResult {
+        let other = source === laptop ? external : laptop
+        let screens = UsableScreens(currentScreen: source, adjacentScreens: AdjacentScreens(prev: other, next: other),
+                                    numScreens: 2, screensOrdered: [laptop, external])
+        var result = try XCTUnwrap(WindowCalculationFactory.calculationsByAction[action]?.calculate(
+            WindowCalculationParameters(window: Window(id: nil, rect: window), usableScreens: screens, action: action,
+                                        lastAction: lastAction.map { RectangleAction(action: $0, rect: window) },
+                                        ignoreTodo: true)))
+        XCTAssertTrue(result.screen === other)
+        GapTargetAdjuster().adjust(&result, action: action, windowId: nil)
+        return result
+    }
+
+    private func frame(of screen: NSScreen) -> CGRect { screen.adjustedVisibleFrame(true) }
+
+    func testMaximizedWindowIsMaximizedOnALargerAndASmallerDisplay() throws {
+        for (source, destination, action) in [(laptop, external, WindowAction.displayTwo), (external, laptop, .displayOne)] {
+            for lastAction in [WindowAction.maximize, nil] {
+                let result = try move(frame(of: source), from: source, with: action, lastAction: lastAction)
+                XCTAssertEqual(result.rect, frame(of: destination))
+                XCTAssertEqual(result.resultingAction, .maximize)
+
+                let next = try move(frame(of: source), from: source, with: .nextDisplay, lastAction: lastAction)
+                XCTAssertEqual(result.rect, next.rect)
+                XCTAssertEqual(result.resultingAction, next.resultingAction)
+            }
+        }
+    }
+
+    func testMaximizedWindowKeepsItsGaps() throws {
+        Defaults.gapSize.value = 10
+        let window = frame(of: laptop).insetBy(dx: 10, dy: 10)
+        let result = try move(window, from: laptop, with: .displayTwo)
+        XCTAssertEqual(result.rect, frame(of: external).insetBy(dx: 10, dy: 10))
+        XCTAssertEqual(result.rect, try move(window, from: laptop, with: .nextDisplay).rect)
+    }
+
+    func testMaximizedWindowKeepsItsSizeWithAutoMaximizeOff() throws {
+        Defaults.autoMaximize.enabled = false
+        let result = try move(frame(of: laptop), from: laptop, with: .displayTwo)
+        XCTAssertEqual(result.rect.size, frame(of: laptop).size)
+        XCTAssertEqual(result.resultingAction, .displayTwo)
+        XCTAssertEqual(result.rect, try move(frame(of: laptop), from: laptop, with: .nextDisplay).rect)
+    }
+
+    func testWindowThatIsNotMaximizedKeepsItsSizeAndEdges() throws {
+        var window = frame(of: laptop)
+        window.size = CGSize(width: 700, height: 500)
+        let result = try move(window, from: laptop, with: .displayTwo, lastAction: nil)
+        XCTAssertEqual(result.rect, CGRect(origin: frame(of: external).origin, size: window.size))
+        XCTAssertEqual(result.resultingAction, .displayTwo)
+    }
+
+    func testMaximizedWindowIsCenteredWithCenterAcrossDisplaysOn() throws {
+        Defaults.centerAcrossDisplays.enabled = true
+        let result = try move(frame(of: laptop), from: laptop, with: .displayTwo)
+        XCTAssertEqual(result.rect.size, frame(of: laptop).size)
+        XCTAssertEqual(result.rect.midX, frame(of: external).midX, accuracy: 1)
+        XCTAssertEqual(result.resultingAction, .displayTwo)
+    }
+}
