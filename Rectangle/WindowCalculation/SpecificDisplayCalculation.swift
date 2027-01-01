@@ -80,6 +80,12 @@ class SpecificDisplayCalculation: WindowCalculation {
     }
 
     override func calculateRect(_ params: RectCalculationParameters) -> RectResult {
+        // Only a window deemed as maximized above gets this action, so centerAcrossDisplays still centers.
+        if params.action == .maximize && !Defaults.autoMaximize.userDisabled {
+            let rectResult = WindowCalculationFactory.maximizeCalculation.calculateRect(params)
+            return RectResult(rectResult.rect, resultingAction: .maximize)
+        }
+
         return WindowCalculationFactory.centerCalculation.calculateRect(params)
     }
 }
