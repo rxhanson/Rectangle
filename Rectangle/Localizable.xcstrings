@@ -208,6 +208,12 @@
             "state" : "translated",
             "value" : "如果选择“覆盖系统保护”，Rectangle 将可以控制您所有应用的窗口。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "若選擇「覆蓋系統防護」，Rectangle 將可控制您所有 App 的視窗。"
+          }
         }
       }
     },
@@ -287,6 +293,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@：拖移以选择区域。按住空格键可移动区域，按 Esc 键取消。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@：拖移以選取區域。按住空白鍵可移動區域，按 Esc 鍵可取消。"
           }
         }
       }
@@ -384,6 +396,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld."
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld."
@@ -3125,6 +3143,12 @@
             "state" : "translated",
             "value" : "使用快捷键和菜单命令时也显示"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用鍵盤快速鍵與選單命令時也顯示"
+          }
         }
       }
     },
@@ -4090,6 +4114,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "根据显示器方向"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "依顯示器方向"
           }
         }
       }
@@ -9556,6 +9586,12 @@
             "state" : "translated",
             "value" : "点按“选取App”。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按一下「選擇App」。"
+          }
         }
       }
     },
@@ -9566,6 +9602,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "点按 +，添加您希望由 Rectangle 移动窗口并调整窗口大小的应用，然后点按“完成”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按一下 +，加入您希望讓 Rectangle 移動及調整視窗大小的 App，然後按一下「完成」。"
           }
         }
       }
@@ -9808,6 +9850,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "命令以光标而非窗口所在的显示器为准。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "命令將以游標所在的顯示器為準，而非視窗所在的顯示器。"
           }
         }
       }
@@ -10688,6 +10736,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "当前窗口"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前視窗"
           }
         }
       }
@@ -13078,6 +13132,12 @@
             "state" : "translated",
             "value" : "关闭（Esc）"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉（Esc）"
+          }
         }
       }
     },
@@ -13099,6 +13159,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "关闭布局助手"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉佈局助手"
           }
         }
       }
@@ -13498,6 +13564,12 @@
             "state" : "translated",
             "value" : "不再询问"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不再詢問"
+          }
         }
       }
     },
@@ -13723,6 +13795,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "将“备忘录”拖至左边缘，然后在布局助手中选择“研究”以填充右侧。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將「備忘錄」拖移至左邊緣，再於佈局助手中選擇「研究」以填滿右側。"
           }
         }
       }
@@ -14147,6 +14225,12 @@
             "state" : "translated",
             "value" : "请在“系统设置”→“隐私与安全性”→“录屏与系统录音”中启用 Rectangle。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請前往「系統設定」→「隱私權與安全性」→「螢幕與系統錄音」並啟用 Rectangle。"
+          }
         }
       }
     },
@@ -14367,6 +14451,12 @@
             "state" : "translated",
             "value" : "为 Rectangle 启用录屏权限"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "為 Rectangle 啟用螢幕錄製權限"
+          }
         }
       }
     },
@@ -14573,6 +14663,12 @@
             "state" : "translated",
             "value" : "启用窗口缩略图"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "啟用視窗縮圖"
+          }
         }
       }
     },
@@ -14595,6 +14691,12 @@
             "state" : "translated",
             "value" : "启用窗口缩略图？"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要啟用視窗縮圖嗎？"
+          }
         }
       }
     },
@@ -14616,6 +14718,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "启用窗口缩略图…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "啟用視窗縮圖…"
           }
         }
       }
@@ -14823,6 +14931,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此屏幕上的所有窗口都会移到屏幕左上角，并按字母顺序堆叠。再次执行“堆叠所有窗口”即可将它们恢复原位；在此期间您移动过的窗口则会留在新位置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此螢幕上的所有視窗都會移至左上角，並依字母順序堆疊。再次執行「堆疊所有視窗」即可還原位置；在此期間您手動移動過的視窗會留在新位置。"
           }
         }
       }
@@ -17574,6 +17688,12 @@
             "state" : "translated",
             "value" : "半屏操作时自动填满剩余空间"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "靠邊操作時自動填滿剩餘空間"
+          }
         }
       }
     },
@@ -18305,6 +18425,12 @@
             "state" : "translated",
             "value" : "自由区域 1"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自由區域 1"
+          }
         }
       }
     },
@@ -18320,6 +18446,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自由区域 2"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自由區域 2"
           }
         }
       }
@@ -18337,6 +18469,12 @@
             "state" : "translated",
             "value" : "自由区域 3"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自由區域 3"
+          }
         }
       }
     },
@@ -18352,6 +18490,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自由区域 4"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自由區域 4"
           }
         }
       }
@@ -21935,6 +22079,12 @@
             "state" : "translated",
             "value" : "在“系统设置”中，前往“隐私与安全”→“系统与App保护覆盖”，点按 +，并从菜单中选择 Rectangle。如果菜单中没有，请在“应用程序”文件夹中查找。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在「系統設定」中，前往「隱私權與安全性」→「覆蓋系統與App防護」，按一下 +，並從選單中選擇 Rectangle。若選單中找不到，請在「應用程式」檔案夾中選取。"
+          }
         }
       }
     },
@@ -22109,6 +22259,12 @@
             "state" : "translated",
             "value" : "请在“系统与App保护覆盖”设置中允许 Rectangle 控制“%@”"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在「覆蓋系統與App防護」設定中允許 Rectangle 控制「%@」"
+          }
         }
       }
     },
@@ -22133,6 +22289,12 @@
             "state" : "translated",
             "value" : "包含八等分、九等分、十二等分和十六等分"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含八等分、九等分、十二等分與十六等分"
+          }
         }
       }
     },
@@ -22151,6 +22313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "它不会收集您的数据，也不会将其发送到任何地方。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它不會收集您的資料，也不會將資料傳送至任何地方。"
           }
         }
       }
@@ -22171,6 +22339,12 @@
             "state" : "translated",
             "value" : "它不会读取您的信息、邮件、照片、文件或浏览历史记录。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它不會讀取您的訊息、電子郵件、照片、檔案或瀏覽紀錄。"
+          }
         }
       }
     },
@@ -22182,6 +22356,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "它不会读取、收集或传输您的任何数据。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它不會讀取、收集或傳輸您的任何資料。"
           }
         }
       }
@@ -23984,6 +24164,12 @@
             "state" : "translated",
             "value" : "布局助手"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "佈局助手"
+          }
         }
       }
     },
@@ -24008,6 +24194,12 @@
             "state" : "translated",
             "value" : "布局助手示例"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "佈局助手範例"
+          }
         }
       }
     },
@@ -24031,6 +24223,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "启用“台前调度”时无法使用布局助手。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "啟用「幕前調度」時無法使用佈局助手。"
           }
         }
       }
@@ -24832,6 +25030,12 @@
             "state" : "translated",
             "value" : "使用 Liquid Glass 模糊预览背景"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模糊預覽背景使用 Liquid Glass"
+          }
         }
       }
     },
@@ -25178,6 +25382,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS 会对每个请求此权限的应用显示强烈警告。警告列出的是拥有该权限的应用理论上能做的所有事，而非 Rectangle 实际会做的事。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 會對每個要求此權限的 App 顯示強烈警告。該警告列出的是擁有此權限的 App 理論上能做的所有事，而非 Rectangle 實際會做的事。"
           }
         }
       }
@@ -27384,6 +27594,12 @@
             "state" : "translated",
             "value" : "已最小化"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已最小化"
+          }
         }
       }
     },
@@ -27938,6 +28154,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "将屏幕上的所有窗口移到屏幕左上角并保持原有大小，使其全部显示在窗口列表中"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將螢幕上的所有視窗移至左上角並保持原有大小，以便視窗列表完整顯示所有視窗"
           }
         }
       }
@@ -29360,6 +29582,12 @@
             "state" : "translated",
             "value" : "将窗口移到光标所在的显示器"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將視窗移至游標所在的顯示器"
+          }
         }
       }
     },
@@ -29377,6 +29605,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "当您使用快捷键、菜单或将窗口拖至屏幕边缘时，移动并调整窗口大小。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "當您使用快速鍵、選單或將視窗拖移至螢幕邊緣時，移動並調整視窗大小。"
           }
         }
       }
@@ -30257,6 +30491,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "备忘录"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "備忘錄"
           }
         }
       }
@@ -32906,6 +33146,12 @@
             "state" : "translated",
             "value" : "读取已打开窗口的位置和大小，以便了解它们所在的位置。部分功能会在您启用相应设置后显示窗口标题。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讀取已開啟視窗的位置與大小，以掌握它們所在的位置。部分功能會在您啟用相關設定後顯示視窗標題。"
+          }
         }
       }
     },
@@ -33597,6 +33843,12 @@
             "state" : "translated",
             "value" : "Rectangle 是开源软件，任何人都可以审查代码来验证。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle 是開放原始碼軟體，任何人都可以檢視程式碼來驗證。"
+          }
         }
       }
     },
@@ -33606,6 +33858,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rectangle 未获授权控制“%@”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle 未獲授權控制「%@」"
           }
         }
       }
@@ -33820,6 +34078,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rectangle 需要您的授权才能移动和调整其他应用的窗口大小。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle 需要您的授權才能移動及調整其他 App 的視窗大小。"
           }
         }
       }
@@ -35070,6 +35334,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "研究"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "研究"
@@ -36356,6 +36626,12 @@
             "state" : "translated",
             "value" : "授予“录屏”权限后，布局助手可显示窗口缩略图；否则仅显示图标和标题。不会保存任何图像，也不会录制音频。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "授予螢幕錄製權限後，佈局助手可顯示視窗縮圖；否則僅顯示圖示與標題。不會儲存任何影像，也不會擷取音訊。"
+          }
         }
       }
     },
@@ -36928,6 +37204,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在屏幕上为“%@”选择区域"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在螢幕上為「%@」選取區域"
           }
         }
       }
@@ -38075,6 +38357,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用吸附区域时显示布局助手"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用貼齊區域時顯示佈局助手"
           }
         }
       }
@@ -39475,6 +39763,12 @@
             "state" : "translated",
             "value" : "吸附一个窗口，再选择相邻窗口。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "貼齊一個視窗，再選擇相鄰視窗。"
+          }
         }
       }
     },
@@ -40232,6 +40526,12 @@
             "state" : "translated",
             "value" : "堆叠所有窗口"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "堆疊所有視窗"
+          }
         }
       }
     },
@@ -40241,6 +40541,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "堆叠所有窗口"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "堆疊所有視窗"
           }
         }
       }
@@ -40252,6 +40558,12 @@
             "state" : "translated",
             "value" : "要堆叠此屏幕上的所有窗口吗？"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要堆疊此螢幕上的所有視窗嗎？"
+          }
         }
       }
     },
@@ -40261,6 +40573,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "堆叠窗口"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "堆疊視窗"
           }
         }
       }
@@ -40717,6 +41035,12 @@
             "state" : "translated",
             "value" : "任务"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "待辦事項"
+          }
         }
       }
     },
@@ -40738,6 +41062,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法放置该窗口，请重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法放置該視窗，請再試一次。"
           }
         }
       }
@@ -40761,6 +41091,12 @@
             "state" : "translated",
             "value" : "无法恢复该窗口，请重试。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法復原該視窗，請再試一次。"
+          }
         }
       }
     },
@@ -40782,6 +41118,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "该窗口无响应，请重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "該視窗沒有回應，請再試一次。"
           }
         }
       }
@@ -41830,6 +42172,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "缩略图不可用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法取得縮圖"
           }
         }
       }
@@ -49126,6 +49474,12 @@
             "state" : "translated",
             "value" : "使用图标和标题"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用圖示與標題"
+          }
         }
       }
     },
@@ -50130,6 +50484,12 @@
             "state" : "translated",
             "value" : "监听鼠标点按与拖移以吸附窗口。在您按下的按键中，仅响应 Esc 键用于取消吸附，绝不记录您的键盘输入。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "監測滑鼠點按與拖移以貼齊視窗。在您按下的按鍵中，只會回應 Esc 鍵以取消貼齊，絕不記錄您的鍵盤輸入。"
+          }
         }
       }
     },
@@ -50541,6 +50901,12 @@
             "state" : "translated",
             "value" : "Rectangle 使用此权限做什么"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle 使用此權限做什麼"
+          }
         }
       }
     },
@@ -50558,6 +50924,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rectangle 不会做什么"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle 不會做什麼"
           }
         }
       }
@@ -51410,6 +51782,12 @@
             "state" : "translated",
             "value" : "无法访问窗口信息"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法存取視窗資訊"
+          }
         }
       }
     },
@@ -51431,6 +51809,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "窗口缩略图需要录屏权限。不开启时仍可正常使用图标和标题。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "視窗縮圖需要螢幕錄製權限。未啟用時仍可正常使用圖示與標題。"
           }
         }
       }
