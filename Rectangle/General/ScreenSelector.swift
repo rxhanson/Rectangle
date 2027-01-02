@@ -39,12 +39,30 @@ struct ScreenSelector {
 
     let screenDetection: ScreenDetection
     var history: CursorScreenHistory = .shared
+    /// Identifies the display a Freeform area was selected on.
+    var displayID: (NSScreen) -> UUID? = { $0.freeformDisplayID }
 
     /// The screens a move is calculated against, or nil when they can't be found.
     /// Records the press with cursor screen detection, so it must be called once per move.
     func screens(for windowElement: AccessibilityElement, windowId: CGWindowID?,
                  parameters: ExecutionParameters) -> ScreenSelection? {
         guard let sourceScreens = screenDetection.detectScreens(using: windowElement) else { return nil }
+
+        // A Freeform area belongs to the display it was selected on, wherever the window or the
+        // cursor is. If that display isn't connected, the area is used on the window's display.
+        if let setting = parameters.action.freeformRegion {
+            guard let region = setting.typedValue else { return nil }
+            // Record the press so the next command isn't mistaken for a repeat.
+            if Defaults.useCursorScreenDetection.enabled,
+               let cursorScreen = screenDetection.detectScreensAtCursor()?.currentScreen {
+                recordPress(of: parameters.action, windowId: windowId, cursorScreenFrame: cursorScreen.frame)
+            }
+            let destination = region.displayID.flatMap { id in
+                sourceScreens.screensOrdered.first { displayID($0) == id }
+            }
+            let usable = destination.flatMap { screenDetection.detectScreens(at: $0) } ?? sourceScreens
+            return ScreenSelection(usable: usable, source: sourceScreens)
+        }
 
         // An explicit screen (display cycling) or the cursor screen controls the
         // calculation, but neither necessarily contains the window before it moves.
@@ -72,10 +90,7 @@ struct ScreenSelector {
         let cursorChangedDisplay = history.changedDisplay(for: windowId, cursorScreenFrame: cursorScreenFrame)
         let isSameCommandAgain = windowId.map { history.actions[$0] == action } ?? false
 
-        if let windowId {
-            history.screenFrames[windowId] = cursorScreenFrame
-            history.actions[windowId] = action
-        }
+        recordPress(of: action, windowId: windowId, cursorScreenFrame: cursorScreenFrame)
 
         if !cursorChangedDisplay && isSameCommandAgain {
             // Until the cursor points elsewhere, pressing the same command again continues
@@ -90,6 +105,12 @@ struct ScreenSelector {
         // the cursor moved or repeats walked the window off that display.
         let forgetsLastAction = cursorChangedDisplay || sourceScreens.currentScreen != cursorScreens.currentScreen
         return ScreenSelection(usable: cursorScreens, source: sourceScreens, forgetsLastAction: forgetsLastAction)
+    }
+
+    private func recordPress(of action: WindowAction, windowId: CGWindowID?, cursorScreenFrame: CGRect) {
+        guard let windowId else { return }
+        history.screenFrames[windowId] = cursorScreenFrame
+        history.actions[windowId] = action
     }
 
     /// A window moved to the cursor's display was sent there by the cursor, so moving

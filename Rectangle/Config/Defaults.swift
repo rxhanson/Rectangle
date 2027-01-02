@@ -102,10 +102,17 @@ class Defaults {
     static let cyclingOverlapMaxCascade = IntDefault(key: "cyclingOverlapMaxCascade", defaultValue: 1)
     static let stackBadge = OptionalBoolDefault(key: "stackBadge")
     static let stackSameSizeOnly = OptionalBoolDefault(key: "stackSameSizeOnly")
+    /// Seconds the stacked-window list stays open after the cursor leaves it; 0 closes it at once.
+    /// Terminal-only; a click off the list still closes it right away.
+    static let stackListLeaveDelay = DoubleDefault(key: "stackListLeaveDelay", defaultValue: 1)
     static let fullIgnoreBundleIds = JSONDefault<[String]>(key: "fullIgnoreBundleIds")
     static let notifiedOfProblemApps = BoolDefault(key: "notifiedOfProblemApps")
     static let specifiedHeight = FloatDefault(key: "specifiedHeight", defaultValue: 1050)
     static let specifiedWidth = FloatDefault(key: "specifiedWidth", defaultValue: 1680)
+    static let freeformOne = JSONDefault<FreeformRegion>(key: "freeformOneRegion")
+    static let freeformTwo = JSONDefault<FreeformRegion>(key: "freeformTwoRegion")
+    static let freeformThree = JSONDefault<FreeformRegion>(key: "freeformThreeRegion")
+    static let freeformFour = JSONDefault<FreeformRegion>(key: "freeformFourRegion")
     static let horizontalSplitRatio = FloatDefault(key: "horizontalSplitRatio", defaultValue: 50)
     static let verticalSplitRatio = FloatDefault(key: "verticalSplitRatio", defaultValue: 50)
     static let moveCursorAcrossDisplays = OptionalBoolDefault(key: "moveCursorAcrossDisplays")
@@ -234,6 +241,10 @@ class Defaults {
         notifiedOfProblemApps,
         specifiedHeight,
         specifiedWidth,
+        freeformOne,
+        freeformTwo,
+        freeformThree,
+        freeformFour,
         horizontalSplitRatio,
         verticalSplitRatio,
         moveCursorAcrossDisplays,
@@ -271,6 +282,7 @@ class Defaults {
         cyclingOverlapMaxCascade,
         stackBadge,
         stackSameSizeOnly,
+        stackListLeaveDelay,
         moveFixedSizeToEdge,
         greenButtonOverride,
         mouseButtonShortcutsUseWindowUnderCursor,
