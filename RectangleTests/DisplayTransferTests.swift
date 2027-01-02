@@ -215,4 +215,141 @@ final class DisplayTransferTests: XCTestCase {
             }
         }
     }
+
+    // MARK: - Restoring onto the current display (#1529)
+
+    func testFrameOnScreenLeavesSameDisplayFrameUnchanged() {
+        let primary = RepeatedMaximizeTestScreen(frame: laptop)
+        let secondary = RepeatedMaximizeTestScreen(frame: external)
+        let window = CGRect(x: 120, y: 180, width: 700, height: 420)
+
+        let mapped = DisplayTransfer.frameOnScreen(
+            window,
+            destinationScreen: primary,
+            screens: [primary, secondary],
+            screenDetection: ScreenDetection(screens: { [primary, secondary] }),
+            visibleFrame: { $0.frame }
+        )
+
+        assertRect(mapped, window)
+    }
+
+    func testFrameOnScreenTransfersCrossDisplayFrameOntoDestinationDisplay() {
+        let primary = RepeatedMaximizeTestScreen(frame: laptop)
+        let secondary = RepeatedMaximizeTestScreen(frame: external)
+        let windowOnPrimary = CGRect(x: 120, y: 180, width: 700, height: 420)
+
+        let mapped = DisplayTransfer.frameOnScreen(
+            windowOnPrimary,
+            destinationScreen: secondary,
+            screens: [primary, secondary],
+            screenDetection: ScreenDetection(screens: { [primary, secondary] }),
+            visibleFrame: { $0.frame }
+        )
+
+        XCTAssertTrue(external.contains(mapped), "\(mapped) must stay on \(external)")
+        XCTAssertEqual(mapped.size, windowOnPrimary.size)
+    }
+
+    func testFrameOnScreenClampsOversizedCrossDisplayFrameToDestination() {
+        let primary = RepeatedMaximizeTestScreen(frame: laptop)
+        let secondary = RepeatedMaximizeTestScreen(frame: external)
+        let wideWindowOnExternal = CGRect(x: 1612, y: -100, width: 2200, height: 1100)
+
+        let mapped = DisplayTransfer.frameOnScreen(
+            wideWindowOnExternal,
+            destinationScreen: primary,
+            screens: [primary, secondary],
+            screenDetection: ScreenDetection(screens: { [primary, secondary] }),
+            visibleFrame: { $0.frame }
+        )
+
+        XCTAssertTrue(laptop.insetBy(dx: -0.001, dy: -0.001).contains(mapped),
+                      "\(mapped) must fit on \(laptop)")
+        XCTAssertEqual(mapped.width, laptop.width, accuracy: 0.001)
+        XCTAssertEqual(mapped.height, laptop.height, accuracy: 0.001)
+    }
+
+    func testFrameOnScreenCentersOffscreenFrameFromDisconnectedDisplay() {
+        let primary = RepeatedMaximizeTestScreen(frame: laptop)
+        let disconnectedFrame = CGRect(x: 2000, y: 100, width: 2000, height: 400)
+
+        let mapped = DisplayTransfer.frameOnScreen(
+            disconnectedFrame,
+            destinationScreen: primary,
+            screens: [primary],
+            recenterIfOffscreen: true,
+            screenDetection: ScreenDetection(screens: { [primary] }),
+            visibleFrame: { $0.frame }
+        )
+
+        XCTAssertTrue(laptop.contains(mapped), "\(mapped) must fit on \(laptop)")
+        XCTAssertEqual(mapped.width, laptop.width, accuracy: 0.001)
+        XCTAssertEqual(mapped.height, 400, accuracy: 0.001)
+    }
+
+    func testTitleBarRestoreStaysOnCurrentDisplayAfterCrossDisplayMove() {
+        let primary = RepeatedMaximizeTestScreen(frame: laptop)
+        let secondary = RepeatedMaximizeTestScreen(frame: external)
+        let screens = [primary, secondary]
+        let detection = ScreenDetection(screens: { screens })
+        let primaryMaxY = laptop.maxY
+        let restoreOnPrimaryAX = CGRect(x: 150, y: 200, width: 800, height: 400)
+
+        let resolved = WindowManager.resolvedRestoreRect(
+            restoreOnPrimaryAX,
+            source: .titleBar,
+            destinationScreen: secondary,
+            screens: screens,
+            primaryScreenMaxY: primaryMaxY,
+            screenDetection: detection,
+            visibleFrame: { $0.frame }
+        )
+
+        let resolvedNormalized = resolved.screenFlipped(primaryScreenMaxY: primaryMaxY)
+        XCTAssertTrue(external.contains(resolvedNormalized),
+                      "Title-bar restore \(resolvedNormalized) must remain on destination display \(external)")
+        XCTAssertEqual(resolved.size, restoreOnPrimaryAX.size)
+    }
+
+    func testTitleBarRestoreLeavesDegenerateRectsUnchanged() {
+        let primary = RepeatedMaximizeTestScreen(frame: laptop)
+        let secondary = RepeatedMaximizeTestScreen(frame: external)
+        let screens = [primary, secondary]
+        let detection = ScreenDetection(screens: { screens })
+
+        for rect in [CGRect.null, CGRect.zero, CGRect.infinite] {
+            let resolved = WindowManager.resolvedRestoreRect(
+                rect,
+                source: .titleBar,
+                destinationScreen: secondary,
+                screens: screens,
+                primaryScreenMaxY: laptop.maxY,
+                screenDetection: detection,
+                visibleFrame: { $0.frame }
+            )
+            XCTAssertEqual(resolved, rect)
+        }
+    }
+
+    func testExplicitRestoreActionsKeepOriginalDisplayFrame() {
+        let primary = RepeatedMaximizeTestScreen(frame: laptop)
+        let secondary = RepeatedMaximizeTestScreen(frame: external)
+        let screens = [primary, secondary]
+        let detection = ScreenDetection(screens: { screens })
+        let restoreOnPrimaryAX = CGRect(x: 150, y: 200, width: 800, height: 400)
+
+        for source: ExecutionSource in [.keyboardShortcut, .menuItem, .url] {
+            let resolved = WindowManager.resolvedRestoreRect(
+                restoreOnPrimaryAX,
+                source: source,
+                destinationScreen: secondary,
+                screens: screens,
+                primaryScreenMaxY: laptop.maxY,
+                screenDetection: detection,
+                visibleFrame: { $0.frame }
+            )
+            assertRect(resolved, restoreOnPrimaryAX)
+        }
+    }
 }

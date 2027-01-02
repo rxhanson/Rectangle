@@ -1,6 +1,6 @@
 /// DisplayTransfer.swift
 
-import CoreGraphics
+import Cocoa
 
 /// Places a window on a destination display so that it keeps the spot it had on the source
 /// display, instead of being centered (issue #1666).
@@ -71,6 +71,58 @@ class DisplayTransfer {
         )
         
         return (rect, touchingEdges)
+    }
+
+    /// Maps `normalizedFrame` (in AppKit screen coordinates) onto `destinationScreen` when it
+    /// belongs to another display, keeping it unchanged if it is already on `destinationScreen`.
+    /// When the frame does not overlap any screen in `screens` (for example, a disconnected display)
+    /// and `recenterIfOffscreen` is true, its size is preserved (clamped to fit) and centered on
+    /// `destinationScreen`.
+    static func frameOnScreen(_ normalizedFrame: CGRect,
+                              destinationScreen: NSScreen,
+                              screens: [NSScreen],
+                              ignoreTodo: Bool = false,
+                              recenterIfOffscreen: Bool = true,
+                              screenDetection: ScreenDetection = ScreenDetection(),
+                              visibleFrame: ((NSScreen) -> CGRect)? = nil) -> CGRect {
+        guard !normalizedFrame.isNull, !normalizedFrame.isEmpty, !normalizedFrame.isInfinite else {
+            return normalizedFrame
+        }
+        let sourceScreen = screenDetection.screenWithLargestOverlap(
+            of: normalizedFrame,
+            in: screens,
+            preferTitleBar: true
+        )
+        if sourceScreen == destinationScreen {
+            return normalizedFrame
+        }
+        let resolveVisibleFrame: (NSScreen) -> CGRect = visibleFrame ?? { screen in
+            if !NSScreen.screensHaveSeparateSpaces && Defaults.combinedDisplayMode.userEnabled {
+                return screen.visibleFrame
+            }
+            return screen.adjustedVisibleFrame(ignoreTodo)
+        }
+        let destinationFrame = resolveVisibleFrame(destinationScreen)
+        guard !destinationFrame.isNull, !destinationFrame.isEmpty else {
+            return normalizedFrame
+        }
+        if let sourceScreen {
+            let sourceFrame = resolveVisibleFrame(sourceScreen)
+            return transferredRect(window: normalizedFrame,
+                                   source: sourceFrame,
+                                   destination: destinationFrame).rect
+        }
+        guard recenterIfOffscreen else {
+            return normalizedFrame
+        }
+        let width = min(normalizedFrame.width, destinationFrame.width)
+        let height = min(normalizedFrame.height, destinationFrame.height)
+        return CGRect(
+            x: destinationFrame.minX + round((destinationFrame.width - width) / 2.0),
+            y: destinationFrame.minY + round((destinationFrame.height - height) / 2.0),
+            width: width,
+            height: height
+        )
     }
 
     /// One axis of the window, the source screen and the destination screen, as a starting point

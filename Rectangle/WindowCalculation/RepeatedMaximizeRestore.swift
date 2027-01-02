@@ -30,7 +30,14 @@ enum RepeatedMaximizeRestore {
                                           windowRect: params.window.rect,
                                           lastAction: params.lastAction,
                                           preMaximizeRect: AppDelegate.windowHistory.preMaximizeRects[windowId]) {
-            return WindowCalculationResult(rect: previousRect,
+            let destinationRect = DisplayTransfer.frameOnScreen(
+                previousRect,
+                destinationScreen: params.usableScreens.currentScreen,
+                screens: params.usableScreens.screensOrdered,
+                ignoreTodo: params.ignoreTodo,
+                recenterIfOffscreen: true
+            )
+            return WindowCalculationResult(rect: destinationRect,
                                            screen: params.usableScreens.currentScreen,
                                            resultingAction: .restore)
         }
