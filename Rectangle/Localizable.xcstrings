@@ -9766,6 +9766,9 @@
         }
       }
     },
+    "Command-Tab shows the windows on the current Space, windows tiled together as one entry" : {
+
+    },
     "Commands use the display containing the cursor instead of the window." : {
       "localizations" : {
         "es" : {
@@ -18355,6 +18358,9 @@
           }
         }
       }
+    },
+    "Front app's windows" : {
+
     },
     "Gaps between windows" : {
       "localizations" : {
@@ -32898,6 +32904,9 @@
         }
       }
     },
+    "Raise tiled windows together" : {
+
+    },
     "Reads the position and size of open windows so it knows where they are. Some features show window titles if configured." : {
       "comment" : "Accessibility description for a usage row.",
       "localizations" : {
@@ -40695,6 +40704,9 @@
           }
         }
       }
+    },
+    "Switching to a window brings forward the windows tiled together with it" : {
+
     },
     "Tasks" : {
       "comment" : "The name of a window in the Layout Helper example.",
@@ -51412,6 +51424,15 @@
           }
         }
       }
+    },
+    "Window pictures need Screen Recording; without it, app icons are shown" : {
+
+    },
+    "Window switcher" : {
+
+    },
+    "Window Switcher" : {
+
     },
     "Window thumbnails need Screen Recording access. Icons and titles still work." : {
       "localizations" : {

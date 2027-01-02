@@ -403,6 +403,38 @@ struct BehaviorSettingsView: View {
             
             LayoutHelperSettingsSection()
 
+            Section {
+                CustomDisclosureGroup {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Divider()
+                        VStack(alignment: .leading, spacing: 2) {
+                            Toggle("Window switcher", isOn: $viewModel.windowSwitcher)
+                                .accessibilityIdentifier("windowSwitcher")
+                            Text("Command-Tab shows the windows on the current Space, windows tiled together as one entry")
+                                .font(.caption)
+                                .foregroundColor(.secondary)
+                        }
+                        HStack {
+                            Text("Front app's windows")
+                            Spacer()
+                            MASShortcutViewRepresentable(
+                                defaultsKey: WindowSwitcher.sameAppShortcutKey,
+                                validator: SwitcherShortcutValidator(),
+                                recordingObserver: viewModel.shortcutRecordingObserver
+                            )
+                            .frame(width: 160, height: 24)
+                        }
+                        .disabled(!viewModel.windowSwitcher)
+                        Text("Window pictures need Screen Recording; without it, app icons are shown")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
+                    .padding(.leading, 12)
+                } label: {
+                    Label("Window Switcher", systemImage: "rectangle.on.rectangle")
+                }
+            }
+
             // MARK: - Extras
             Section {
                 CustomDisclosureGroup {
@@ -412,6 +444,13 @@ struct BehaviorSettingsView: View {
                         Toggle("Preserve side axis size for half actions, similar to Windows", isOn: $viewModel.halvesPreserveOtherAxisSize)
                         Toggle("Fit remaining space on side actions", isOn: $viewModel.fitBesideSnappedWindows)
                             .accessibilityIdentifier("fitBesideSnappedWindows")
+                        VStack(alignment: .leading, spacing: 2) {
+                            Toggle("Raise tiled windows together", isOn: $viewModel.raiseTiledWindowsTogether)
+                                .accessibilityIdentifier("raiseTiledWindowsTogether")
+                            Text("Switching to a window brings forward the windows tiled together with it")
+                                .font(.caption)
+                                .foregroundColor(.secondary)
+                        }
                         Toggle("Show warning when windows cannot be resized small enough", isOn: $viewModel.showMinimumWindowSizeWarning)
                         Toggle("Show *Extra* shortcuts in menu", isOn: $viewModel.showAdditionalSizesInMenu)
                         VStack(alignment: .leading, spacing: 2) {
