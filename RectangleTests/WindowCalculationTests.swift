@@ -858,7 +858,9 @@ class RepeatedMaximizeRestoreTests: XCTestCase {
     private var savedRepeatedMaximizeRestoresPrevious = false
 
     private let windowId = CGWindowID(24_680)
-    private let screen = RepeatedMaximizeTestScreen(frame: CGRect(x: 0, y: 0, width: 1440, height: 900))
+    private let screen = RepeatedMaximizeTestScreen(
+        frame: CGRect(x: 0, y: 0, width: 1440, height: max(900, NSScreen.screens.first?.frame.maxY ?? 900))
+    )
     private let previousFrame = CGRect(x: 100, y: 100, width: 800, height: 600)
     private let maximizedFrame = CGRect(x: 0, y: 25, width: 1440, height: 875)
     private let almostMaximizedFrame = CGRect(x: 72, y: 69, width: 1296, height: 788)
@@ -968,6 +970,57 @@ class RepeatedMaximizeRestoreTests: XCTestCase {
 
         XCTAssertEqual(result?.rect, previousFrame.screenFlipped)
         XCTAssertEqual(result?.resultingAction, .restore)
+    }
+
+    func testRepeatedMaximizeAfterMovingToAnotherDisplayRestoresOntoCurrentDisplay() {
+        let primary = RepeatedMaximizeTestScreen(frame: CGRect(x: 0, y: 0, width: 1512, height: 945))
+        let external = RepeatedMaximizeTestScreen(frame: CGRect(x: 1512, y: 0, width: 1920, height: 1080))
+        let originalOnPrimary = CGRect(x: 150, y: 200, width: 800, height: 400)
+        let maximizedOnExternal = external.frame
+
+        AppDelegate.windowHistory.preMaximizeRects[windowId] = originalOnPrimary
+        let usableScreens = UsableScreens(currentScreen: external,
+                                          adjacentScreens: AdjacentScreens(prev: primary, next: primary),
+                                          numScreens: 2,
+                                          screensOrdered: [primary, external])
+        let params = WindowCalculationParameters(
+            window: Window(id: windowId, rect: maximizedOnExternal),
+            usableScreens: usableScreens,
+            action: .maximize,
+            lastAction: RectangleAction(action: .maximize, rect: maximizedOnExternal.screenFlipped),
+            ignoreTodo: false
+        )
+
+        let result = RepeatedMaximizeRestore.calculate(params)
+
+        XCTAssertEqual(result?.resultingAction, .restore)
+        XCTAssertEqual(result?.screen, external)
+        XCTAssertTrue(external.frame.contains(result?.rect ?? .zero),
+                      "Restored frame \(String(describing: result?.rect)) must stay on external display \(external.frame)")
+        XCTAssertEqual(result?.rect.size, originalOnPrimary.size)
+    }
+
+    func testRepeatedMaximizeRecentersWhenOriginalDisplayIsDisconnected() {
+        let laptop = RepeatedMaximizeTestScreen(frame: CGRect(x: 0, y: 0, width: 1512, height: 945))
+        let offscreenOriginal = CGRect(x: 2000, y: 200, width: 800, height: 400)
+        let maximizedOnLaptop = laptop.frame
+
+        AppDelegate.windowHistory.preMaximizeRects[windowId] = offscreenOriginal
+        let params = WindowCalculationParameters(
+            window: Window(id: windowId, rect: maximizedOnLaptop),
+            usableScreens: UsableScreens(currentScreen: laptop, numScreens: 1, screensOrdered: [laptop]),
+            action: .maximize,
+            lastAction: RectangleAction(action: .maximize, rect: maximizedOnLaptop.screenFlipped),
+            ignoreTodo: false
+        )
+
+        let result = RepeatedMaximizeRestore.calculate(params)
+
+        XCTAssertEqual(result?.resultingAction, .restore)
+        XCTAssertEqual(result?.screen, laptop)
+        XCTAssertTrue(laptop.frame.contains(result?.rect ?? .zero),
+                      "Restored frame \(String(describing: result?.rect)) must stay on remaining display \(laptop.frame)")
+        XCTAssertEqual(result?.rect.size, offscreenOriginal.size)
     }
 
     // MARK: - Helpers

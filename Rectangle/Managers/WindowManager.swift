@@ -277,6 +277,39 @@ class WindowManager {
 
     // MARK: - Restore
 
+    /// Resolves the AX-coordinate frame to restore to. Title-bar and green-button toggles keep the
+    /// window on its current display instead of pulling it back to the display where it was first
+    /// maximized (#1529), while explicit Restore actions keep their stored frame unchanged.
+    static func resolvedRestoreRect(_ restoreRect: CGRect,
+                                    source: ExecutionSource,
+                                    destinationScreen: NSScreen,
+                                    screens: [NSScreen],
+                                    ignoreTodo: Bool = false,
+                                    primaryScreenMaxY: CGFloat? = nil,
+                                    screenDetection: ScreenDetection = ScreenDetection(),
+                                    visibleFrame: ((NSScreen) -> CGRect)? = nil) -> CGRect {
+        guard source == .titleBar,
+              !restoreRect.isNull, !restoreRect.isEmpty, !restoreRect.isInfinite,
+              let maxY = primaryScreenMaxY ?? NSScreen.screens.first?.frame.maxY
+        else {
+            return restoreRect
+        }
+        let normalized = restoreRect.screenFlipped(primaryScreenMaxY: maxY)
+        let mapped = DisplayTransfer.frameOnScreen(
+            normalized,
+            destinationScreen: destinationScreen,
+            screens: screens,
+            ignoreTodo: ignoreTodo,
+            recenterIfOffscreen: true,
+            screenDetection: screenDetection,
+            visibleFrame: visibleFrame
+        )
+        guard mapped != normalized else {
+            return restoreRect
+        }
+        return mapped.screenFlipped(primaryScreenMaxY: maxY)
+    }
+
     /// - Returns: Whether a deferred restore took over calling the completion
     private func restore(_ windowElement: AccessibilityElement, windowId: CGWindowID?,
                          parameters: ExecutionParameters) -> Bool {
@@ -285,7 +318,22 @@ class WindowManager {
             return false
         }
         var handedOff = false
-        if let restoreRect = windowHistory.restoreRects[windowId] {
+        if let storedRestoreRect = windowHistory.restoreRects[windowId] {
+            let restoreRect: CGRect
+            if parameters.source == .titleBar,
+               let currentScreens = screenDetection.detectScreens(using: windowElement) {
+                let destinationScreen = parameters.screen ?? currentScreens.currentScreen
+                restoreRect = Self.resolvedRestoreRect(
+                    storedRestoreRect,
+                    source: parameters.source,
+                    destinationScreen: destinationScreen,
+                    screens: currentScreens.screensOrdered,
+                    ignoreTodo: TodoManager.isTodoWindow(windowId),
+                    screenDetection: screenDetection
+                )
+            } else {
+                restoreRect = storedRestoreRect
+            }
             let currentExecutionID = nextExecutionID()
             handedOff = true
             let animation = WindowMoveAnimation.forRestore(to: restoreRect, of: windowElement, source: parameters.source)
